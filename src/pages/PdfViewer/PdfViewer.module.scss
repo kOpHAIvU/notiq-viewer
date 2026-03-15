@@ -1,0 +1,116 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 60px);
+  background: #f0f4ff;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 52px;
+  background: linear-gradient(135deg, #1864ab 0%, #228be6 100%);
+  box-shadow: 0 2px 8px rgba(24, 100, 171, 0.25);
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.fileName {
+  max-width: 400px;
+  font-size: 1.4rem !important;
+}
+
+.toolbarBtn {
+  color: #1864ab !important;
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+
+  &:hover {
+    background: #e7f5ff !important;
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  background: #e8ecf4;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.page {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+
+  canvas {
+    display: block;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 24px;
+  background: white;
+  border-top: 1px solid #e7f5ff;
+  box-shadow: 0 -2px 8px rgba(34, 139, 230, 0.08);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: #d0ebff;
+}
+
+.zoomInput {
+  text-align: center !important;
+  font-size: 1.3rem !important;
+}
+
+.pageInput {
+  width: 52px;
+  height: 30px;
+  border: 1.5px solid #d0ebff;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 1.3rem;
+  color: #1a1b1e;
+  outline: none;
+  padding: 0 4px;
+
+  &:focus {
+    border-color: #228be6;
+    box-shadow: 0 0 0 2px rgba(34, 139, 230, 0.15);
+  }
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+  }
+}
+
+.loadingWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  width: 100%;
+}

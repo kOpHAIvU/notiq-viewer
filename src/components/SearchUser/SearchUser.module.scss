@@ -1,0 +1,30 @@
+.wrapper {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 200;
+  border: 1px solid #d0ebff !important;
+  overflow: hidden;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #e7f5ff;
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid #f0f4ff;
+  }
+}
