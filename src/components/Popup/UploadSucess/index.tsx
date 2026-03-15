@@ -1,5 +1,6 @@
-import { useTranslation } from 'react-i18next';
 import { Notification } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+
 import styles from './UploadSucess.module.scss';
 
 export function UploadSucess({ setSuccessPopup }: { setSuccessPopup: Function }) {

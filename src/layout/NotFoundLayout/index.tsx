@@ -1,6 +1,7 @@
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import { Stack, Title, Text, Button } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+
 import styles from './NotFoundLayout.module.scss';
 
 function NotFoundLayout() {
@@ -18,13 +19,7 @@ function NotFoundLayout() {
         <Text size="sm" c="dimmed" ta="center" maw={360}>
           {t("The page you're looking for doesn't exist or has been moved.")}
         </Text>
-        <Button
-          size="md"
-          radius="xl"
-          mt="md"
-          onClick={() => navigate('/')}
-          className={styles.homeBtn}
-        >
+        <Button size="md" radius="xl" mt="md" onClick={() => navigate('/')} className={styles.homeBtn}>
           {t('Go To DashBoard')}
         </Button>
       </Stack>

@@ -1,46 +1,39 @@
-import { useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Group, Text, Avatar, Menu, Button, Select } from '@mantine/core';
 import Cookies from 'js-cookie';
-import {
-  Group,
-  Text,
-  Avatar,
-  Menu,
-  Button,
-  Select,
-} from '@mantine/core';
-import { useAuth } from '../../layout/DashBoardLayout';
-import i18n from '../../i18n';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+
+import Logo from '../../assets/logo.svg';
+import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
+import { LANGUAGES } from '../../constants/language';
+import { useAuth } from '../../layout/DashBoardLayout';
+import { clearAuth } from '../../services/graphServices';
+import { getLanguage, switchLanguage } from '../../utils/getLanguage';
+
 import styles from './Header.module.scss';
 
-const languages = [
-  { value: 'en', label: 'EN' },
-  { value: 'vi', label: 'VI' },
-];
-
 function Header() {
-  const { t } = useTranslation('components/Header');
-  const [token, setToken] = useState<string | undefined>(Cookies.get('DITokens'));
+  const { t } = useTranslation();
+  const [token, setToken] = useState<string | undefined>(Cookies.get(AUTH_TOKEN_COOKIE));
   const profile = useAuth();
   const navigate = useNavigate();
-  const [langValue, setLangValue] = useState(i18n.language?.slice(0, 2) || 'en');
+  const [langValue] = useState<string>(getLanguage());
 
   const handleLangChange = (val: string | null) => {
-    if (!val) return;
-    setLangValue(val);
-    i18n.changeLanguage(val);
+    if (!val || val === langValue) return;
+    switchLanguage(val as LANGUAGES);
   };
 
   const handleLogout = () => {
-    Cookies.remove('DITokens');
+    clearAuth();
     navigate('/');
     window.location.reload();
   };
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const currentToken = Cookies.get('DITokens');
+      const currentToken = Cookies.get(AUTH_TOKEN_COOKIE);
       setToken((prev) => (prev !== currentToken ? currentToken : prev));
     }, 1000);
     return () => clearInterval(interval);
@@ -50,7 +43,7 @@ function Header() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <Group gap="sm" style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-          <img alt="DI-PDF Logo" className={styles.logo} />
+          <img src={Logo} alt="DI-PDF Logo" className={styles.logo} />
           <Text fw={700} size="xl" c="white" className={styles.brand}>
             DI-PDF
           </Text>
@@ -58,43 +51,43 @@ function Header() {
 
         <Group gap="md">
           <Select
-            data={languages}
+            data={Object.values(LANGUAGES).map((lang) => ({ value: lang, label: lang.toUpperCase() }))}
             value={langValue}
             onChange={handleLangChange}
-            size="sm"
+            size="lg"
             radius="md"
-            w={80}
+            w={100}
             allowDeselect={false}
             classNames={{ input: styles.langSelect }}
           />
 
           {token === undefined ? (
-            <Group gap="xs">
+            <Group gap="md">
               <Button
-                variant="subtle"
+                variant="outline"
                 color="white"
-                size="sm"
+                size="lg"
                 radius="md"
                 onClick={() => navigate('/auth/signin')}
                 className={styles.authBtn}
               >
-                {t('Sign in')}
+                {t('common.signIn')}
               </Button>
               <Button
                 variant="filled"
                 color="white"
-                size="sm"
+                size="lg"
                 radius="md"
                 onClick={() => navigate('/auth/signup')}
                 className={styles.signUpBtn}
               >
-                {t('Sign up')}
+                {t('common.signUp')}
               </Button>
             </Group>
           ) : (
             <Group gap="sm">
               <Text size="sm" c="white" className={styles.greeting} lineClamp={1}>
-                {t('Good day')}, <strong>{profile?.fullName}</strong>
+                {t('header.Good day')}, <strong>{profile?.fullName}</strong>
               </Text>
               <Menu shadow="md" width={160} position="bottom-end" radius="md">
                 <Menu.Target>
@@ -113,11 +106,8 @@ function Header() {
                 <Menu.Dropdown>
                   <Menu.Label>{profile?.fullName}</Menu.Label>
                   <Menu.Divider />
-                  <Menu.Item
-                    color="red"
-                    onClick={handleLogout}
-                  >
-                    {t('Logout')}
+                  <Menu.Item color="red" onClick={handleLogout}>
+                    {t('header.Logout')}
                   </Menu.Item>
                 </Menu.Dropdown>
               </Menu>

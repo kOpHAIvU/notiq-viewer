@@ -1,5 +1,6 @@
-import { useTranslation } from 'react-i18next';
 import { Notification } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+
 import styles from './UploadWarning.module.scss';
 
 export function UploadWarning({ setWarningPopup, text }: { setWarningPopup: Function; text: string }) {

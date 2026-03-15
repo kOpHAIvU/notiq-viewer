@@ -1,9 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { Document, Page, pdfjs } from 'react-pdf';
-import styles from './PdfViewer.module.scss';
-import Cookies from 'js-cookie';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faAngleLeft,
   faAngleRight,
@@ -15,20 +9,23 @@ import {
   faMinus,
   faPlus,
 } from '@fortawesome/free-solid-svg-icons';
-import { PermissionBox } from '../../components/PermissionBox';
-import { Loading } from '../../components/Loading';
-import NotFoundLayout from '../../layout/NotFoundLayout';
-import { NoPermission } from '../../components/NoPermission';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { ActionIcon, Button, Group, Select, Text, Tooltip } from '@mantine/core';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  ActionIcon,
-  Button,
-  Group,
-  Select,
-  Text,
-  Tooltip,
-} from '@mantine/core';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
+import { Document, Page, pdfjs } from 'react-pdf';
+
+import { Loading } from '../../components/Loading';
+import { NoPermission } from '../../components/NoPermission';
+import { PermissionBox } from '../../components/PermissionBox';
+import NotFoundLayout from '../../layout/NotFoundLayout';
+import { getPdfFile } from '../../services/graphServices';
+
+import styles from './PdfViewer.module.scss';
+
+// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/restrict-template-expressions
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 export interface SharedLink {
@@ -67,7 +64,6 @@ const ZOOM_LEVELS = [
 const PdfViewer: React.FC = () => {
   const { t } = useTranslation('pages/PdfViewer');
 
-  const [token] = useState<string | undefined>(Cookies.get('DITokens'));
   const navigate = useNavigate();
   const { id } = useParams();
   const [searchParams] = useSearchParams();
@@ -90,24 +86,14 @@ const PdfViewer: React.FC = () => {
   // Fetch PDF metadata + URL
   useEffect(() => {
     if (!id) return;
-    const fetchPdf = async () => {
-      try {
-        const res = await fetch(
-          `${process.env.REACT_APP_BE_URI}/pdf-files/${id}${shared ? `?shared=${shared}` : ''}`,
-          { headers: { Authorization: `Bearer ${token}` } },
-        );
-
-        if (!res.ok) {
-          const err = await res.json();
-          if (err.message === 'File id not found') setFileStatus('Not found');
-          else setFileStatus('No permission');
-          setIsLoading(false);
+    getPdfFile(id, shared ?? undefined)
+      .then(({ data: d, error }) => {
+        setIsLoading(false);
+        if (error) {
+          setFileStatus(error === 'Not found' ? 'Not found' : 'No permission');
           return;
         }
-
-        const data = await res.json();
-        const d = data.data;
-
+        if (!d) return;
         const pdf: PdfData = {
           _id: d.file._id,
           url: d.url,
@@ -119,22 +105,17 @@ const PdfViewer: React.FC = () => {
           isPublic: d.file.isPublic,
           updatedAt: d.file.updatedAt,
         };
-
         setPdfData(pdf);
         setPdfUrl(d.url);
         setIsOwner(d.access === 'Owner');
-      } catch (err) {
-        console.error('Fetch PDF error:', err);
-        setFileStatus('Not found');
-      } finally {
+      })
+      .catch(() => {
         setIsLoading(false);
-      }
-    };
+        setFileStatus('Not found');
+      });
+  }, [id, shared]);
 
-    fetchPdf();
-  }, [id, shared, token]);
-
-  const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
+  const onDocumentLoadSuccess = () => {
     setNumPages(numPages);
     setCurrentPage(1);
     setPageInput(1);
@@ -170,13 +151,20 @@ const PdfViewer: React.FC = () => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!e.ctrlKey) return;
-      if (e.key === '=' || e.key === '+') { e.preventDefault(); zoomIn(); }
-      if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomOut(); }
+      if (e.key === '=' || e.key === '+') {
+        e.preventDefault();
+        zoomIn();
+      }
+      if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        zoomOut();
+      }
     };
     const handleWheel = (e: WheelEvent) => {
       if (!e.ctrlKey) return;
       e.preventDefault();
-      if (e.deltaY < 0) zoomIn(); else zoomOut();
+      if (e.deltaY < 0) zoomIn();
+      else zoomOut();
     };
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('wheel', handleWheel, { passive: false });
@@ -257,7 +245,7 @@ const PdfViewer: React.FC = () => {
             pageNumber={currentPage}
             scale={scale}
             className={styles.page}
-            renderTextLayer={true}
+            renderTextLayer
             renderAnnotationLayer={false}
           />
         </Document>
@@ -268,13 +256,7 @@ const PdfViewer: React.FC = () => {
         {/* Zoom */}
         <Group gap="xs" wrap="nowrap">
           <Tooltip label="Zoom out (Ctrl -)">
-            <ActionIcon
-              variant="subtle"
-              color="dark"
-              radius="md"
-              disabled={scale <= 0.5}
-              onClick={zoomOut}
-            >
+            <ActionIcon variant="subtle" color="dark" radius="md" disabled={scale <= 0.5} onClick={zoomOut}>
               <FontAwesomeIcon icon={faMinus} />
             </ActionIcon>
           </Tooltip>
@@ -291,13 +273,7 @@ const PdfViewer: React.FC = () => {
           />
 
           <Tooltip label="Zoom in (Ctrl +)">
-            <ActionIcon
-              variant="subtle"
-              color="dark"
-              radius="md"
-              disabled={scale >= 2}
-              onClick={zoomIn}
-            >
+            <ActionIcon variant="subtle" color="dark" radius="md" disabled={scale >= 2} onClick={zoomIn}>
               <FontAwesomeIcon icon={faPlus} />
             </ActionIcon>
           </Tooltip>
@@ -309,12 +285,24 @@ const PdfViewer: React.FC = () => {
         {/* Pagination */}
         <Group gap="xs" wrap="nowrap">
           <Tooltip label="First page">
-            <ActionIcon variant="subtle" color="dark" radius="md" disabled={currentPage === 1} onClick={() => goToPage(1)}>
+            <ActionIcon
+              variant="subtle"
+              color="dark"
+              radius="md"
+              disabled={currentPage === 1}
+              onClick={() => goToPage(1)}
+            >
               <FontAwesomeIcon icon={faAnglesLeft} />
             </ActionIcon>
           </Tooltip>
           <Tooltip label="Previous page">
-            <ActionIcon variant="subtle" color="dark" radius="md" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)}>
+            <ActionIcon
+              variant="subtle"
+              color="dark"
+              radius="md"
+              disabled={currentPage === 1}
+              onClick={() => goToPage(currentPage - 1)}
+            >
               <FontAwesomeIcon icon={faAngleLeft} />
             </ActionIcon>
           </Tooltip>
@@ -327,7 +315,9 @@ const PdfViewer: React.FC = () => {
               value={pageInput}
               onChange={(e) => setPageInput(Number(e.target.value))}
               onBlur={() => goToPage(pageInput)}
-              onKeyDown={(e) => { if (e.key === 'Enter') goToPage(pageInput); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') goToPage(pageInput);
+              }}
               className={styles.pageInput}
               aria-label="Page number"
             />
@@ -337,12 +327,24 @@ const PdfViewer: React.FC = () => {
           </Group>
 
           <Tooltip label="Next page">
-            <ActionIcon variant="subtle" color="dark" radius="md" disabled={currentPage === numPages} onClick={() => goToPage(currentPage + 1)}>
+            <ActionIcon
+              variant="subtle"
+              color="dark"
+              radius="md"
+              disabled={currentPage === numPages}
+              onClick={() => goToPage(currentPage + 1)}
+            >
               <FontAwesomeIcon icon={faAngleRight} />
             </ActionIcon>
           </Tooltip>
           <Tooltip label="Last page">
-            <ActionIcon variant="subtle" color="dark" radius="md" disabled={currentPage === numPages} onClick={() => goToPage(numPages)}>
+            <ActionIcon
+              variant="subtle"
+              color="dark"
+              radius="md"
+              disabled={currentPage === numPages}
+              onClick={() => goToPage(numPages)}
+            >
               <FontAwesomeIcon icon={faAnglesRight} />
             </ActionIcon>
           </Tooltip>
@@ -350,11 +352,7 @@ const PdfViewer: React.FC = () => {
       </div>
 
       {permissionPopup && (
-        <PermissionBox
-          access={pdfData?.access}
-          setPermissionPopup={setPermissionPopup}
-          pdfData={pdfData}
-        />
+        <PermissionBox access={pdfData?.access} setPermissionPopup={setPermissionPopup} pdfData={pdfData} />
       )}
     </div>
   );

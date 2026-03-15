@@ -1,0 +1,41 @@
+{
+  "common": {
+    "language": "Ngôn ngữ",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "signIn": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "email": "Email",
+    "password": "Mật khẩu"
+  },
+  "guestDashboard": {
+    "welcome": "Chào mừng đến với PDF Desk",
+    "please": "Vui lòng <b>Đăng nhập</b> để trải nghiệm thêm tính năng...",
+    "createAnAccount": "Tạo tài khoản"
+  },
+  "placeholder": {
+    "email": "Nhập địa chỉ email",
+    "password": "Nhập mật khẩu"
+  },
+  "signIn": {
+    "welcome": "Chào mừng trở lại PDF Desk",
+    "continueWithGoogle": "Tiếp tục với Google",
+    "defaultError": "Địa chỉ email này đã được sử dụng với email & mật khẩu. Vui lòng đăng nhập với email & mật khẩu",
+    "gmailAccountError": "Địa chỉ email này đã được liên kết với tài khoản Google. Vui lòng đăng nhập bằng Google Sign-In.",
+    "doNotHaveAnAccount": "Không có tài khoản?",
+    "alreadyHaveAnAccount": "Đã có tài khoản?"
+  },
+  "signUp": {
+    "welcome": "Tạo tài khoản DI-PDF của bạn",
+    "fullName": "Họ và tên",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "rePassword": "Xác nhận mật khẩu",
+    "acceptTerms": "Tôi đồng ý với tất cả <b>Điều khoản dịch vụ</b> và <b>Chính sách bảo mật</b>",
+    "didNotReceiveEmail": "Không nhận được email?",
+    "resendVerificationLink": "Gửi lại liên kết xác thực.",
+    "serviceAndPolicy": "Tôi đồng ý với tất cả <b>Điều khoản dịch vụ</b> và <b>Chính sách bảo mật</b>",
+    "verifyEmail": "Xác thực địa chỉ email của bạn",
+    "emailNotification": "Chúng tôi vừa gửi email xác thực đến. Vui lòng kiểm tra hộp thư <b>{{email}}</b>."
+  }
+}

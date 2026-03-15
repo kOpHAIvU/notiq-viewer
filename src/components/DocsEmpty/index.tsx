@@ -1,8 +1,9 @@
-import { useTranslation } from 'react-i18next';
-import { useState, useRef } from 'react';
-import { Stack, Text, Button } from '@mantine/core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpFromBracket } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Stack, Text, Button } from '@mantine/core';
+import React, { useState, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+
 import styles from './DocsEmpty.module.scss';
 
 export function DocsEmpty({
@@ -38,12 +39,24 @@ export function DocsEmpty({
           </Button>
           {dropdownOpen && (
             <div ref={dropdownRef} className={styles.dropdown}>
-              <div className={styles.dropdownItem} onClick={() => { handleLocalClick(); setDropdownOpen(false); }}>
+              <button
+                className={styles.dropdownItem}
+                onClick={() => {
+                  handleLocalClick();
+                  setDropdownOpen(false);
+                }}
+              >
                 📁 {t('From local file')}
-              </div>
-              <div className={styles.dropdownItem} onClick={async () => { await handleDriveClick(); setDropdownOpen(false); }}>
+              </button>
+              <button
+                className={styles.dropdownItem}
+                onClick={() => {
+                  handleDriveClick();
+                  setDropdownOpen(false);
+                }}
+              >
                 ☁️ {t('From Google Drive')}
-              </div>
+              </button>
             </div>
           )}
         </div>

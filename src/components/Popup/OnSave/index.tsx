@@ -1,6 +1,7 @@
+import { Notification, Loader, Group } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Notification, Loader, Group } from '@mantine/core';
+
 import styles from './OnSave.module.scss';
 
 export function OnSave() {
@@ -9,7 +10,7 @@ export function OnSave() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setDots((prev) => (prev.length >= 3 ? '' : prev + '.'));
+      setDots((prev) => (prev.length >= 3 ? '' : `${prev}.`));
     }, 500);
     return () => clearInterval(interval);
   }, []);
@@ -22,7 +23,8 @@ export function OnSave() {
         title={
           <Group gap="xs">
             <Loader size="xs" color="blue" type="dots" />
-            {t('On saving')}{dots}
+            {t('On saving')}
+            {dots}
           </Group>
         }
         withCloseButton={false}

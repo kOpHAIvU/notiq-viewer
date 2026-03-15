@@ -1,0 +1,41 @@
+{
+  "common": {
+    "language": "Language",
+    "save": "Save",
+    "cancel": "Cancel",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "email": "Email",
+    "password": "Password"
+  },
+  "guestDashboard": {
+    "welcome": "Welcome to PDF Desk",
+    "please": "Please <b>Sign In</b> to experience more features...",
+    "createAnAccount": "Create an account"
+  },
+  "placeholder": {
+    "email": "Input email address",
+    "password": "Input password"
+  },
+  "signIn": {
+    "welcome": "Welcome back to PDF Desk",
+    "continueWithGoogle": "Continue with Google",
+    "defaultError": "This email address is currently being used with email & password. Please sign in with email & password",
+    "gmailAccountError": "This email address is associated with a Google account. Please sign in using Google Sign-In.",
+    "doNotHaveAnAccount": "Do not have an account?",
+    "alreadyHaveAnAccount": "Already have an account?"
+  },
+  "signUp": {
+    "welcome": "Create your DI-PDF account",
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "rePassword": "Re-confirm Password",
+    "acceptTerms": "I accept all Terms of Service and Privacy Policy",
+    "didNotReceiveEmail": "Didn't receive an email?",
+    "resendVerificationLink": "Resend verification link.",
+    "serviceAndPolicy": "I accept all <b>Terms of Service</b> and <b>Privacy Policy</b>",
+    "verifyEmail": "Verify your email address",
+    "emailNotification": "We've just sent a verification email to. Please check your inbox <b>{{email}}</b>."
+  }
+}

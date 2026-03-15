@@ -1,5 +1,6 @@
-import { useTranslation } from 'react-i18next';
 import { Notification, Loader, Group, Progress } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+
 import styles from './PermissionOnProcess.module.scss';
 
 export function PermissionOnProcess({ saveProgress }: { saveProgress: number }) {

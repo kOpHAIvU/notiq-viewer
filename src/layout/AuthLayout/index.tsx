@@ -1,6 +1,9 @@
-import React, { useEffect } from 'react';
 import Cookies from 'js-cookie';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
+
 import styles from './AuthLayout.module.scss';
 
 interface AuthLayoutProps {
@@ -9,7 +12,7 @@ interface AuthLayoutProps {
 
 const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
   const navigate = useNavigate();
-  const token = Cookies.get('DITokens');
+  const token = Cookies.get(AUTH_TOKEN_COOKIE);
 
   useEffect(() => {
     if (token) navigate('/');

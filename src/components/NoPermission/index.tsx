@@ -1,6 +1,7 @@
+import { Stack, Text, Button, Center } from '@mantine/core';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Stack, Text, Button, Center } from '@mantine/core';
 
 export function NoPermission() {
   const { t } = useTranslation('components/NoPermission');

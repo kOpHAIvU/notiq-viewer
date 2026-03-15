@@ -1,5 +1,3 @@
 import { override, useBabelRc } from 'customize-cra';
 
-export default override((config, env) => {
-    return useBabelRc()(config, env);
-});
+export default override((config, env) => useBabelRc()(config, env));

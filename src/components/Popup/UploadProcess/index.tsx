@@ -1,5 +1,6 @@
-import { useTranslation } from 'react-i18next';
 import { Notification, Loader, Group } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+
 import styles from './UploadProcess.module.scss';
 
 export function UploadProcess() {

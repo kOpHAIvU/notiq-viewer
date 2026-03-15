@@ -10,15 +10,14 @@ type StoredPDFData = {
   xfdf: string;
 };
 
-export const initDB = async () => {
-  return await openDB(DB_NAME, 1, {
+export const initDB = async () =>
+  openDB(DB_NAME, 1, {
     upgrade(db) {
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME);
       }
     },
   });
-};
 
 export const savePDFWithAnnotations = async (id: string, file: Blob, fileName: string, xfdf: string) => {
   const db = await initDB();

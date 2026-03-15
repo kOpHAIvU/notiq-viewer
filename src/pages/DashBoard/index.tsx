@@ -1,28 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import styles from './DashBoard.module.scss';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowDown, faArrowUp, faArrowUpFromBracket, faFile } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Table, Avatar, Text, Button, Group, Skeleton, Paper, ScrollArea } from '@mantine/core';
 import Cookies from 'js-cookie';
+import * as pdfjsLib from 'pdfjs-dist';
+import { useEffect, useRef, useState } from 'react';
 import useDrivePicker from 'react-google-drive-picker';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { UploadSucess } from '../../components/Popup/UploadSucess';
-import { UploadWarning } from '../../components/Popup/UploadWarning';
+
 import { DocsEmpty } from '../../components/DocsEmpty';
-import { useAuth } from '../../layout/DashBoardLayout';
 import { GuestDashboard } from '../../components/GuestDashboard';
 import { UploadProcess } from '../../components/Popup/UploadProcess';
-import { useTranslation } from 'react-i18next';
-import * as pdfjsLib from 'pdfjs-dist';
-import {
-  Table,
-  Avatar,
-  Text,
-  Button,
-  Group,
-  Skeleton,
-  Paper,
-  ScrollArea,
-} from '@mantine/core';
+import { UploadSucess } from '../../components/Popup/UploadSucess';
+import { UploadWarning } from '../../components/Popup/UploadWarning';
+import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
+import { API_BASE } from '../../constants/urls';
+import { useAuth } from '../../layout/DashBoardLayout';
+import { getRecentDocuments } from '../../services/graphServices';
+
+import styles from './DashBoard.module.scss';
 
 const LUMIN_SVG =
   "data:image/svg+xml,%3csvg width='113' height='113' viewBox='0 0 113 113' fill='none' xmlns='http://www.w3.org/2000/svg'%3e %3cg clip-path='url(%23clip0_173_7879)'%3e %3cpath d='M84.3267 0H28.6733C12.8375 0 0 12.8375 0 28.6733V84.3267C0 100.163 12.8375 113 28.6733 113H84.3267C100.163 113 113 100.163 113 84.3267V28.6733C113 12.8375 100.163 0 84.3267 0Z' fill='%23EF3C5B'/%3e %3cpath d='M54.1448 87.3609H54.1196C51.1987 87.3525 48.856 86.0701 47.5234 83.7484C44.7197 78.8662 46.6475 69.856 52.9336 58.168H27.3113C26.5653 58.168 25.8738 57.7698 25.5008 57.1203C25.1279 56.4707 25.1279 55.6744 25.5008 55.0291C37.6248 34.1423 50.9807 24.801 58.851 24.801H58.8762C61.7971 24.8094 64.1398 26.0918 65.4724 28.4135C68.2761 33.2957 66.3483 42.3059 60.058 53.9939H85.6887C86.4347 53.9939 87.1262 54.3921 87.4991 55.0416C87.8721 55.6912 87.8721 56.4875 87.4991 57.1328C75.3752 78.0196 62.015 87.3609 54.1448 87.3651V87.3609Z' fill='white'/%3e %3c/g%3e %3c/svg%3e";
@@ -45,7 +41,7 @@ interface fileData {
 
 function DashBoard() {
   const { t } = useTranslation('pages/DashBoard');
-  const [token, setToken] = useState<string | undefined>(Cookies.get('DITokens'));
+  const [token, setToken] = useState<string | undefined>(Cookies.get(AUTH_TOKEN_COOKIE));
   const navigate = useNavigate();
   const profile = useAuth();
 
@@ -75,15 +71,25 @@ function DashBoard() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const currentToken = Cookies.get('DITokens');
+      const currentToken = Cookies.get(AUTH_TOKEN_COOKIE);
       setToken((prev) => (prev !== currentToken ? currentToken : prev));
     }, 1000);
     return () => clearInterval(interval);
   }, []);
 
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => { e.preventDefault(); setIsDragging(true); };
-  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); };
-  const handleDragEnd = (e: React.DragEvent<HTMLDivElement>) => { e.preventDefault(); setIsDragging(false); };
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+  };
+  const handleDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+  };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -102,10 +108,16 @@ function DashBoard() {
   const toggleDropdown = (e: React.MouseEvent, fileType: FileType) => {
     e.stopPropagation();
     if (fileType === type) setDropdownOpen(!dropdownOpen);
-    else { setDropdownOpen(true); setType(fileType); }
+    else {
+      setDropdownOpen(true);
+      setType(fileType);
+    }
   };
 
-  const handleLocalClick = () => { inputRef.current?.click(); setDropdownOpen(false); };
+  const handleLocalClick = () => {
+    inputRef.current?.click();
+    setDropdownOpen(false);
+  };
 
   const handleDriveClick = async () => {
     openPicker({
@@ -122,7 +134,10 @@ function DashBoard() {
           if (pickedFile.mimeType === 'application/pdf') {
             try {
               const accessToken = authResponse?.access_token;
-              if (!accessToken) { alert('Google Drive access token not found.'); return; }
+              if (!accessToken) {
+                alert('Google Drive access token not found.');
+                return;
+              }
               const downloadUrl = `https://www.googleapis.com/drive/v3/files/${pickedFile.id}?alt=media`;
               const response = await fetch(downloadUrl, { headers: { Authorization: `Bearer ${accessToken}` } });
               if (!response.ok) {
@@ -199,13 +214,18 @@ function DashBoard() {
     body.append('type', type);
 
     const xhr = new XMLHttpRequest();
-    xhr.upload.addEventListener('progress', (event) => { if (event.lengthComputable) setIsUploading(true); });
+    xhr.upload.addEventListener('progress', (event) => {
+      if (event.lengthComputable) setIsUploading(true);
+    });
     xhr.onreadystatechange = () => {
       if (xhr.readyState === XMLHttpRequest.DONE) {
         setIsUploading(false);
         if (xhr.status === 200 || xhr.status === 201) {
           setSuccessPopup(true);
-          setTimeout(() => { setSuccessPopup(false); window.location.reload(); }, 1000);
+          setTimeout(() => {
+            setSuccessPopup(false);
+            window.location.reload();
+          }, 1000);
           setFile(null);
         } else {
           const response = JSON.parse(xhr.responseText);
@@ -218,7 +238,7 @@ function DashBoard() {
         }
       }
     };
-    xhr.open('POST', `${process.env.REACT_APP_BE_URI}/pdf-files/upload`);
+    xhr.open('POST', `${API_BASE}/pdf-files/upload`);
     xhr.setRequestHeader('Authorization', `Bearer ${token}`);
     xhr.send(body);
   };
@@ -230,19 +250,23 @@ function DashBoard() {
   const getAllDocument = async () => {
     try {
       setIsLoading(true);
-      const queryParams = new URLSearchParams({ page: currentPage.toString(), limit: '10', isDesc: isDesc ? 'true' : 'false' });
-      const res = await fetch(`${process.env.REACT_APP_BE_URI}/recent-document?${queryParams}`, {
-        method: 'GET',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error((await res.json()).message || 'Error');
-      const responseData = await res.json();
-      setTotalDocs(responseData.data.totalRecords);
-      setPageCount(responseData.data.totalPages);
-      if (responseData.data.returnData.length === 0) setIsNoDocs(true);
-      const newRows: fileData[] = responseData.data.returnData.map((data: any) => {
-        const [time, date] = data.recent.date.split(' ');
-        return { filename: data.pdf.fileName, fileId: data.pdf._id, ownerName: data.user.fullName, ownerId: data.user._id, avatar: data.user.avatar, type: data.pdf.type, date, time };
+      const data = await getRecentDocuments(currentPage, 10, isDesc);
+      if (!data) return;
+      setTotalDocs(data.totalRecords);
+      setPageCount(data.totalPages);
+      if (data.items.length === 0) setIsNoDocs(true);
+      const newRows: fileData[] = data.items.map((item: any) => {
+        const [time, date] = item.recent.date.split(' ');
+        return {
+          filename: item.pdf.fileName,
+          fileId: item.pdf._id,
+          ownerName: item.user.fullName,
+          ownerId: item.user._id,
+          avatar: item.user.avatar,
+          type: item.pdf.type,
+          date,
+          time,
+        };
       });
       setRows((prev) => [...prev, ...newRows]);
     } catch (error) {
@@ -252,22 +276,34 @@ function DashBoard() {
     }
   };
 
-  useEffect(() => { getAllDocument(); }, [currentPage]);
+  useEffect(() => {
+    getAllDocument();
+  }, [currentPage]);
 
   const isFirstRender = useRef(true);
   useEffect(() => {
-    if (isFirstRender.current) { isFirstRender.current = false; return; }
-    setRows([]); setTotalDocs(0); setCurrentPage(1); setPageCount(1);
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    setRows([]);
+    setTotalDocs(0);
+    setCurrentPage(1);
+    setPageCount(1);
     getAllDocument();
   }, [isDesc]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => { if (entries[0].isIntersecting && !isLoading && currentPage < pageCount) setCurrentPage((prev) => prev + 1); },
+      (entries) => {
+        if (entries[0].isIntersecting && !isLoading && currentPage < pageCount) setCurrentPage((prev) => prev + 1);
+      },
       { root: null, rootMargin: '0px', threshold: 1.0 },
     );
     if (loadMoreRef.current) observer.observe(loadMoreRef.current);
-    return () => { if (loadMoreRef.current) observer.unobserve(loadMoreRef.current); };
+    return () => {
+      if (loadMoreRef.current) observer.unobserve(loadMoreRef.current);
+    };
   }, [isLoading, currentPage, pageCount]);
 
   if (!token) return <GuestDashboard />;
@@ -312,8 +348,12 @@ function DashBoard() {
             </Button>
             {dropdownOpen && type === FileType.LUMIN && (
               <div ref={dropdownRef} className={styles.uploadDropdown}>
-                <div className={styles.uploadOption} onClick={handleLocalClick}>📁 {t('From local file')}</div>
-                <div className={styles.uploadOption} onClick={async () => await handleDriveClick()}>☁️ {t('From Google Drive')}</div>
+                <div className={styles.uploadOption} onClick={handleLocalClick}>
+                  📁 {t('From local file')}
+                </div>
+                <div className={styles.uploadOption} onClick={async () => handleDriveClick()}>
+                  ☁️ {t('From Google Drive')}
+                </div>
               </div>
             )}
           </div>
@@ -331,8 +371,12 @@ function DashBoard() {
             </Button>
             {dropdownOpen && type === FileType.DEFAULT && (
               <div ref={dropdownRef} className={styles.uploadDropdown}>
-                <div className={styles.uploadOption} onClick={handleLocalClick}>📁 {t('From local file')}</div>
-                <div className={styles.uploadOption} onClick={async () => await handleDriveClick()}>☁️ {t('From Google Drive')}</div>
+                <div className={styles.uploadOption} onClick={handleLocalClick}>
+                  📁 {t('From local file')}
+                </div>
+                <div className={styles.uploadOption} onClick={async () => handleDriveClick()}>
+                  ☁️ {t('From Google Drive')}
+                </div>
               </div>
             )}
           </div>
@@ -363,60 +407,73 @@ function DashBoard() {
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
-                {!isLoading || rows.length > 0 ? (
-                  rows.map((row) => (
-                    <Table.Tr
-                      key={row.fileId}
-                      className={styles.tableRow}
-                      onClick={() => navigate(`/file/${row.fileId}`)}
-                    >
-                      <Table.Td>
-                        <Group gap="xs" wrap="nowrap">
-                          <Text
-                            fw={row.type === FileType.LUMIN ? 600 : 400}
-                            c={row.type === FileType.LUMIN ? '#EF3C5B' : undefined}
-                            size="sm"
-                            lineClamp={1}
-                          >
-                            {row.filename}
+                {!isLoading || rows.length > 0
+                  ? rows.map((row) => (
+                      <Table.Tr
+                        key={row.fileId}
+                        className={styles.tableRow}
+                        onClick={() => navigate(`/file/${row.fileId}`)}
+                      >
+                        <Table.Td>
+                          <Group gap="xs" wrap="nowrap">
+                            <Text
+                              fw={row.type === FileType.LUMIN ? 600 : 400}
+                              c={row.type === FileType.LUMIN ? '#EF3C5B' : undefined}
+                              size="sm"
+                              lineClamp={1}
+                            >
+                              {row.filename}
+                            </Text>
+                            {row.type === FileType.LUMIN && (
+                              <img src={LUMIN_SVG} alt="lumin" style={{ height: 16, width: 16, flexShrink: 0 }} />
+                            )}
+                          </Group>
+                        </Table.Td>
+                        <Table.Td>
+                          <Group gap="xs" wrap="nowrap">
+                            <Avatar
+                              src={
+                                row.avatar || 'https://i.pinimg.com/736x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg'
+                              }
+                              size="sm"
+                              radius="xl"
+                            />
+                            <Text size="sm">
+                              {row.ownerName}{' '}
+                              {row.ownerId === profile?._id && (
+                                <Text span c="blue" size="xs">
+                                  {t('(You)')}
+                                </Text>
+                              )}
+                            </Text>
+                          </Group>
+                        </Table.Td>
+                        <Table.Td>
+                          <Text size="sm" fw={500}>
+                            {row.date}
                           </Text>
-                          {row.type === FileType.LUMIN && (
-                            <img src={LUMIN_SVG} alt="lumin" style={{ height: 16, width: 16, flexShrink: 0 }} />
-                          )}
-                        </Group>
-                      </Table.Td>
-                      <Table.Td>
-                        <Group gap="xs" wrap="nowrap">
-                          <Avatar
-                            src={row.avatar || 'https://i.pinimg.com/736x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg'}
-                            size="sm"
-                            radius="xl"
-                          />
-                          <Text size="sm">
-                            {row.ownerName} {row.ownerId === profile?._id && <Text span c="blue" size="xs">{t('(You)')}</Text>}
+                          <Text size="xs" c="dimmed">
+                            {row.time}
                           </Text>
-                        </Group>
-                      </Table.Td>
-                      <Table.Td>
-                        <Text size="sm" fw={500}>{row.date}</Text>
-                        <Text size="xs" c="dimmed">{row.time}</Text>
-                      </Table.Td>
-                    </Table.Tr>
-                  ))
-                ) : (
-                  Array.from({ length: 5 }).map((_, index) => (
-                    <Table.Tr key={index}>
-                      <Table.Td><Skeleton height={20} radius="sm" /></Table.Td>
-                      <Table.Td>
-                        <Group gap="xs">
-                          <Skeleton height={32} circle />
-                          <Skeleton height={20} width={120} radius="sm" />
-                        </Group>
-                      </Table.Td>
-                      <Table.Td><Skeleton height={20} width={80} radius="sm" /></Table.Td>
-                    </Table.Tr>
-                  ))
-                )}
+                        </Table.Td>
+                      </Table.Tr>
+                    ))
+                  : Array.from({ length: 5 }).map((_, index) => (
+                      <Table.Tr key={index}>
+                        <Table.Td>
+                          <Skeleton height={20} radius="sm" />
+                        </Table.Td>
+                        <Table.Td>
+                          <Group gap="xs">
+                            <Skeleton height={32} circle />
+                            <Skeleton height={20} width={120} radius="sm" />
+                          </Group>
+                        </Table.Td>
+                        <Table.Td>
+                          <Skeleton height={20} width={80} radius="sm" />
+                        </Table.Td>
+                      </Table.Tr>
+                    ))}
               </Table.Tbody>
             </Table>
           </ScrollArea>

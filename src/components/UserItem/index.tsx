@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { Avatar, Group, Text, Select } from '@mantine/core';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
 import { useAuth } from '../../layout/DashBoardLayout';
 import { SharedUser } from '../../pages/PdfViewer';
-import Cookies from 'js-cookie';
-import { useTranslation } from 'react-i18next';
-import { Avatar, Group, Text, Select } from '@mantine/core';
+import { getUser } from '../../services/graphServices';
 
 export interface UserItemInterface {
   userId: string;
@@ -13,44 +14,25 @@ export interface UserItemInterface {
   access: string | undefined;
 }
 
-export function UserItem({ sharedUser, setSharedUser }: { sharedUser: SharedUser | null; setSharedUser: Function }) {
+export function UserItem({ sharedUser }: { sharedUser: SharedUser | null }) {
   const { t } = useTranslation('components/UserItem');
   const profile = useAuth();
-  const token = Cookies.get('DITokens');
   const [access, setAccess] = useState(sharedUser?.access || 'View');
   const [userData, setUserData] = useState<UserItemInterface | null>(null);
 
   const handleChange = (value: string | null) => {
     if (!value || !sharedUser) return;
     setAccess(value);
-    setSharedUser((prev: SharedUser[]) =>
-      prev.map((user) => (user.userId === sharedUser.userId ? { ...user, access: value } : user)),
-    );
   };
 
   useEffect(() => {
-    if (sharedUser?.userId) getInformation();
-  }, [sharedUser?.userId]);
-
-  const getInformation = async () => {
-    try {
-      const res = await fetch(`${process.env.REACT_APP_BE_URI}/user/user-information/${sharedUser?.userId}`, {
-        method: 'GET',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error((await res.json()).message || 'Error');
-      const responseData = await res.json();
-      setUserData({
-        userId: responseData.data._id,
-        fullName: responseData.data.fullName,
-        gmail: responseData.data.gmail,
-        avatar: responseData.data.avatar,
-        access: sharedUser?.access,
-      });
-    } catch (error) {
-      console.error('getInformation error:', error);
-    }
-  };
+    if (!sharedUser?.userId) return;
+    getUser(sharedUser.userId)
+      .then((data) => {
+        if (data) setUserData({ ...data, userId: data._id, access: sharedUser?.access });
+      })
+      .catch(console.error);
+  }, [sharedUser?.userId, sharedUser?.access]);
 
   return (
     <Group justify="space-between" py="xs">
@@ -63,9 +45,15 @@ export function UserItem({ sharedUser, setSharedUser }: { sharedUser: SharedUser
         <div>
           <Text size="sm" fw={600}>
             {userData?.fullName || 'No Name'}{' '}
-            {userData?.userId === profile?._id && <Text span c="blue" size="xs">{t('(You)')}</Text>}
+            {userData?.userId === profile?._id && (
+              <Text span c="blue" size="xs">
+                {t('(You)')}
+              </Text>
+            )}
           </Text>
-          <Text size="xs" c="dimmed">{userData?.gmail || 'N/A'}</Text>
+          <Text size="xs" c="dimmed">
+            {userData?.gmail || 'N/A'}
+          </Text>
         </div>
       </Group>
       <Select

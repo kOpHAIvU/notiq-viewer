@@ -1,8 +1,12 @@
+import { TextInput, Paper, Avatar, Text, Stack } from '@mantine/core';
 import { useEffect, useRef, useState } from 'react';
-import Cookies from 'js-cookie';
+
 import { SharedUser } from '../../pages/PdfViewer';
-import { TextInput, Paper, Avatar, Text, Group, Stack } from '@mantine/core';
+import { searchUsers } from '../../services/graphServices';
+
 import styles from './SearchUser.module.scss';
+
+const DEFAULT_AVATAR = 'https://i.pinimg.com/736x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg';
 
 interface User {
   _id: string;
@@ -20,47 +24,28 @@ export function SearchUser({
   sharedUser: SharedUser[] | undefined;
   setSharedUser: Function;
 }) {
-  const token = Cookies.get('DITokens');
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [userData, setUserData] = useState<User[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [debounceTimeout, setDebounceTimeout] = useState<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    if (!searchTerm) { setUserData([]); setShowDropdown(false); return; }
-    if (debounceTimeout) clearTimeout(debounceTimeout);
-    const timeout = setTimeout(() => searchUser(searchTerm), 500);
-    setDebounceTimeout(timeout);
-  }, [searchTerm]);
-
-  const searchUser = async (input: string) => {
-    try {
-      const res = await fetch(`${process.env.REACT_APP_BE_URI}/user/search-user`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fileId, searchInput: input }),
-      });
-      if (!res.ok) throw new Error((await res.json()).message || 'Error');
-      const responseData = await res.json();
-      if (responseData.data.user.length > 0) {
-        const newUser: User[] = responseData.data.user.map((data: any) => ({
-          _id: data._id,
-          avatar: data.avatar || 'https://i.pinimg.com/736x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg',
-          fullName: data.fullName,
-          gmail: data.gmail,
-        }));
-        const filtered = newUser.filter((u) => !sharedUser?.some((s) => s.userId === u._id));
-        setUserData(filtered);
-        setShowDropdown(true);
-      } else {
-        setUserData([]);
-        setShowDropdown(false);
-      }
-    } catch (error) {
-      console.error('Search error:', error);
+    if (!searchTerm) {
+      setUserData([]);
+      setShowDropdown(false);
+      return;
     }
-  };
+    const timeout = setTimeout(() => {
+      searchUsers(searchTerm, fileId)
+        .then((users) => {
+          const filtered = users.filter((u) => !sharedUser?.some((s) => s.userId === u._id));
+          setUserData(filtered.map((u) => ({ ...u, avatar: u.avatar || DEFAULT_AVATAR })));
+          setShowDropdown(filtered.length > 0);
+        })
+        .catch(console.error);
+    }, 500);
+    return () => clearTimeout(timeout);
+  }, [searchTerm, fileId, sharedUser]);
 
   return (
     <div className={styles.wrapper}>
@@ -68,7 +53,10 @@ export function SearchUser({
         ref={inputRef}
         placeholder="Search by email or name"
         value={searchTerm}
-        onChange={(e) => { setUserData([]); setSearchTerm(e.target.value); }}
+        onChange={(e) => {
+          setUserData([]);
+          setSearchTerm(e.target.value);
+        }}
         size="sm"
         radius="md"
       />
@@ -88,8 +76,12 @@ export function SearchUser({
               >
                 <Avatar src={user.avatar} size="sm" radius="xl" />
                 <div>
-                  <Text size="sm" fw={600}>{user.fullName || 'No Name'}</Text>
-                  <Text size="xs" c="dimmed">{user.gmail}</Text>
+                  <Text size="sm" fw={600}>
+                    {user.fullName || 'No Name'}
+                  </Text>
+                  <Text size="xs" c="dimmed">
+                    {user.gmail}
+                  </Text>
                 </div>
               </div>
             ))}

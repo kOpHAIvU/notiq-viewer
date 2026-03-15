@@ -1,8 +1,12 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'; // Import React
-import styles from './DashBoardLayout.module.scss';
 import classNames from 'classnames/bind';
 import Cookies from 'js-cookie';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+
 import Header from '../../components/Header';
+import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
+import { getMe } from '../../services/graphServices';
+
+import styles from './DashBoardLayout.module.scss';
 
 const cx = classNames.bind(styles);
 
@@ -10,7 +14,7 @@ interface DashBoardLayoutProps {
   children: React.ReactNode;
 }
 
-interface ProfileType {
+export interface ProfileType {
   _id: string;
   gmail: string;
   fullName: string;
@@ -24,49 +28,17 @@ const AuthContext = createContext<ProfileType | null>(null);
 export const useAuth = () => useContext(AuthContext);
 
 const DashBoardLayout: React.FC<DashBoardLayoutProps> = ({ children }) => {
-  const token = Cookies.get('DITokens');
+  const token = Cookies.get(AUTH_TOKEN_COOKIE);
   const [profile, setProfile] = useState<ProfileType | null>(null);
 
-  const getProfile = async () => {
-    try {
-      const res = await fetch(`${process.env.REACT_APP_BE_URI}/user/profile`, {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      if (!res.ok) {
-        const errorData = await res.json();
-        console.log('Error Response:', errorData);
-        Cookies.remove('DITokens');
-        throw new Error(errorData.message || 'Invalid credentials');
-      }
-
-      const responseData = await res.json();
-      // console.log('Response: ', responseData.data);
-      const data = responseData.data;
-      setProfile({
-        _id: data._id,
-        gmail: data.gmail,
-        fullName: data.fullName,
-        avatar: data.avatar,
-        accountType: data.accountType,
-        isActive: data.isActive,
-      });
-    } catch (error) {
-      console.error('Post subject error:', error);
-      return;
-    }
-  };
-
   useEffect(() => {
-    const profile = async () => {
-      if (token) await getProfile();
-    };
-
-    profile();
-  }, []);
+    if (!token) return;
+    getMe()
+      .then((data) => setProfile(data ?? null))
+      .catch(() => {
+        Cookies.remove(AUTH_TOKEN_COOKIE);
+      });
+  }, [token]);
 
   return (
     <AuthContext.Provider value={profile}>
