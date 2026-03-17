@@ -11,168 +11,46 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ActionIcon, Button, Group, Select, Text, Tooltip } from '@mantine/core';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { Document, Page, pdfjs } from 'react-pdf';
 
+import { usePdfViewer, ZOOM_LEVELS } from './usePdfViewer';
 import { Loading } from '../../components/Loading';
 import { NoPermission } from '../../components/NoPermission';
 import { PermissionBox } from '../../components/PermissionBox';
 import NotFoundLayout from '../../layout/NotFoundLayout';
-import { getPdfFile } from '../../services/graphServices';
 
 import styles from './PdfViewer.module.scss';
 
 // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/restrict-template-expressions
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
-export interface SharedLink {
-  access: string;
-  token: string;
-  _id: string;
-}
-
-export interface SharedUser {
-  userId: string;
-  access: string;
-}
-
-export interface PdfData {
-  _id: string;
-  url: string;
-  ownerId: string;
-  access: string;
-  fileName: string;
-  sharedLink: SharedLink[];
-  sharedWith: SharedUser[];
-  isPublic: boolean;
-  updatedAt: string;
-}
-
-const ZOOM_LEVELS = [
-  { value: '0.5', label: '50%' },
-  { value: '0.75', label: '75%' },
-  { value: '0.9', label: '90%' },
-  { value: '1', label: '100%' },
-  { value: '1.25', label: '125%' },
-  { value: '1.5', label: '150%' },
-  { value: '2', label: '200%' },
-];
-
 const PdfViewer: React.FC = () => {
-  const { t } = useTranslation('pages/PdfViewer');
-
-  const navigate = useNavigate();
-  const { id } = useParams();
-  const [searchParams] = useSearchParams();
-  const shared = searchParams.get('shared');
-
-  const [permissionPopup, setPermissionPopup] = useState(false);
-  const [pdfData, setPdfData] = useState<PdfData | null>(null);
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const [fileStatus, setFileStatus] = useState<string>('');
-  const [isOwner, setIsOwner] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-
-  const [numPages, setNumPages] = useState<number>(0);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageInput, setPageInput] = useState<number>(1);
-  const [scale, setScale] = useState<number>(1);
-
+  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
-
-  // Fetch PDF metadata + URL
-  useEffect(() => {
-    if (!id) return;
-    getPdfFile(id, shared ?? undefined)
-      .then(({ data: d, error }) => {
-        setIsLoading(false);
-        if (error) {
-          setFileStatus(error === 'Not found' ? 'Not found' : 'No permission');
-          return;
-        }
-        if (!d) return;
-        const pdf: PdfData = {
-          _id: d.file._id,
-          url: d.url,
-          ownerId: d.file.ownerId,
-          access: d.access,
-          fileName: d.file.fileName,
-          sharedLink: d.file.sharedLink,
-          sharedWith: d.file.sharedWith,
-          isPublic: d.file.isPublic,
-          updatedAt: d.file.updatedAt,
-        };
-        setPdfData(pdf);
-        setPdfUrl(d.url);
-        setIsOwner(d.access === 'Owner');
-      })
-      .catch(() => {
-        setIsLoading(false);
-        setFileStatus('Not found');
-      });
-  }, [id, shared]);
-
-  const onDocumentLoadSuccess = () => {
-    setNumPages(numPages);
-    setCurrentPage(1);
-    setPageInput(1);
-  };
-
-  const goToPage = (page: number) => {
-    const clamped = Math.max(1, Math.min(numPages, page));
-    setCurrentPage(clamped);
-    setPageInput(clamped);
-  };
-
-  const zoomIn = () => {
-    const idx = ZOOM_LEVELS.findIndex((z) => parseFloat(z.value) === scale);
-    if (idx < ZOOM_LEVELS.length - 1) setScale(parseFloat(ZOOM_LEVELS[idx + 1].value));
-  };
-
-  const zoomOut = () => {
-    const idx = ZOOM_LEVELS.findIndex((z) => parseFloat(z.value) === scale);
-    if (idx > 0) setScale(parseFloat(ZOOM_LEVELS[idx - 1].value));
-  };
-
-  const handleDownload = () => {
-    if (!pdfUrl || !pdfData) return;
-    const a = document.createElement('a');
-    a.href = pdfUrl;
-    a.download = pdfData.fileName;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.click();
-  };
-
-  // Keyboard + wheel zoom
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!e.ctrlKey) return;
-      if (e.key === '=' || e.key === '+') {
-        e.preventDefault();
-        zoomIn();
-      }
-      if (e.key === '-' || e.key === '_') {
-        e.preventDefault();
-        zoomOut();
-      }
-    };
-    const handleWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey) return;
-      e.preventDefault();
-      if (e.deltaY < 0) zoomIn();
-      else zoomOut();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('wheel', handleWheel);
-    };
-  }, [scale]); // eslint-disable-line
+  const {
+    navigate,
+    permissionPopup,
+    setPermissionPopup,
+    pdfData,
+    pdfUrl,
+    fileStatus,
+    isOwner,
+    isLoading,
+    numPages,
+    currentPage,
+    pageInput,
+    scale,
+    setScale,
+    setPageInput,
+    onDocumentLoadSuccess,
+    goToPage,
+    zoomIn,
+    zoomOut,
+    downloadFile,
+  } = usePdfViewer();
 
   if (fileStatus === 'Not found') return <NotFoundLayout />;
   if (fileStatus === 'No permission') return <NoPermission />;
@@ -187,7 +65,6 @@ const PdfViewer: React.FC = () => {
 
   return (
     <div className={styles.wrapper}>
-      {/* Top toolbar */}
       <div className={styles.toolbar}>
         <Group gap="sm">
           <ActionIcon variant="subtle" color="white" size="lg" onClick={() => navigate(-1)}>
@@ -208,7 +85,7 @@ const PdfViewer: React.FC = () => {
               onClick={() => setPermissionPopup(true)}
               className={styles.toolbarBtn}
             >
-              {t('Share')}
+              {t('pdfViewer.share')}
             </Button>
           )}
           <Button
@@ -216,15 +93,14 @@ const PdfViewer: React.FC = () => {
             size="xs"
             radius="md"
             leftSection={<FontAwesomeIcon icon={faDownload} />}
-            onClick={handleDownload}
+            onClick={downloadFile}
             className={styles.toolbarBtn}
           >
-            {t('Download')}
+            {t('pdfViewer.download')}
           </Button>
         </Group>
       </div>
 
-      {/* PDF Content */}
       <div className={styles.content} ref={containerRef}>
         <Document
           file={pdfUrl}
@@ -236,7 +112,7 @@ const PdfViewer: React.FC = () => {
           }
           error={
             <div className={styles.loadingWrapper}>
-              <Text c="red">Failed to load PDF.</Text>
+              <Text c="red">{t('pdfViewer.failedToLoadPdf')}</Text>
             </div>
           }
           className={styles.document}
@@ -251,11 +127,9 @@ const PdfViewer: React.FC = () => {
         </Document>
       </div>
 
-      {/* Bottom controls bar */}
       <div className={styles.controls}>
-        {/* Zoom */}
         <Group gap="xs" wrap="nowrap">
-          <Tooltip label="Zoom out (Ctrl -)">
+          <Tooltip label={t('pdfViewer.zoomOutTooltip')}>
             <ActionIcon variant="subtle" color="dark" radius="md" disabled={scale <= 0.5} onClick={zoomOut}>
               <FontAwesomeIcon icon={faMinus} />
             </ActionIcon>
@@ -264,7 +138,7 @@ const PdfViewer: React.FC = () => {
           <Select
             data={ZOOM_LEVELS}
             value={scale.toString()}
-            onChange={(v) => v && setScale(parseFloat(v))}
+            onChange={(value) => value && setScale(parseFloat(value))}
             size="xs"
             radius="md"
             w={80}
@@ -272,19 +146,17 @@ const PdfViewer: React.FC = () => {
             classNames={{ input: styles.zoomInput }}
           />
 
-          <Tooltip label="Zoom in (Ctrl +)">
+          <Tooltip label={t('pdfViewer.zoomInTooltip')}>
             <ActionIcon variant="subtle" color="dark" radius="md" disabled={scale >= 2} onClick={zoomIn}>
               <FontAwesomeIcon icon={faPlus} />
             </ActionIcon>
           </Tooltip>
         </Group>
 
-        {/* Divider */}
         <div className={styles.divider} />
 
-        {/* Pagination */}
         <Group gap="xs" wrap="nowrap">
-          <Tooltip label="First page">
+          <Tooltip label={t('pdfViewer.firstPageTooltip')}>
             <ActionIcon
               variant="subtle"
               color="dark"
@@ -295,7 +167,7 @@ const PdfViewer: React.FC = () => {
               <FontAwesomeIcon icon={faAnglesLeft} />
             </ActionIcon>
           </Tooltip>
-          <Tooltip label="Previous page">
+          <Tooltip label={t('pdfViewer.previousPageTooltip')}>
             <ActionIcon
               variant="subtle"
               color="dark"
@@ -313,20 +185,20 @@ const PdfViewer: React.FC = () => {
               min={1}
               max={numPages}
               value={pageInput}
-              onChange={(e) => setPageInput(Number(e.target.value))}
+              onChange={(event) => setPageInput(Number(event.target.value))}
               onBlur={() => goToPage(pageInput)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') goToPage(pageInput);
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') goToPage(pageInput);
               }}
               className={styles.pageInput}
-              aria-label="Page number"
+              aria-label={t('pdfViewer.pageNumberInputLabel')}
             />
             <Text size="sm" c="dimmed" style={{ whiteSpace: 'nowrap' }}>
               / {numPages}
             </Text>
           </Group>
 
-          <Tooltip label="Next page">
+          <Tooltip label={t('pdfViewer.nextPageTooltip')}>
             <ActionIcon
               variant="subtle"
               color="dark"
@@ -337,7 +209,7 @@ const PdfViewer: React.FC = () => {
               <FontAwesomeIcon icon={faAngleRight} />
             </ActionIcon>
           </Tooltip>
-          <Tooltip label="Last page">
+          <Tooltip label={t('pdfViewer.lastPageTooltip')}>
             <ActionIcon
               variant="subtle"
               color="dark"
@@ -351,9 +223,7 @@ const PdfViewer: React.FC = () => {
         </Group>
       </div>
 
-      {permissionPopup && (
-        <PermissionBox access={pdfData?.access} setPermissionPopup={setPermissionPopup} pdfData={pdfData} />
-      )}
+      {permissionPopup && <PermissionBox setPermissionPopup={setPermissionPopup} pdfData={pdfData} />}
     </div>
   );
 };

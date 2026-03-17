@@ -1,12 +1,8 @@
-import { client } from '../../apollo';
-import { USE_GRAPHQL } from '../../constants/graphConstant';
-import {
-  GET_PDF_FILE,
-  GET_RECENT_DOCUMENTS,
-  SET_PDF_FILE_PUBLIC,
-  ADD_USER_PERMISSION,
-} from '../../graphql/PdfFileGraph';
-import { restFetch } from '../restClient';
+import { USE_GRAPHQL } from '~/constants/graphConstant';
+import { ADD_USER_PERMISSION, SET_PDF_FILE_PUBLIC } from '~/graphql/mutations/pdfFile';
+import { GET_PDF_FILE, GET_RECENT_DOCUMENTS } from '~/graphql/queries/pdfFile';
+import { client } from '~/services/apollo/client';
+import { restFetch } from '~/services/restClient';
 
 export interface SharedLink {
   _id: string;

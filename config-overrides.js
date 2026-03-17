@@ -1,3 +1,9 @@
-import { override, useBabelRc } from 'customize-cra';
+const path = require('path');
 
-export default override((config, env) => useBabelRc()(config, env));
+module.exports = function override(config) {
+  config.resolve.alias = {
+    ...config.resolve.alias,
+    '~': path.resolve(__dirname, 'src'),
+  };
+  return config;
+};

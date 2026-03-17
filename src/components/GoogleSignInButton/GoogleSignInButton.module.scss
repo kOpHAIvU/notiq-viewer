@@ -1,0 +1,11 @@
+.googleBtn {
+  height: auto;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+}
+
+.googleBtnLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mantine-spacing-xs);
+}

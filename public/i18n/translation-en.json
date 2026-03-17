@@ -6,7 +6,14 @@
     "signIn": "Sign In",
     "signUp": "Sign Up",
     "email": "Email",
-    "password": "Password"
+    "password": "Password",
+    "you": "(You)"
+  },
+  "header": {
+    "greeting": "Good day",
+    "logout": "Logout",
+    "Good day": "Good day",
+    "Logout": "Logout"
   },
   "guestDashboard": {
     "welcome": "Welcome to PDF Desk",
@@ -17,16 +24,33 @@
     "email": "Input email address",
     "password": "Input password"
   },
+  "validation": {
+    "required": "Mandatory field",
+    "invalidEmail": "Wrong format",
+    "invalidPassword": "Password must be 8+ chars with upper, lower, number & symbol.",
+    "passwordMismatch": "Passwords do not match",
+    "emailAlreadyRegistered": "Email already registered. Please sign in or use another email.",
+    "gmailUsed": "Gmail has been used.",
+    "accountInactive": "Account isn't active yet."
+  },
+  "googleSignIn": {
+    "missingClientId": "Google Client ID not configured",
+    "unavailable": "Google Sign-In unavailable"
+  },
   "signIn": {
     "welcome": "Welcome back to PDF Desk",
     "continueWithGoogle": "Continue with Google",
-    "defaultError": "This email address is currently being used with email & password. Please sign in with email & password",
+    "defaultError": "Google sign-in failed. Please try again.",
+    "userNotFoundError": "User not found. Please sign up first.",
+    "invalidPasswordError": "Invalid password.",
+    "emailPasswordAccountError": "This email address is currently being used with email & password. Please sign in with email & password.",
     "gmailAccountError": "This email address is associated with a Google account. Please sign in using Google Sign-In.",
     "doNotHaveAnAccount": "Do not have an account?",
     "alreadyHaveAnAccount": "Already have an account?"
   },
   "signUp": {
     "welcome": "Create your DI-PDF account",
+    "defaultError": "Sign up failed. Please try again.",
     "fullName": "Full name",
     "email": "Email",
     "password": "Password",
@@ -37,5 +61,133 @@
     "serviceAndPolicy": "I accept all <b>Terms of Service</b> and <b>Privacy Policy</b>",
     "verifyEmail": "Verify your email address",
     "emailNotification": "We've just sent a verification email to. Please check your inbox <b>{{email}}</b>."
-  }
+  },
+  "dashboard": {
+    "dragAndDrop": "Drag and drop PDF files here to upload",
+    "recentDocuments": "Recent Documents",
+    "totalDocuments": "Total {{count}} documents",
+    "luminUpload": "Lumin Upload",
+    "defaultUpload": "Default Upload",
+    "fromLocalFile": "From local file",
+    "fromGoogleDrive": "From Google Drive",
+    "fileName": "File name",
+    "documentOwner": "Document Owner",
+    "lastUpdated": "Last Updated",
+    "uploadValidationError": "Please ensure the upload file is not more than 20MB and in .pdf format.",
+    "googleDriveTokenMissing": "Google Drive access token not found.",
+    "googleDriveLoadFailed": "Failed to load file from Google Drive.",
+    "passwordProtectedFileError": "Please ensure the upload file does not require any password.",
+    "outOfMemory": "You have used up all 1GB of space.",
+    "uploadFailed": "Upload failed. Please try again."
+  },
+  "pdfViewer": {
+    "share": "Share",
+    "download": "Download",
+    "failedToLoadPdf": "Failed to load PDF.",
+    "zoomOutTooltip": "Zoom out (Ctrl -)",
+    "zoomInTooltip": "Zoom in (Ctrl +)",
+    "firstPageTooltip": "First page",
+    "previousPageTooltip": "Previous page",
+    "nextPageTooltip": "Next page",
+    "lastPageTooltip": "Last page",
+    "pageNumberInputLabel": "Page number"
+  },
+  "permissionBox": {
+    "shareTitle": "Share \"{{fileName}}\"",
+    "publicAccess": "Public Access",
+    "editorSharedLink": "Editor shared link",
+    "editorSharedLinkDescription": "Anyone with an Internet connection and this link can edit it.",
+    "viewerSharedLink": "Viewer shared link",
+    "viewerSharedLinkDescription": "Anyone with an Internet connection and this link can view it.",
+    "copyLink": "Copy link",
+    "public": "Public",
+    "private": "Private"
+  },
+  "searchUser": {
+    "searchPlaceholder": "Search by email or name",
+    "emptyName": "No Name"
+  },
+  "adminItem": {
+    "owner": "Owner",
+    "emptyName": "No Name",
+    "emptyEmail": "N/A"
+  },
+  "userItem": {
+    "edit": "Edit",
+    "view": "View",
+    "remove": "Remove",
+    "emptyName": "No Name",
+    "emptyEmail": "N/A"
+  },
+  "noPermission": {
+    "oops": "Oops,",
+    "message": "You don't have permission to access this file.",
+    "goToDashboard": "Go to Dashboard"
+  },
+  "docsEmpty": {
+    "noDocsFound": "No documents found",
+    "uploadFirstPdf": "Upload your first PDF to get started",
+    "upload": "Upload",
+    "fromLocalFile": "From local file",
+    "fromGoogleDrive": "From Google Drive"
+  },
+  "accessibility": {
+    "logo": "Logo",
+    "emailIllustration": "Email illustration",
+    "luminIcon": "Lumin icon",
+    "avatar": "Avatar",
+    "userIllustration": "User illustration",
+    "noPermissionIllustration": "No permission illustration",
+    "noDocumentsIllustration": "No documents illustration"
+  },
+  "or": "or",
+  "Mandatory field": "Mandatory field",
+  "Wrong format": "Wrong format",
+  "Password must be 8+ chars with upper, lower, number & symbol.": "Password must be 8+ chars with upper, lower, number & symbol.",
+  "Passwords do not match": "Passwords do not match",
+  "Gmail has been used.": "Gmail has been used.",
+  "Account isn't active yet.": "Account isn't active yet.",
+  "Please ensure the upload file is not more than 20MB and in .pdf format.": "Please ensure the upload file is not more than 20MB and in .pdf format.",
+  "Please ensure the upload file does not require any password.": "Please ensure the upload file does not require any password.",
+  "You have used up all 1GB of space.": "You have used up all 1GB of space.",
+  "Recent Document": "Recent Document",
+  "Total": "Total",
+  "documents": "documents",
+  "Lumin Upload": "Lumin Upload",
+  "Default Upload": "Default Upload",
+  "From local file": "From local file",
+  "From Google Drive": "From Google Drive",
+  "File name": "File name",
+  "Document Owner": "Document Owner",
+  "Last Updated": "Last Updated",
+  "Drag and drop PDF files here to upload": "Drag and drop PDF files here to upload",
+  "(You)": "(You)",
+  "Share": "Share",
+  "Public Access": "Public Access",
+  "Editor shared link": "Editor shared link",
+  "Anyone with an Internet connection and this link can edit it.": "Anyone with an Internet connection and this link can edit it.",
+  "Viewer shared link": "Viewer shared link",
+  "Anyone with an Internet connection and this link can view it.": "Anyone with an Internet connection and this link can view it.",
+  "Copy link": "Copy link",
+  "Public": "Public",
+  "Private": "Private",
+  "Save": "Save",
+  "Go to DashBoard": "Go to Dashboard",
+  "Go To DashBoard": "Go to Dashboard",
+  "Upload your first PDF to get started": "Upload your first PDF to get started",
+  "upload": "Upload",
+  "noDocsFound": "No documents found",
+  "owner": "Owner",
+  "Edit": "Edit",
+  "View": "View",
+  "Remove": "Remove",
+  "ERROR": "ERROR",
+  "Page not found": "Page not found",
+  "The page you're looking for doesn't exist or has been moved.": "The page you're looking for doesn't exist or has been moved.",
+  "Uploaded successfully": "Uploaded successfully",
+  "Cannot upload this file": "Cannot upload this file",
+  "On uploading": "On uploading",
+  "Unable to update permissions": "Unable to update permissions",
+  "Permission updated successfully": "Permission updated successfully",
+  "On saving": "On saving"
 }

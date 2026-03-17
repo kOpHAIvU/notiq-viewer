@@ -6,7 +6,14 @@
     "signIn": "Đăng nhập",
     "signUp": "Đăng ký",
     "email": "Email",
-    "password": "Mật khẩu"
+    "password": "Mật khẩu",
+    "you": "(Bạn)"
+  },
+  "header": {
+    "greeting": "Xin chào",
+    "logout": "Đăng xuất",
+    "Good day": "Xin chào",
+    "Logout": "Đăng xuất"
   },
   "guestDashboard": {
     "welcome": "Chào mừng đến với PDF Desk",
@@ -17,16 +24,33 @@
     "email": "Nhập địa chỉ email",
     "password": "Nhập mật khẩu"
   },
+  "validation": {
+    "required": "Trường bắt buộc",
+    "invalidEmail": "Sai định dạng",
+    "invalidPassword": "Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.",
+    "passwordMismatch": "Mật khẩu không khớp",
+    "emailAlreadyRegistered": "Email đã được đăng ký. Vui lòng đăng nhập hoặc dùng email khác.",
+    "gmailUsed": "Email này đã được sử dụng.",
+    "accountInactive": "Tài khoản chưa được kích hoạt."
+  },
+  "googleSignIn": {
+    "missingClientId": "Chưa cấu hình Google Client ID",
+    "unavailable": "Google Sign-In hiện không khả dụng"
+  },
   "signIn": {
     "welcome": "Chào mừng trở lại PDF Desk",
     "continueWithGoogle": "Tiếp tục với Google",
-    "defaultError": "Địa chỉ email này đã được sử dụng với email & mật khẩu. Vui lòng đăng nhập với email & mật khẩu",
+    "defaultError": "Đăng nhập Google thất bại. Vui lòng thử lại.",
+    "userNotFoundError": "Không tìm thấy người dùng. Vui lòng đăng ký trước.",
+    "invalidPasswordError": "Mật khẩu không đúng.",
+    "emailPasswordAccountError": "Địa chỉ email này đang được sử dụng với email và mật khẩu. Vui lòng đăng nhập bằng email và mật khẩu.",
     "gmailAccountError": "Địa chỉ email này đã được liên kết với tài khoản Google. Vui lòng đăng nhập bằng Google Sign-In.",
     "doNotHaveAnAccount": "Không có tài khoản?",
     "alreadyHaveAnAccount": "Đã có tài khoản?"
   },
   "signUp": {
     "welcome": "Tạo tài khoản DI-PDF của bạn",
+    "defaultError": "Đăng ký thất bại. Vui lòng thử lại.",
     "fullName": "Họ và tên",
     "email": "Email",
     "password": "Mật khẩu",
@@ -37,5 +61,133 @@
     "serviceAndPolicy": "Tôi đồng ý với tất cả <b>Điều khoản dịch vụ</b> và <b>Chính sách bảo mật</b>",
     "verifyEmail": "Xác thực địa chỉ email của bạn",
     "emailNotification": "Chúng tôi vừa gửi email xác thực đến. Vui lòng kiểm tra hộp thư <b>{{email}}</b>."
-  }
+  },
+  "dashboard": {
+    "dragAndDrop": "Kéo và thả tệp PDF vào đây để tải lên",
+    "recentDocuments": "Tài liệu gần đây",
+    "totalDocuments": "Tổng cộng {{count}} tài liệu",
+    "luminUpload": "Tải lên Lumin",
+    "defaultUpload": "Tải lên mặc định",
+    "fromLocalFile": "Từ tệp trên máy",
+    "fromGoogleDrive": "Từ Google Drive",
+    "fileName": "Tên tệp",
+    "documentOwner": "Người sở hữu tài liệu",
+    "lastUpdated": "Cập nhật gần nhất",
+    "uploadValidationError": "Vui lòng đảm bảo tệp tải lên không vượt quá 20MB và có định dạng .pdf.",
+    "googleDriveTokenMissing": "Không tìm thấy token truy cập Google Drive.",
+    "googleDriveLoadFailed": "Không thể tải tệp từ Google Drive.",
+    "passwordProtectedFileError": "Vui lòng đảm bảo tệp tải lên không yêu cầu mật khẩu.",
+    "outOfMemory": "Bạn đã sử dụng hết 1GB dung lượng.",
+    "uploadFailed": "Tải tệp thất bại. Vui lòng thử lại."
+  },
+  "pdfViewer": {
+    "share": "Chia sẻ",
+    "download": "Tải xuống",
+    "failedToLoadPdf": "Không thể tải tệp PDF.",
+    "zoomOutTooltip": "Thu nhỏ (Ctrl -)",
+    "zoomInTooltip": "Phóng to (Ctrl +)",
+    "firstPageTooltip": "Trang đầu",
+    "previousPageTooltip": "Trang trước",
+    "nextPageTooltip": "Trang sau",
+    "lastPageTooltip": "Trang cuối",
+    "pageNumberInputLabel": "Số trang"
+  },
+  "permissionBox": {
+    "shareTitle": "Chia sẻ \"{{fileName}}\"",
+    "publicAccess": "Quyền truy cập công khai",
+    "editorSharedLink": "Liên kết chỉnh sửa",
+    "editorSharedLinkDescription": "Bất kỳ ai có kết nối Internet và liên kết này đều có thể chỉnh sửa.",
+    "viewerSharedLink": "Liên kết xem",
+    "viewerSharedLinkDescription": "Bất kỳ ai có kết nối Internet và liên kết này đều có thể xem.",
+    "copyLink": "Sao chép liên kết",
+    "public": "Công khai",
+    "private": "Riêng tư"
+  },
+  "searchUser": {
+    "searchPlaceholder": "Tìm theo email hoặc tên",
+    "emptyName": "Chưa có tên"
+  },
+  "adminItem": {
+    "owner": "Chủ sở hữu",
+    "emptyName": "Chưa có tên",
+    "emptyEmail": "Không có"
+  },
+  "userItem": {
+    "edit": "Chỉnh sửa",
+    "view": "Xem",
+    "remove": "Xóa",
+    "emptyName": "Chưa có tên",
+    "emptyEmail": "Không có"
+  },
+  "noPermission": {
+    "oops": "Rất tiếc,",
+    "message": "Bạn không có quyền truy cập tệp này.",
+    "goToDashboard": "Về trang Dashboard"
+  },
+  "docsEmpty": {
+    "noDocsFound": "Chưa có tài liệu nào",
+    "uploadFirstPdf": "Hãy tải lên tệp PDF đầu tiên để bắt đầu",
+    "upload": "Tải lên",
+    "fromLocalFile": "Từ tệp trên máy",
+    "fromGoogleDrive": "Từ Google Drive"
+  },
+  "accessibility": {
+    "logo": "Logo",
+    "emailIllustration": "Hình minh họa email",
+    "luminIcon": "Biểu tượng Lumin",
+    "avatar": "Ảnh đại diện",
+    "userIllustration": "Hình minh họa người dùng",
+    "noPermissionIllustration": "Hình minh họa không có quyền truy cập",
+    "noDocumentsIllustration": "Hình minh họa chưa có tài liệu"
+  },
+  "or": "hoặc",
+  "Mandatory field": "Trường bắt buộc",
+  "Wrong format": "Sai định dạng",
+  "Password must be 8+ chars with upper, lower, number & symbol.": "Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.",
+  "Passwords do not match": "Mật khẩu không khớp",
+  "Gmail has been used.": "Email này đã được sử dụng.",
+  "Account isn't active yet.": "Tài khoản chưa được kích hoạt.",
+  "Please ensure the upload file is not more than 20MB and in .pdf format.": "Vui lòng đảm bảo tệp tải lên không vượt quá 20MB và có định dạng .pdf.",
+  "Please ensure the upload file does not require any password.": "Vui lòng đảm bảo tệp tải lên không yêu cầu mật khẩu.",
+  "You have used up all 1GB of space.": "Bạn đã sử dụng hết 1GB dung lượng.",
+  "Recent Document": "Tài liệu gần đây",
+  "Total": "Tổng",
+  "documents": "tài liệu",
+  "Lumin Upload": "Tải lên Lumin",
+  "Default Upload": "Tải lên mặc định",
+  "From local file": "Từ tệp trên máy",
+  "From Google Drive": "Từ Google Drive",
+  "File name": "Tên tệp",
+  "Document Owner": "Người sở hữu tài liệu",
+  "Last Updated": "Cập nhật gần nhất",
+  "Drag and drop PDF files here to upload": "Kéo và thả tệp PDF vào đây để tải lên",
+  "(You)": "(Bạn)",
+  "Share": "Chia sẻ",
+  "Public Access": "Quyền truy cập công khai",
+  "Editor shared link": "Liên kết chỉnh sửa",
+  "Anyone with an Internet connection and this link can edit it.": "Bất kỳ ai có kết nối Internet và liên kết này đều có thể chỉnh sửa.",
+  "Viewer shared link": "Liên kết xem",
+  "Anyone with an Internet connection and this link can view it.": "Bất kỳ ai có kết nối Internet và liên kết này đều có thể xem.",
+  "Copy link": "Sao chép liên kết",
+  "Public": "Công khai",
+  "Private": "Riêng tư",
+  "Save": "Lưu",
+  "Go to DashBoard": "Về trang Dashboard",
+  "Go To DashBoard": "Về trang Dashboard",
+  "Upload your first PDF to get started": "Hãy tải lên tệp PDF đầu tiên để bắt đầu",
+  "upload": "Tải lên",
+  "noDocsFound": "Chưa có tài liệu nào",
+  "owner": "Chủ sở hữu",
+  "Edit": "Chỉnh sửa",
+  "View": "Xem",
+  "Remove": "Xóa",
+  "ERROR": "LỖI",
+  "Page not found": "Không tìm thấy trang",
+  "The page you're looking for doesn't exist or has been moved.": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
+  "Uploaded successfully": "Tải lên thành công",
+  "Cannot upload this file": "Không thể tải tệp này lên",
+  "On uploading": "Đang tải lên",
+  "Unable to update permissions": "Không thể cập nhật quyền",
+  "Permission updated successfully": "Cập nhật quyền thành công",
+  "On saving": "Đang lưu"
 }

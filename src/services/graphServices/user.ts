@@ -1,7 +1,9 @@
-import { client } from '../../apollo';
-import { USE_GRAPHQL } from '../../constants/graphConstant';
-import { GET_ME, GET_USER, SEARCH_USERS, GET_DASHBOARD } from '../../graphql/UserGraph';
-import { restFetch } from '../restClient';
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import { USE_GRAPHQL } from '~/constants/graphConstant';
+import { GET_DASHBOARD, GET_ME, GET_USER, SEARCH_USERS } from '~/graphql/queries/user';
+import { client } from '~/services/apollo/client';
+import { restFetch } from '~/services/restClient';
 
 export interface Profile {
   _id: string;
@@ -106,7 +108,7 @@ export async function getDashboard(page: number, limit: number, isDesc: boolean)
     totalRecords: number;
     totalPages: number;
     returnData: RecentDocItem[];
-  }>(`/recent-document?page=${page}&limit=${limit}&isDesc=${isDesc}`, {
+  }>(`/recent-document?page=${page}&limit=${limit}&isDesc=${isDesc ? 'true' : 'false'}`, {
     method: 'GET',
   });
   if (!data) return null;

@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import styles from './Active.module.css';
 import { Loading } from '../../components/Loading';
-import { verifyCode, setAuthToken } from '../../services/graphServices';
+import { setAuthToken, verifyCode } from '../../services/graphServices';
 
 function Active() {
   const [searchParams] = useSearchParams();
@@ -17,17 +17,22 @@ function Active() {
     if (codeId) {
       verifyCode(codeId)
         .then((result) => {
-          if (result.success) navigate('/');
-          else navigate('/auth/signup');
+          if (result.success) {
+            Promise.resolve(navigate('/')).catch(() => undefined);
+          } else {
+            Promise.resolve(navigate('/auth/signup')).catch(() => undefined);
+          }
         })
-        .catch(() => navigate('/auth/signup'));
+        .catch(() => {
+          Promise.resolve(navigate('/auth/signup')).catch(() => undefined);
+        });
     }
 
     if (token) {
       setAuthToken(token, expiresAt);
-      navigate('/');
+      Promise.resolve(navigate('/')).catch(() => undefined);
     }
-  }, [codeId, token, navigate]);
+  }, [codeId, navigate, token]);
 
   return (
     <div className={styles.wrapper}>

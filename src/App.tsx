@@ -6,9 +6,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import { client } from './apollo';
 import { LANGUAGES } from './constants/language';
-import i18n from './i18n';
 import DashBoardLayout from './layout/DashBoardLayout';
 import NotFoundLayout from './layout/NotFoundLayout';
+import i18n from './localization';
 import { privateRoutes, publicRoutes } from './routes';
 import { theme } from './theme';
 import { getLanguage, getLanguageFromUrl, getPathnameWithoutLanguage } from './utils/getLanguage';

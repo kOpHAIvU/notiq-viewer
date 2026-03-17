@@ -1,13 +1,14 @@
-import { Group, Text, Avatar, Menu, Button, Select } from '@mantine/core';
+import { Avatar, Button, Group, Menu, Select, Text } from '@mantine/core';
 import Cookies from 'js-cookie';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import Logo from '../../assets/logo.svg';
+import { DEFAULT_AVATAR } from '../../constants/assets';
 import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
 import { LANGUAGES } from '../../constants/language';
-import { useAuth } from '../../layout/DashBoardLayout';
+import { useAuth } from '../../hooks/useAuth';
 import { clearAuth } from '../../services/graphServices';
 import { getLanguage, switchLanguage } from '../../utils/getLanguage';
 
@@ -20,22 +21,24 @@ function Header() {
   const navigate = useNavigate();
   const [langValue] = useState<string>(getLanguage());
 
-  const handleLangChange = (val: string | null) => {
-    if (!val || val === langValue) return;
-    switchLanguage(val as LANGUAGES);
+  const handleLangChange = (value: string | null) => {
+    if (!value || value === langValue) return;
+    switchLanguage(value as LANGUAGES);
   };
 
   const handleLogout = () => {
     clearAuth();
-    navigate('/');
-    window.location.reload();
+    Promise.resolve(navigate('/')).then(() => {
+      window.location.reload();
+    });
   };
 
   useEffect(() => {
     const interval = setInterval(() => {
       const currentToken = Cookies.get(AUTH_TOKEN_COOKIE);
-      setToken((prev) => (prev !== currentToken ? currentToken : prev));
+      setToken((previousToken) => (previousToken !== currentToken ? currentToken : previousToken));
     }, 1000);
+
     return () => clearInterval(interval);
   }, []);
 
@@ -43,7 +46,7 @@ function Header() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <Group gap="sm" style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
-          <img src={Logo} alt="DI-PDF Logo" className={styles.logo} />
+          <img src={Logo} alt={t('accessibility.logo')} className={styles.logo} />
           <Text fw={700} size="xl" c="white" className={styles.brand}>
             DI-PDF
           </Text>
@@ -51,7 +54,7 @@ function Header() {
 
         <Group gap="md">
           <Select
-            data={Object.values(LANGUAGES).map((lang) => ({ value: lang, label: lang.toUpperCase() }))}
+            data={Object.values(LANGUAGES).map((language) => ({ value: language, label: language.toUpperCase() }))}
             value={langValue}
             onChange={handleLangChange}
             size="lg"
@@ -87,17 +90,13 @@ function Header() {
           ) : (
             <Group gap="sm">
               <Text size="sm" c="white" className={styles.greeting} lineClamp={1}>
-                {t('header.Good day')}, <strong>{profile?.fullName}</strong>
+                {t('header.greeting')}, <strong>{profile?.fullName}</strong>
               </Text>
               <Menu shadow="md" width={160} position="bottom-end" radius="md">
                 <Menu.Target>
                   <Avatar
-                    src={
-                      profile?.avatar?.trim()
-                        ? profile.avatar
-                        : 'https://i.pinimg.com/736x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg'
-                    }
-                    alt="Avatar"
+                    src={profile?.avatar?.trim() ? profile.avatar : DEFAULT_AVATAR}
+                    alt={t('accessibility.avatar')}
                     radius="xl"
                     size="md"
                     style={{ cursor: 'pointer', border: '2px solid rgba(255,255,255,0.5)' }}
@@ -107,7 +106,7 @@ function Header() {
                   <Menu.Label>{profile?.fullName}</Menu.Label>
                   <Menu.Divider />
                   <Menu.Item color="red" onClick={handleLogout}>
-                    {t('header.Logout')}
+                    {t('header.logout')}
                   </Menu.Item>
                 </Menu.Dropdown>
               </Menu>

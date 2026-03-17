@@ -26,35 +26,6 @@
   font-weight: 700 !important;
 }
 
-.googleButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  padding: 11px 16px;
-  border: 1.5px solid #d0ebff;
-  border-radius: 8px;
-  background: white;
-  cursor: pointer;
-  transition: all 0.2s;
-  color: #1a1b1e;
-  font-size: 1.4rem;
-  font-weight: 500;
-  text-decoration: none;
-
-  &:hover {
-    background: #f0f4ff;
-    border-color: #74c0fc;
-    box-shadow: 0 2px 8px rgba(34, 139, 230, 0.15);
-  }
-}
-
-.googleIcon {
-  width: 20px;
-  height: 20px;
-}
-
 .submitBtn {
   background: linear-gradient(135deg, #1864ab, #228be6) !important;
   font-size: 1.5rem !important;

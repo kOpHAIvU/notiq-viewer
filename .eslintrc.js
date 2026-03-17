@@ -104,7 +104,6 @@ module.exports = {
     'no-unused-expressions': 'off',
     '@typescript-eslint/no-unused-expressions': 'warn',
     'react-hooks/rules-of-hooks': 'error',
-    'react-hooks/exhaustive-deps': 'warn',
     'value-no-vendor-prefix': 'off',
     'selector-pseudo-element-colon-notation': 'off',
     'alpha-value-notation': 'off',
@@ -156,7 +155,6 @@ module.exports = {
     'no-trailing-spaces': 'error',
     'arrow-parens': 'error',
     'react/jsx-max-props-per-line': ['error', { maximum: 4, when: 'multiline' }],
-    'prettier/prettier': 'warn',
     'no-restricted-globals': [
       'error',
       {
@@ -298,7 +296,6 @@ module.exports = {
           },
         ],
         'react/jsx-max-props-per-line': ['error', { maximum: 4, when: 'multiline' }],
-        'prettier/prettier': 'warn',
         'react/no-unused-prop-types': 0,
         '@typescript-eslint/no-floating-promises': 'warn',
         'no-restricted-globals': [

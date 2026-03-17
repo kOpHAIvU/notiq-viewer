@@ -1,30 +1,29 @@
 import { faArrowUpFromBracket } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Stack, Text, Button } from '@mantine/core';
-import React, { useState, useRef } from 'react';
+import { Button, Stack, Text } from '@mantine/core';
+import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './DocsEmpty.module.scss';
 
-export function DocsEmpty({
-  handleLocalClick,
-  handleDriveClick,
-}: {
+interface DocsEmptyProps {
   handleLocalClick: () => void;
   handleDriveClick: () => void;
-}) {
-  const { t } = useTranslation('components/DocsEmpty');
+}
+
+export function DocsEmpty({ handleLocalClick, handleDriveClick }: DocsEmptyProps) {
+  const { t } = useTranslation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className={styles.wrapper}>
       <Stack align="center" gap="lg">
-        <img alt="No Documents" className={styles.illustration} />
+        <img alt={t('accessibility.noDocumentsIllustration')} className={styles.illustration} />
         <Stack align="center" gap="xs">
-          <Text className={styles.title}>{t('noDocsFound')}</Text>
+          <Text className={styles.title}>{t('docsEmpty.noDocsFound')}</Text>
           <Text size="sm" c="dimmed" ta="center">
-            {t('Upload your first PDF to get started')}
+            {t('docsEmpty.uploadFirstPdf')}
           </Text>
         </Stack>
         <div style={{ position: 'relative' }}>
@@ -35,27 +34,29 @@ export function DocsEmpty({
             className={styles.uploadBtn}
             onClick={() => setDropdownOpen(!dropdownOpen)}
           >
-            {t('upload')}
+            {t('docsEmpty.upload')}
           </Button>
           {dropdownOpen && (
             <div ref={dropdownRef} className={styles.dropdown}>
               <button
+                type="button"
                 className={styles.dropdownItem}
                 onClick={() => {
                   handleLocalClick();
                   setDropdownOpen(false);
                 }}
               >
-                📁 {t('From local file')}
+                {t('docsEmpty.fromLocalFile')}
               </button>
               <button
+                type="button"
                 className={styles.dropdownItem}
                 onClick={() => {
                   handleDriveClick();
                   setDropdownOpen(false);
                 }}
               >
-                ☁️ {t('From Google Drive')}
+                {t('docsEmpty.fromGoogleDrive')}
               </button>
             </div>
           )}

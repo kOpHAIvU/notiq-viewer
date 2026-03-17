@@ -1,10 +1,11 @@
-import { Avatar, Group, Text, Select } from '@mantine/core';
+import { Avatar, Group, Select, Text } from '@mantine/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useAuth } from '../../layout/DashBoardLayout';
-import { SharedUser } from '../../pages/PdfViewer';
+import { DEFAULT_AVATAR } from '../../constants/assets';
+import { useAuth } from '../../hooks/useAuth';
 import { getUser } from '../../services/graphServices';
+import { SharedUser } from '../../types/pdf';
 
 export interface UserItemInterface {
   userId: string;
@@ -15,54 +16,47 @@ export interface UserItemInterface {
 }
 
 export function UserItem({ sharedUser }: { sharedUser: SharedUser | null }) {
-  const { t } = useTranslation('components/UserItem');
+  const { t } = useTranslation();
   const profile = useAuth();
   const [access, setAccess] = useState(sharedUser?.access || 'View');
   const [userData, setUserData] = useState<UserItemInterface | null>(null);
-
-  const handleChange = (value: string | null) => {
-    if (!value || !sharedUser) return;
-    setAccess(value);
-  };
 
   useEffect(() => {
     if (!sharedUser?.userId) return;
     getUser(sharedUser.userId)
       .then((data) => {
-        if (data) setUserData({ ...data, userId: data._id, access: sharedUser?.access });
+        if (data) setUserData({ ...data, userId: data._id, access: sharedUser.access });
       })
-      .catch(console.error);
-  }, [sharedUser?.userId, sharedUser?.access]);
+      .catch(() => undefined);
+  }, [sharedUser?.access, sharedUser?.userId]);
 
   return (
     <Group justify="space-between" py="xs">
       <Group gap="sm">
-        <Avatar
-          src={userData?.avatar || 'https://i.pinimg.com/736x/5e/e0/82/5ee082781b8c41406a2a50a0f32d6aa6.jpg'}
-          size="sm"
-          radius="xl"
-        />
+        <Avatar src={userData?.avatar || DEFAULT_AVATAR} size="sm" radius="xl" />
         <div>
           <Text size="sm" fw={600}>
-            {userData?.fullName || 'No Name'}{' '}
+            {userData?.fullName || t('userItem.emptyName')}{' '}
             {userData?.userId === profile?._id && (
               <Text span c="blue" size="xs">
-                {t('(You)')}
+                {t('common.you')}
               </Text>
             )}
           </Text>
           <Text size="xs" c="dimmed">
-            {userData?.gmail || 'N/A'}
+            {userData?.gmail || t('userItem.emptyEmail')}
           </Text>
         </div>
       </Group>
       <Select
         value={access}
-        onChange={handleChange}
+        onChange={(value) => {
+          if (value) setAccess(value);
+        }}
         data={[
-          { value: 'Edit', label: t('Edit') },
-          { value: 'View', label: t('View') },
-          { value: 'Remove', label: t('Remove') },
+          { value: 'Edit', label: t('userItem.edit') },
+          { value: 'View', label: t('userItem.view') },
+          { value: 'Remove', label: t('userItem.remove') },
         ]}
         size="xs"
         radius="md"

@@ -1,7 +1,9 @@
-import { Stack, Text, Button } from '@mantine/core';
+import { Button, Stack, Text } from '@mantine/core';
 import React from 'react';
-import { useTranslation, Trans } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+
+import { ROUTERS } from '~/constants/routers';
 
 import UserIcon from '../../assets/user.svg';
 
@@ -15,7 +17,7 @@ export function GuestDashboard() {
     <div className={styles.wrapper}>
       <Stack align="center" gap="lg">
         <div className={styles.iconWrap}>
-          <img src={UserIcon} alt="User Icon" />
+          <img src={UserIcon} alt={t('accessibility.userIllustration')} />
         </div>
 
         <Stack align="center" gap="xs">
@@ -25,10 +27,10 @@ export function GuestDashboard() {
           </Text>
         </Stack>
 
-        <Button size="lg" radius="xl" className={styles.signInBtn} onClick={() => navigate('/auth/signin')}>
+        <Button size="lg" radius="xl" className={styles.signInBtn} onClick={() => navigate(ROUTERS.SIGN_IN)}>
           {t('common.signIn')}
         </Button>
-        <Button variant="subtle" size="xl" radius="xl" c="blue" onClick={() => navigate('/auth/signup')}>
+        <Button variant="subtle" size="xl" radius="xl" c="blue" onClick={() => navigate(ROUTERS.SIGN_UP)}>
           {t('guestDashboard.createAnAccount')}
         </Button>
       </Stack>
