@@ -11,7 +11,6 @@ import { GuestDashboard } from '../../components/GuestDashboard';
 import { UploadProcess } from '../../components/Popup/UploadProcess';
 import { UploadSucess } from '../../components/Popup/UploadSucess';
 import { UploadWarning } from '../../components/Popup/UploadWarning';
-import { LUMIN_ICON_DATA_URI } from '../../constants/assets';
 import { useAuth } from '../../hooks/useAuth';
 
 import styles from './DashBoard.module.scss';
@@ -42,7 +41,6 @@ function DashBoard() {
     toggleDropdown,
     setIsDesc,
     handleLocalClick,
-    handleDriveClick,
     handleFileChange,
     handleDragOver,
     handleDragLeave,
@@ -81,30 +79,6 @@ function DashBoard() {
         <Group gap="sm">
           <div style={{ position: 'relative' }}>
             <Button
-              leftSection={
-                <img src={LUMIN_ICON_DATA_URI} alt={t('accessibility.luminIcon')} style={{ height: 18, width: 18 }} />
-              }
-              variant="filled"
-              className={styles.luminBtn}
-              onClick={(event) => toggleDropdown(event, FileType.LUMIN)}
-              radius="md"
-            >
-              {t('dashboard.luminUpload')}
-            </Button>
-            {dropdownOpen && type === FileType.LUMIN && (
-              <div ref={dropdownRef} className={styles.uploadDropdown}>
-                <button type="button" className={styles.uploadOption} onClick={handleLocalClick}>
-                  {t('dashboard.fromLocalFile')}
-                </button>
-                <button type="button" className={styles.uploadOption} onClick={handleDriveClick}>
-                  {t('dashboard.fromGoogleDrive')}
-                </button>
-              </div>
-            )}
-          </div>
-
-          <div style={{ position: 'relative' }}>
-            <Button
               leftSection={<FontAwesomeIcon icon={faArrowUpFromBracket} />}
               variant="filled"
               className={styles.defaultBtn}
@@ -118,9 +92,6 @@ function DashBoard() {
                 <button type="button" className={styles.uploadOption} onClick={handleLocalClick}>
                   {t('dashboard.fromLocalFile')}
                 </button>
-                <button type="button" className={styles.uploadOption} onClick={handleDriveClick}>
-                  {t('dashboard.fromGoogleDrive')}
-                </button>
               </div>
             )}
           </div>
@@ -130,7 +101,7 @@ function DashBoard() {
       </div>
 
       {isNoDocs ? (
-        <DocsEmpty handleLocalClick={handleLocalClick} handleDriveClick={handleDriveClick} />
+        <DocsEmpty handleLocalClick={handleLocalClick} />
       ) : (
         <Paper radius="lg" shadow="sm" className={styles.tableCard}>
           <ScrollArea>
@@ -161,20 +132,12 @@ function DashBoard() {
                         <Table.Td>
                           <Group gap="xs" wrap="nowrap">
                             <Text
-                              fw={row.type === FileType.LUMIN ? 600 : 400}
-                              c={row.type === FileType.LUMIN ? '#EF3C5B' : undefined}
+                              fw={400}
                               size="sm"
                               lineClamp={1}
                             >
                               {row.filename}
                             </Text>
-                            {row.type === FileType.LUMIN && (
-                              <img
-                                src={LUMIN_ICON_DATA_URI}
-                                alt={t('accessibility.luminIcon')}
-                                style={{ height: 16, width: 16, flexShrink: 0 }}
-                              />
-                            )}
                           </Group>
                         </Table.Td>
                         <Table.Td>

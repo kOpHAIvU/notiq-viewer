@@ -1,16 +1,11 @@
-import { ApolloProvider } from '@apollo/client';
-import { MantineProvider } from '@mantine/core';
 import React, { useEffect, useMemo } from 'react';
-import { I18nextProvider } from 'react-i18next';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-import { client } from './apollo';
+import { AppProviders } from './app/AppProviders';
 import { LANGUAGES } from './constants/language';
 import DashBoardLayout from './layout/DashBoardLayout';
 import NotFoundLayout from './layout/NotFoundLayout';
-import i18n from './localization';
 import { privateRoutes, publicRoutes } from './routes';
-import { theme } from './theme';
 import { getLanguage, getLanguageFromUrl, getPathnameWithoutLanguage } from './utils/getLanguage';
 
 interface LayoutProps {
@@ -62,19 +57,15 @@ function App() {
   };
 
   return (
-    <ApolloProvider client={client}>
-      <MantineProvider theme={theme}>
-        <I18nextProvider i18n={i18n}>
-          <Router basename={basename}>
-            <Routes>
-              {publicRoutes.map(renderRoute)}
-              {privateRoutes.map(renderRoute)}
-              <Route path="*" element={<NotFoundLayout />} />
-            </Routes>
-          </Router>
-        </I18nextProvider>
-      </MantineProvider>
-    </ApolloProvider>
+    <AppProviders>
+      <Router basename={basename}>
+        <Routes>
+          {publicRoutes.map(renderRoute)}
+          {privateRoutes.map(renderRoute)}
+          <Route path="*" element={<NotFoundLayout />} />
+        </Routes>
+      </Router>
+    </AppProviders>
   );
 }
 

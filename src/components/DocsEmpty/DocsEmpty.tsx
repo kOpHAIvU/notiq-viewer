@@ -8,10 +8,9 @@ import styles from './DocsEmpty.module.scss';
 
 interface DocsEmptyProps {
   handleLocalClick: () => void;
-  handleDriveClick: () => void;
 }
 
-export function DocsEmpty({ handleLocalClick, handleDriveClick }: DocsEmptyProps) {
+export function DocsEmpty({ handleLocalClick }: DocsEmptyProps) {
   const { t } = useTranslation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -47,16 +46,6 @@ export function DocsEmpty({ handleLocalClick, handleDriveClick }: DocsEmptyProps
                 }}
               >
                 {t('docsEmpty.fromLocalFile')}
-              </button>
-              <button
-                type="button"
-                className={styles.dropdownItem}
-                onClick={() => {
-                  handleDriveClick();
-                  setDropdownOpen(false);
-                }}
-              >
-                {t('docsEmpty.fromGoogleDrive')}
               </button>
             </div>
           )}
