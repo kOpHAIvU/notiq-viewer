@@ -127,7 +127,7 @@ function DashBoard() {
                       <Table.Tr
                         key={row.fileId}
                         className={styles.tableRow}
-                        onClick={() => navigate(`/file/${row.fileId}`)}
+                        onClick={() => navigate(`/docs/${row.fileId}`)}
                       >
                         <Table.Td>
                           <Group gap="xs" wrap="nowrap">

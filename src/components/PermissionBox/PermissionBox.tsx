@@ -18,12 +18,12 @@ import { useTranslation } from 'react-i18next';
 import { PdfData } from '~/types/pdf';
 
 import { AdminItem } from '../AdminItem';
+import { usePermissionBox } from './usePermissionBox';
 import { PermissionError } from '../Popup/PermissionError';
 import { PermissionOnProcess } from '../Popup/PermissionOnProcess';
 import { PermissionSuccess } from '../Popup/PermissionSuccess';
 import { SearchUser } from '../SearchUser';
 import { UserItem } from '../UserItem';
-import { usePermissionBox } from './usePermissionBox';
 
 import styles from './PermissionBox.module.scss';
 
@@ -186,7 +186,7 @@ export function PermissionBox({ setPermissionPopup, pdfData }: PermissionBoxProp
         </div>
       </div>
 
-      {saveSuccess && <PermissionSuccess setSaveSuccess={setSaveSuccess} />}
+      {saveSuccess && <PermissionSuccess setSaveSuccess={() => setSaveSuccess(false)} />}
       {saveError && <PermissionError setSaveError={setSaveError} />}
       {saveIsLoading && <PermissionOnProcess saveProgress={saveProgress} />}
     </>

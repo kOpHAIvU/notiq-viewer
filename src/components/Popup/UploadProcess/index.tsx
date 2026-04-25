@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './UploadProcess.module.scss';
 
 export function UploadProcess() {
-  const { t } = useTranslation('components/Popup/UploadProcess');
+  const { t } = useTranslation();
 
   return (
     <div className={styles.wrapper}>

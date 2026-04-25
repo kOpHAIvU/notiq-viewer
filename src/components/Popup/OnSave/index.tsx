@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './OnSave.module.scss';
 
 export function OnSave() {
-  const { t } = useTranslation('components/Popup/OnSave');
+  const { t } = useTranslation();
   const [dots, setDots] = useState('');
 
   useEffect(() => {

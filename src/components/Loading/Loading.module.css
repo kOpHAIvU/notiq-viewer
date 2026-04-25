@@ -24,7 +24,7 @@
 .loader ul li {
   width: 36px;
   height: 48px;
-  color: #228be6;
+  color: var(--app-text-secondary);
   animation: loaderFloat 1.2s ease-in-out infinite;
 }
 
@@ -38,12 +38,12 @@
 @keyframes loaderFloat {
   0%, 100% {
     transform: translateY(0);
-    color: #228be6;
+    color: var(--app-text-secondary);
     opacity: 0.7;
   }
   50% {
     transform: translateY(-14px);
-    color: #1864ab;
+    color: var(--app-text-primary);
     opacity: 1;
   }
 }

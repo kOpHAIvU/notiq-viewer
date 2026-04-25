@@ -1,4 +1,8 @@
 {
+  "app": {
+    "brand": "Notiq",
+    "tagline": "Where ideas live"
+  },
   "common": {
     "language": "Language",
     "save": "Save",
@@ -11,12 +15,14 @@
   },
   "header": {
     "greeting": "Good day",
+    "profile": "Profile settings",
+    "billing": "Billing",
     "logout": "Logout",
     "Good day": "Good day",
     "Logout": "Logout"
   },
   "guestDashboard": {
-    "welcome": "Welcome to PDF Desk",
+    "welcome": "Welcome to Notiq",
     "please": "Please <b>Sign In</b> to experience more features...",
     "createAnAccount": "Create an account"
   },
@@ -38,7 +44,7 @@
     "unavailable": "Google Sign-In unavailable"
   },
   "signIn": {
-    "welcome": "Welcome back to PDF Desk",
+    "welcome": "Welcome back to Notiq",
     "continueWithGoogle": "Continue with Google",
     "defaultError": "Google sign-in failed. Please try again.",
     "userNotFoundError": "User not found. Please sign up first.",
@@ -49,7 +55,7 @@
     "alreadyHaveAnAccount": "Already have an account?"
   },
   "signUp": {
-    "welcome": "Create your DI-PDF account",
+    "welcome": "Create your Notiq account",
     "defaultError": "Sign up failed. Please try again.",
     "fullName": "Full name",
     "email": "Email",
@@ -63,9 +69,9 @@
     "emailNotification": "We've just sent a verification email to. Please check your inbox <b>{{email}}</b>."
   },
   "dashboard": {
-    "dragAndDrop": "Drag and drop PDF files here to upload",
-    "recentDocuments": "Recent Documents",
-    "totalDocuments": "Total {{count}} documents",
+    "dragAndDrop": "Drag and drop files here to upload",
+    "recentDocuments": "Recent Notes",
+    "totalDocuments": "Total {{count}} docs",
     "luminUpload": "Lumin Upload",
     "defaultUpload": "Default Upload",
     "fromLocalFile": "From local file",
@@ -79,6 +85,28 @@
     "passwordProtectedFileError": "Please ensure the upload file does not require any password.",
     "outOfMemory": "You have used up all 1GB of space.",
     "uploadFailed": "Upload failed. Please try again."
+  },
+  "settings": {
+    "profileTitle": "Profile settings",
+    "profileDescription": "Manage your profile and personal preferences for your Notiq workspace."
+  },
+  "billing": {
+    "title": "Billing and plans",
+    "currentPlanLabel": "Current plan",
+    "upgrade": "Upgrade now",
+    "contactSales": "Contact sales",
+    "loading": "Loading billing data...",
+    "payWithZaloPay": "Pay with ZaloPay",
+    "payWithVNPay": "Pay with VNPay",
+    "overQuotaWarning": "Your account is over quota and currently read-only.",
+    "usageSummary": "{{used}} / {{quota}} docs used",
+    "plan": {
+      "free": "Free",
+      "pro": "Pro",
+      "business": "Business",
+      "proDesc": "Up to 1,000 docs and advanced sharing.",
+      "businessDesc": "High-volume team plan with expanded collaboration."
+    }
   },
   "pdfViewer": {
     "share": "Share",

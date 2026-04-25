@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './UploadWarning.module.scss';
 
 export function UploadWarning({ setWarningPopup, text }: { setWarningPopup: Function; text: string }) {
-  const { t } = useTranslation('components/Popup/UploadWarning');
+  const { t } = useTranslation();
 
   return (
     <div className={styles.wrapper}>

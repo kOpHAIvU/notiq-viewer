@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './PermissionError.module.scss';
 
 export function PermissionError({ setSaveError }: { setSaveError: Function }) {
-  const { t } = useTranslation('components/Popup/PermissionError');
+  const { t } = useTranslation();
 
   return (
     <div className={styles.wrapper}>

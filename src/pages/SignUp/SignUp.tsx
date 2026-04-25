@@ -14,12 +14,14 @@ import {
   LoadingOverlay,
 } from '@mantine/core';
 import React from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
+import Logo from '~/assets/logo.svg';
+import { GoogleSignInButton } from '~/components/GoogleSignInButton';
+import { useTranslation } from '~/hooks/useTranslation';
+
 import { useSignUp } from './useSignUp';
-import Logo from '../../assets/logo.svg';
-import { GoogleSignInButton } from '../../components/GoogleSignInButton';
 
 import styles from './SignUp.module.scss';
 

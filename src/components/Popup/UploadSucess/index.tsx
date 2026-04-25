@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './UploadSucess.module.scss';
 
 export function UploadSucess({ setSuccessPopup }: { setSuccessPopup: Function }) {
-  const { t } = useTranslation('components/Popup/UploadSucess');
+  const { t } = useTranslation();
 
   return (
     <div className={styles.wrapper}>

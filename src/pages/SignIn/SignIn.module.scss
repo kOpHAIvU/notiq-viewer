@@ -1,7 +1,8 @@
 .card {
   width: 100%;
   max-width: 440px;
-  background: #ffffff !important;
+  background: var(--app-surface) !important;
+  border: 1px solid var(--app-border);
   position: relative;
 }
 
@@ -12,7 +13,7 @@
   cursor: pointer;
   border-radius: 12px;
   padding: 6px;
-  background: #e7f5ff;
+  background: var(--app-surface-hover);
   transition: transform 0.2s;
 
   &:hover {
@@ -34,27 +35,28 @@
 
 .title {
   font-size: 2.4rem !important;
-  color: #1864ab !important;
+  color: var(--app-text-primary) !important;
   font-weight: 700 !important;
 }
 
 .submitBtn {
-  background: linear-gradient(135deg, #1864ab, #228be6) !important;
+  background: var(--app-accent) !important;
+  color: var(--app-accent-contrast) !important;
   font-size: 1.5rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.3px;
   height: 46px !important;
 
   &:hover {
-    background: linear-gradient(135deg, #1c7ed6, #339af0) !important;
-    box-shadow: 0 4px 12px rgba(34, 139, 230, 0.4) !important;
+    background: var(--app-text-secondary) !important;
+    box-shadow: var(--mantine-shadow-sm) !important;
   }
 }
 
 .link {
-  color: #228be6 !important;
+  color: var(--app-link) !important;
 
   &:hover {
-    color: #1864ab !important;
+    color: var(--app-text-primary) !important;
   }
 }

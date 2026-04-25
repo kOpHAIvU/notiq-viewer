@@ -16,19 +16,20 @@
 .title {
   font-size: 1.8rem !important;
   font-weight: 600 !important;
-  color: #1864ab !important;
+  color: var(--app-text-primary) !important;
 }
 
 .uploadBtn {
-  background: linear-gradient(135deg, #1864ab, #228be6) !important;
+  background: var(--app-accent) !important;
+  color: var(--app-accent-contrast) !important;
   font-size: 1.4rem !important;
   font-weight: 600 !important;
   padding: 0 32px !important;
   height: 44px !important;
 
   &:hover {
-    background: linear-gradient(135deg, #1c7ed6, #339af0) !important;
-    box-shadow: 0 4px 12px rgba(34, 139, 230, 0.3) !important;
+    background: var(--app-text-secondary) !important;
+    box-shadow: var(--mantine-shadow-sm) !important;
   }
 }
 
@@ -37,10 +38,10 @@
   top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  background: white;
-  border: 1px solid #d0ebff;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
   border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(34, 139, 230, 0.15);
+  box-shadow: var(--mantine-shadow-md);
   min-width: 180px;
   z-index: 100;
   overflow: hidden;
@@ -50,14 +51,14 @@
   padding: 10px 16px;
   cursor: pointer;
   font-size: 1.4rem;
-  color: #1a1b1e;
+  color: var(--app-text-primary);
   transition: background 0.15s;
   display: flex;
   align-items: center;
   gap: 8px;
 
   &:hover {
-    background: #e7f5ff;
-    color: #1864ab;
+    background: var(--app-surface-hover);
+    color: var(--app-text-primary);
   }
 }

@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(24, 100, 171, 0.3);
+  background: rgba(17, 17, 17, 0.28);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -11,13 +11,13 @@
 }
 
 .modal {
-  background: white;
+  background: var(--app-surface);
   border-radius: 16px;
   padding: 24px;
   width: 100%;
   max-width: 520px;
-  box-shadow: 0 16px 48px rgba(24, 100, 171, 0.25);
-  border: 1px solid #d0ebff;
+  box-shadow: var(--mantine-shadow-lg);
+  border: 1px solid var(--app-border);
   max-height: 90vh;
   overflow-y: auto;
 }
@@ -33,7 +33,7 @@
   background: none;
   border: none;
   font-size: 1.6rem;
-  color: #868e96;
+  color: var(--app-text-muted);
   cursor: pointer;
   padding: 4px;
   border-radius: 4px;
@@ -41,8 +41,8 @@
   flex-shrink: 0;
 
   &:hover {
-    background: #f0f4ff;
-    color: #1864ab;
+    background: var(--app-surface-hover);
+    color: var(--app-text-primary);
   }
 }
 
@@ -51,7 +51,7 @@
   align-items: center !important;
   justify-content: space-between !important;
   gap: 12px !important;
-  border: 1px solid #d0ebff !important;
+  border: 1px solid var(--app-border) !important;
 }
 
 .segmented {
@@ -59,12 +59,13 @@
 }
 
 .saveBtn {
-  background: linear-gradient(135deg, #1864ab, #228be6) !important;
+  background: var(--app-accent) !important;
+  color: var(--app-accent-contrast) !important;
   font-size: 1.4rem !important;
   font-weight: 600 !important;
 
   &:hover {
-    background: linear-gradient(135deg, #1c7ed6, #339af0) !important;
+    background: var(--app-text-secondary) !important;
   }
 }
 

@@ -1,10 +1,11 @@
 import { Notification } from '@mantine/core';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './PermissionSuccess.module.scss';
 
-export function PermissionSuccess({ setSaveSuccess }: { setSaveSuccess: Function }) {
-  const { t } = useTranslation('components/Popup/PermissionSuccess');
+export const PermissionSuccess = ({ setSaveSuccess }: { setSaveSuccess: () => void }) => {
+  const { t } = useTranslation();
 
   return (
     <div className={styles.wrapper}>
@@ -12,10 +13,10 @@ export function PermissionSuccess({ setSaveSuccess }: { setSaveSuccess: Function
         color="teal"
         radius="md"
         title={t('Permission updated successfully')}
-        onClose={() => setSaveSuccess(false)}
+        onClose={setSaveSuccess}
         withCloseButton
         className={styles.notification}
       />
     </div>
   );
-}
+};

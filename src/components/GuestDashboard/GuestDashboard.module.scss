@@ -4,18 +4,18 @@
   align-items: center;
   justify-content: center;
   padding: 40px 24px;
-  background: #f0f4ff;
+  background: var(--app-bg);
 }
 
 .iconWrap {
   width: 96px;
   height: 96px;
-  background: linear-gradient(135deg, #e7f5ff, #d0ebff);
+  background: var(--app-surface-hover);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(34, 139, 230, 0.2);
+  box-shadow: var(--mantine-shadow-sm);
 }
 
 .heading {
@@ -26,14 +26,15 @@
 }
 
 .signInBtn {
-  background: linear-gradient(135deg, #1864ab, #228be6) !important;
+  background: var(--app-accent) !important;
+  color: var(--app-accent-contrast) !important;
   font-size: 1.5rem !important;
   font-weight: 600 !important;
   padding: 0 40px !important;
   height: 48px !important;
 
   &:hover {
-    background: linear-gradient(135deg, #1c7ed6, #339af0) !important;
-    box-shadow: 0 4px 16px rgba(34, 139, 230, 0.35) !important;
+    background: var(--app-text-secondary) !important;
+    box-shadow: var(--mantine-shadow-md) !important;
   }
 }

@@ -1,6 +1,6 @@
 .wrapper {
   min-height: 100vh;
-  background: linear-gradient(145deg, #1864AB 0%, #228BE6 100%);
+  background: var(--app-bg);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -46,6 +46,18 @@ export const cache = new InMemoryCache({
             };
           },
         },
+        availableUpgrades: {
+          keyArgs: false,
+          merge: (_, incoming) => incoming as unknown as Record<string, any>,
+        },
+        currentPlan: {
+          keyArgs: false,
+          merge: (_, incoming) => incoming as unknown as Record<string, any>,
+        },
+        usageQuota: {
+          keyArgs: false,
+          merge: (_, incoming) => incoming as unknown as Record<string, any>,
+        },
       },
     },
   },

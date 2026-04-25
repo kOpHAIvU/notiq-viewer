@@ -1,4 +1,8 @@
 {
+  "app": {
+    "brand": "Notiq",
+    "tagline": "Nơi ý tưởng sống"
+  },
   "common": {
     "language": "Ngôn ngữ",
     "save": "Lưu",
@@ -11,12 +15,14 @@
   },
   "header": {
     "greeting": "Xin chào",
+    "profile": "Hồ sơ",
+    "billing": "Thanh toán",
     "logout": "Đăng xuất",
     "Good day": "Xin chào",
     "Logout": "Đăng xuất"
   },
   "guestDashboard": {
-    "welcome": "Chào mừng đến với PDF Desk",
+    "welcome": "Chào mừng đến với Notiq",
     "please": "Vui lòng <b>Đăng nhập</b> để trải nghiệm thêm tính năng...",
     "createAnAccount": "Tạo tài khoản"
   },
@@ -38,7 +44,7 @@
     "unavailable": "Google Sign-In hiện không khả dụng"
   },
   "signIn": {
-    "welcome": "Chào mừng trở lại PDF Desk",
+    "welcome": "Chào mừng trở lại Notiq",
     "continueWithGoogle": "Tiếp tục với Google",
     "defaultError": "Đăng nhập Google thất bại. Vui lòng thử lại.",
     "userNotFoundError": "Không tìm thấy người dùng. Vui lòng đăng ký trước.",
@@ -49,7 +55,7 @@
     "alreadyHaveAnAccount": "Đã có tài khoản?"
   },
   "signUp": {
-    "welcome": "Tạo tài khoản DI-PDF của bạn",
+    "welcome": "Tạo tài khoản Notiq của bạn",
     "defaultError": "Đăng ký thất bại. Vui lòng thử lại.",
     "fullName": "Họ và tên",
     "email": "Email",
@@ -63,8 +69,8 @@
     "emailNotification": "Chúng tôi vừa gửi email xác thực đến. Vui lòng kiểm tra hộp thư <b>{{email}}</b>."
   },
   "dashboard": {
-    "dragAndDrop": "Kéo và thả tệp PDF vào đây để tải lên",
-    "recentDocuments": "Tài liệu gần đây",
+    "dragAndDrop": "Kéo và thả tệp vào đây để tải lên",
+    "recentDocuments": "Ghi chú gần đây",
     "totalDocuments": "Tổng cộng {{count}} tài liệu",
     "luminUpload": "Tải lên Lumin",
     "defaultUpload": "Tải lên mặc định",
@@ -79,6 +85,28 @@
     "passwordProtectedFileError": "Vui lòng đảm bảo tệp tải lên không yêu cầu mật khẩu.",
     "outOfMemory": "Bạn đã sử dụng hết 1GB dung lượng.",
     "uploadFailed": "Tải tệp thất bại. Vui lòng thử lại."
+  },
+  "settings": {
+    "profileTitle": "Cài đặt hồ sơ",
+    "profileDescription": "Quản lý hồ sơ và tùy chọn cá nhân cho không gian làm việc Notiq của bạn."
+  },
+  "billing": {
+    "title": "Gói và thanh toán",
+    "currentPlanLabel": "Gói hiện tại",
+    "upgrade": "Nâng cấp ngay",
+    "contactSales": "Liên hệ tư vấn",
+    "loading": "Đang tải dữ liệu thanh toán...",
+    "payWithZaloPay": "Thanh toán với ZaloPay",
+    "payWithVNPay": "Thanh toán với VNPay",
+    "overQuotaWarning": "Tài khoản của bạn đã vượt hạn mức và hiện ở chế độ chỉ đọc.",
+    "usageSummary": "Đã dùng {{used}} / {{quota}} tài liệu",
+    "plan": {
+      "free": "Miễn phí",
+      "pro": "Pro",
+      "business": "Business",
+      "proDesc": "Tối đa 1.000 tài liệu và chia sẻ nâng cao.",
+      "businessDesc": "Gói cho nhóm lớn với cộng tác mở rộng."
+    }
   },
   "pdfViewer": {
     "share": "Chia sẻ",

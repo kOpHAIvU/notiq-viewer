@@ -1,23 +1,38 @@
 import { createTheme, MantineColorsTuple } from '@mantine/core';
 
-const primaryBlue: MantineColorsTuple = [
-  '#E7F5FF', // 0
-  '#D0EBFF', // 1
-  '#A5D8FF', // 2
-  '#74C0FC', // 3
-  '#4DABF7', // 4
-  '#339AF0', // 5
-  '#228BE6', // 6 — primary
-  '#1C7ED6', // 7
-  '#1971C2', // 8
-  '#1864AB', // 9 — darkest
+const brandViolet: MantineColorsTuple = [
+  '#f3f0ff',
+  '#e5dbff',
+  '#d0bfff',
+  '#b197fc',
+  '#9775fa',
+  '#845ef7',
+  '#7950f2',
+  '#6741d9',
+  '#5f3dc4',
+  '#4c2f9b',
+];
+
+const neutralSlate: MantineColorsTuple = [
+  '#f8f9fa',
+  '#f1f3f5',
+  '#e9ecef',
+  '#dee2e6',
+  '#ced4da',
+  '#adb5bd',
+  '#868e96',
+  '#495057',
+  '#343a40',
+  '#212529',
 ];
 
 export const theme = createTheme({
-  primaryColor: 'blue',
+  primaryColor: 'neutral',
   primaryShade: 6,
+  defaultRadius: 'md',
   colors: {
-    blue: primaryBlue,
+    brand: brandViolet,
+    neutral: neutralSlate,
   },
   fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif',
   fontSizes: {
@@ -42,26 +57,50 @@ export const theme = createTheme({
     xl: '32px',
   },
   shadows: {
-    xs: '0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1)',
-    sm: '0 1px 5px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.1)',
-    md: '0 4px 12px rgba(34,139,230,0.12), 0 2px 8px rgba(0,0,0,0.08)',
-    lg: '0 8px 24px rgba(34,139,230,0.15), 0 4px 12px rgba(0,0,0,0.1)',
-    xl: '0 16px 40px rgba(34,139,230,0.2)',
+    xs: '0 1px 2px rgba(15, 23, 42, 0.06)',
+    sm: '0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06)',
+    md: '0 6px 14px rgba(15, 23, 42, 0.1)',
+    lg: '0 12px 28px rgba(15, 23, 42, 0.14)',
+    xl: '0 18px 40px rgba(15, 23, 42, 0.18)',
   },
   components: {
     Button: {
       defaultProps: {
-        radius: 'md',
+        radius: 'sm',
+        color: 'dark',
+      },
+      styles: {
+        root: {
+          fontWeight: 600,
+          border: '1px solid var(--app-border)',
+          background: 'var(--app-surface)',
+          color: 'var(--app-text-primary)',
+          transition: 'all 0.15s ease',
+        },
       },
     },
     TextInput: {
       defaultProps: {
-        radius: 'md',
+        radius: 'sm',
+      },
+      styles: {
+        input: {
+          background: 'var(--app-surface)',
+          borderColor: 'var(--app-border)',
+          color: 'var(--app-text-primary)',
+        },
       },
     },
     PasswordInput: {
       defaultProps: {
-        radius: 'md',
+        radius: 'sm',
+      },
+      styles: {
+        input: {
+          background: 'var(--app-surface)',
+          borderColor: 'var(--app-border)',
+          color: 'var(--app-text-primary)',
+        },
       },
     },
     Paper: {
@@ -69,24 +108,46 @@ export const theme = createTheme({
         radius: 'lg',
         shadow: 'sm',
       },
+      styles: {
+        root: {
+          background: 'var(--app-surface)',
+          border: '1px solid var(--app-border)',
+        },
+      },
+    },
+    Card: {
+      styles: {
+        root: {
+          background: 'var(--app-surface)',
+          border: '1px solid var(--app-border)',
+        },
+      },
+    },
+    Menu: {
+      styles: {
+        dropdown: {
+          background: 'var(--app-surface)',
+          border: '1px solid var(--app-border)',
+        },
+      },
     },
   },
 });
 
 export const tokens = {
   colors: {
-    primaryBg: '#1864AB',
-    headerBg: 'linear-gradient(135deg, #1864AB 0%, #1C7ED6 50%, #228BE6 100%)',
-    pageBg: '#F0F4FF',
-    cardBg: '#FFFFFF',
-    borderLight: '#D0EBFF',
-    borderMedium: '#A5D8FF',
-    textPrimary: '#1A1B1E',
+    primaryBg: '#4c2f9b',
+    headerBg: 'linear-gradient(135deg, #4c2f9b 0%, #6741d9 50%, #7950f2 100%)',
+    pageBg: '#f8f9fc',
+    cardBg: '#ffffff',
+    borderLight: '#e9ecef',
+    borderMedium: '#ced4da',
+    textPrimary: '#212529',
     textSecondary: '#495057',
-    textMuted: '#868E96',
-    textOnBlue: '#FFFFFF',
-    accent: '#228BE6',
-    accentLight: '#E7F5FF',
+    textMuted: '#868e96',
+    textOnBlue: '#ffffff',
+    accent: '#7950f2',
+    accentLight: '#f3f0ff',
     success: '#2F9E44',
     warning: '#E67700',
     error: '#C92A2A',

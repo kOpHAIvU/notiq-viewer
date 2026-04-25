@@ -47,8 +47,8 @@ function Header() {
       <div className={styles.inner}>
         <Group gap="sm" style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
           <img src={Logo} alt={t('accessibility.logo')} className={styles.logo} />
-          <Text fw={700} size="xl" c="white" className={styles.brand}>
-            DI-PDF
+          <Text fw={700} size="xl" className={styles.brand}>
+            {t('app.brand')}
           </Text>
         </Group>
 
@@ -68,7 +68,7 @@ function Header() {
             <Group gap="md">
               <Button
                 variant="outline"
-                color="white"
+                color="dark"
                 size="lg"
                 radius="md"
                 onClick={() => navigate('/auth/signin')}
@@ -78,7 +78,7 @@ function Header() {
               </Button>
               <Button
                 variant="filled"
-                color="white"
+                color="dark"
                 size="lg"
                 radius="md"
                 onClick={() => navigate('/auth/signup')}
@@ -89,7 +89,7 @@ function Header() {
             </Group>
           ) : (
             <Group gap="sm">
-              <Text size="sm" c="white" className={styles.greeting} lineClamp={1}>
+              <Text size="sm" className={styles.greeting} lineClamp={1}>
                 {t('header.greeting')}, <strong>{profile?.fullName}</strong>
               </Text>
               <Menu shadow="md" width={160} position="bottom-end" radius="md">
@@ -99,11 +99,13 @@ function Header() {
                     alt={t('accessibility.avatar')}
                     radius="xl"
                     size="md"
-                    style={{ cursor: 'pointer', border: '2px solid rgba(255,255,255,0.5)' }}
+                    style={{ cursor: 'pointer', border: '1px solid var(--app-border)' }}
                   />
                 </Menu.Target>
                 <Menu.Dropdown>
                   <Menu.Label>{profile?.fullName}</Menu.Label>
+                  <Menu.Item onClick={() => navigate('/settings/profile')}>{t('header.profile')}</Menu.Item>
+                  <Menu.Item onClick={() => navigate('/settings/billing')}>{t('header.billing')}</Menu.Item>
                   <Menu.Divider />
                   <Menu.Item color="red" onClick={handleLogout}>
                     {t('header.logout')}

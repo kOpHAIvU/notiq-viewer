@@ -1,6 +1,5 @@
-import { TFunction } from 'i18next';
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { AppTFunction } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -11,12 +10,20 @@ import { login, loginWithGoogle } from '~/services/graphServices';
 import { getAlertKey } from '~/utils/alertKey';
 import { isValidEmail, isValidPassword } from '~/utils/validation';
 
+import { useTranslation } from './useTranslation';
+
 const DEFAULT_GOOGLE_ERROR_KEY = 'signIn.defaultError';
+
+function resolveGoogleErrorMessage(error: unknown, t: AppTFunction): string {
+  if (error instanceof Error && error.message.trim()) return error.message;
+  if (typeof error === 'string' && error.trim()) return error;
+  return t(DEFAULT_GOOGLE_ERROR_KEY);
+}
 
 function getSignInErrorMessage(
   code: number | string | undefined,
   message: string | undefined,
-  t: TFunction
+  t: AppTFunction
 ): string {
   if (code === AUTH_ERROR_CODE.userNotFound) return t('signIn.userNotFoundError');
   if (code === AUTH_ERROR_CODE.invalidPassword) return t('signIn.invalidPasswordError');
@@ -148,7 +155,10 @@ export function useSignIn() {
       setPasswordValue,
       submit,
       handleGoogleSuccess,
-      handleGoogleFailure: () => setGoogleLoading(false),
+      handleGoogleFailure: (error?: unknown) => {
+        setGoogleLoading(false);
+        setGoogleError(resolveGoogleErrorMessage(error, t));
+      },
       clearGoogleError: resetTransientErrors,
     },
   };

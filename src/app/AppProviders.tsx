@@ -36,7 +36,7 @@ export function AppProviders({ children }: AppProvidersProps) {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <ApolloProvider client={client}>
-          <MantineProvider theme={theme}>
+          <MantineProvider theme={theme} defaultColorScheme="auto">
             <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
           </MantineProvider>
         </ApolloProvider>

@@ -1,9 +1,11 @@
 .wrapper {
   width: 100vw;
   height: 100vh;
+  background: var(--app-bg);
 }
 
 .main {
   width: 100vw;
   height: 100vh;
+  padding-top: 64px;
 }

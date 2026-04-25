@@ -1,12 +1,12 @@
 .wrapper {
   min-height: 100vh;
-  background-color: #f0f4ff;
+  background-color: var(--app-bg);
   display: flex;
   flex-direction: column;
 }
 
 .main {
   flex: 1;
-  margin-top: 60px;
+  margin-top: 64px;
   width: 100%;
 }

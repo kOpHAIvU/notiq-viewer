@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './PermissionOnProcess.module.scss';
 
 export function PermissionOnProcess({ saveProgress }: { saveProgress: number }) {
-  const { t } = useTranslation('components/Popup/PermissionOnProcess');
+  const { t } = useTranslation();
 
   return (
     <div className={styles.wrapper}>

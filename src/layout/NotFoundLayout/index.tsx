@@ -1,11 +1,12 @@
 import { Stack, Title, Text, Button } from '@mantine/core';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import styles from './NotFoundLayout.module.scss';
 
-function NotFoundLayout() {
-  const { t } = useTranslation('layout/NotFoundLayout');
+const NotFoundLayout = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -25,6 +26,6 @@ function NotFoundLayout() {
       </Stack>
     </div>
   );
-}
+};
 
 export default NotFoundLayout;

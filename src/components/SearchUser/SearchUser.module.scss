@@ -8,7 +8,7 @@
   left: 0;
   right: 0;
   z-index: 200;
-  border: 1px solid #d0ebff !important;
+  border: 1px solid var(--app-border) !important;
   overflow: hidden;
 }
 
@@ -21,10 +21,10 @@
   transition: background 0.15s;
 
   &:hover {
-    background: #e7f5ff;
+    background: var(--app-surface-hover);
   }
 
   &:not(:last-child) {
-    border-bottom: 1px solid #f0f4ff;
+    border-bottom: 1px solid var(--app-border);
   }
 }

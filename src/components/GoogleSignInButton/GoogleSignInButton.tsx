@@ -40,6 +40,13 @@ interface GoogleSignInButtonProps {
   disabled?: boolean;
 }
 
+interface PromptMomentNotification {
+  isNotDisplayed?: () => boolean;
+  isSkippedMoment?: () => boolean;
+  getNotDisplayedReason?: () => string;
+  getSkippedReason?: () => string;
+}
+
 const loadGoogleScript = (): Promise<void> => {
   if (document.querySelector(`script[src="${GOOGLE_SIGN_IN_SCRIPT_URL}"]`)) {
     return Promise.resolve();
@@ -105,7 +112,18 @@ export function GoogleSignInButton({ onSuccess, onFailure, disabled = false }: G
       return;
     }
 
-    window.google.accounts.id.prompt();
+    window.google.accounts.id.prompt((notification?: PromptMomentNotification) => {
+      if (notification?.isNotDisplayed?.()) {
+        const reason = notification.getNotDisplayedReason?.() ?? 'unknown';
+        onFailure?.(new Error(`Google Sign-In prompt not displayed (${reason})`));
+        return;
+      }
+
+      if (notification?.isSkippedMoment?.()) {
+        const reason = notification.getSkippedReason?.() ?? 'unknown';
+        onFailure?.(new Error(`Google Sign-In prompt skipped (${reason})`));
+      }
+    });
   };
 
   return (
