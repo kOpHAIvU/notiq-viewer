@@ -27,7 +27,7 @@ const neutralSlate: MantineColorsTuple = [
 ];
 
 export const theme = createTheme({
-  primaryColor: 'neutral',
+  primaryColor: 'brand',
   primaryShade: 6,
   defaultRadius: 'md',
   colors: {

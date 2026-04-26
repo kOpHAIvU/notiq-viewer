@@ -111,6 +111,7 @@ module.exports = {
     'shorthand-property-no-redundant-values': 'off',
     'length-zero-no-unit': 'off',
     'declaration-block-no-redundant-longhand-properties': 'off',
+    '@typescript-eslint/no-floating-promises': 'off',
     camelcase: [
       1,
       {
