@@ -1,13 +1,16 @@
 import { Avatar, Button, Group, Menu, Select, Text } from '@mantine/core';
+import { CaretDown } from '@phosphor-icons/react';
 import Cookies from 'js-cookie';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
+import { ROUTERS } from '~/constants/routers';
+
 import Logo from '../../assets/logo.svg';
 import { DEFAULT_AVATAR } from '../../constants/assets';
 import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
-import { LANGUAGES } from '../../constants/language';
+import { LANGUAGE_TEXT, LANGUAGES } from '../../constants/language';
 import { useAuth } from '../../hooks/useAuth';
 import { clearAuth } from '../../services/graphServices';
 import { getLanguage, switchLanguage } from '../../utils/getLanguage';
@@ -16,7 +19,7 @@ import styles from './Header.module.scss';
 
 function Header() {
   const { t } = useTranslation();
-  const [token, setToken] = useState<string | undefined>(Cookies.get(AUTH_TOKEN_COOKIE));
+  const [token, setToken] = useState(Cookies.get(AUTH_TOKEN_COOKIE));
   const profile = useAuth();
   const navigate = useNavigate();
   const [langValue] = useState<string>(getLanguage());
@@ -28,9 +31,7 @@ function Header() {
 
   const handleLogout = () => {
     clearAuth();
-    Promise.resolve(navigate('/')).then(() => {
-      window.location.reload();
-    });
+    navigate(ROUTERS.HOME);
   };
 
   useEffect(() => {
@@ -54,13 +55,14 @@ function Header() {
 
         <Group gap="md">
           <Select
-            data={Object.values(LANGUAGES).map((language) => ({ value: language, label: language.toUpperCase() }))}
+            data={Object.values(LANGUAGES).map((language) => ({ value: language, label: LANGUAGE_TEXT[language] }))}
             value={langValue}
             onChange={handleLangChange}
             size="lg"
             radius="md"
-            w={100}
+            w={200}
             allowDeselect={false}
+            rightSection={<CaretDown size={16} />}
             classNames={{ input: styles.langSelect }}
           />
 

@@ -33,6 +33,10 @@
   gap: var(--mantine-spacing-md);
 }
 
+.label {
+  padding-bottom: var(--mantine-spacing-xs);
+}
+
 .title {
   font-size: 2.4rem !important;
   color: var(--app-text-primary) !important;

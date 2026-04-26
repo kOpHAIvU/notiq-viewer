@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { DEFAULT_AVATAR } from '../../constants/assets';
 import { useAuth } from '../../hooks/useAuth';
-import { getUser } from '../../services/graphServices';
+import { getCurrentUser, Profile } from '../../services/graphServices';
 import { SharedUser } from '../../types/pdf';
 
 export interface UserItemInterface {
@@ -19,13 +19,13 @@ export function UserItem({ sharedUser }: { sharedUser: SharedUser | null }) {
   const { t } = useTranslation();
   const profile = useAuth();
   const [access, setAccess] = useState(sharedUser?.access || 'View');
-  const [userData, setUserData] = useState<UserItemInterface | null>(null);
+  const [userData, setUserData] = useState<Profile | null>(null);
 
   useEffect(() => {
     if (!sharedUser?.userId) return;
-    getUser(sharedUser.userId)
+    getCurrentUser()
       .then((data) => {
-        if (data) setUserData({ ...data, userId: data._id, access: sharedUser.access });
+        if (data) setUserData(data);
       })
       .catch(() => undefined);
   }, [sharedUser?.access, sharedUser?.userId]);
@@ -37,14 +37,14 @@ export function UserItem({ sharedUser }: { sharedUser: SharedUser | null }) {
         <div>
           <Text size="sm" fw={600}>
             {userData?.fullName || t('userItem.emptyName')}{' '}
-            {userData?.userId === profile?._id && (
+            {userData?.id === profile?._id && (
               <Text span c="blue" size="xs">
                 {t('common.you')}
               </Text>
             )}
           </Text>
           <Text size="xs" c="dimmed">
-            {userData?.gmail || t('userItem.emptyEmail')}
+            {userData?.email || t('userItem.emptyEmail')}
           </Text>
         </div>
       </Group>

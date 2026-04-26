@@ -1,1 +1,1 @@
-export { GuestDashboard } from './GuestDashboard';
+export { default as GuestDashboard } from './GuestDashboard';

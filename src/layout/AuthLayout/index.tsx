@@ -2,6 +2,8 @@ import Cookies from 'js-cookie';
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { ROUTERS } from '~/constants/routers';
+
 import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
 
 import styles from './AuthLayout.module.scss';
@@ -15,7 +17,9 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
   const token = Cookies.get(AUTH_TOKEN_COOKIE);
 
   useEffect(() => {
-    if (token) navigate('/');
+    if (token) {
+      navigate(ROUTERS.HOME);
+    }
   }, [token, navigate]);
 
   return (

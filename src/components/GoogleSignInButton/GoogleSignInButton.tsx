@@ -27,7 +27,7 @@ declare global {
               width?: number;
             },
           ) => void;
-          prompt: () => void;
+          prompt: (momentListener?: (notification?: PromptMomentNotification) => void) => void;
         };
       };
     };

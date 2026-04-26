@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { FileType, useDashboard } from './useDashboard';
 import { DocsEmpty } from '../../components/DocsEmpty';
-import { GuestDashboard } from '../../components/GuestDashboard';
+import { GuestDashboard } from '../../components/guestDashboard';
 import { UploadProcess } from '../../components/Popup/UploadProcess';
 import { UploadSucess } from '../../components/Popup/UploadSucess';
 import { UploadWarning } from '../../components/Popup/UploadWarning';

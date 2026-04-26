@@ -11,7 +11,8 @@
     "signUp": "Đăng ký",
     "email": "Email",
     "password": "Mật khẩu",
-    "you": "(Bạn)"
+    "you": "(Bạn)",
+    "or": "hoặc"
   },
   "header": {
     "greeting": "Xin chào",
@@ -22,7 +23,7 @@
     "Logout": "Đăng xuất"
   },
   "guestDashboard": {
-    "welcome": "Chào mừng đến với Notiq",
+    "welcome": "Chào mừng đến với <b>Notiq</b>",
     "please": "Vui lòng <b>Đăng nhập</b> để trải nghiệm thêm tính năng...",
     "createAnAccount": "Tạo tài khoản"
   },
@@ -168,7 +169,6 @@
     "noPermissionIllustration": "Hình minh họa không có quyền truy cập",
     "noDocumentsIllustration": "Hình minh họa chưa có tài liệu"
   },
-  "or": "hoặc",
   "Mandatory field": "Trường bắt buộc",
   "Wrong format": "Sai định dạng",
   "Password must be 8+ chars with upper, lower, number & symbol.": "Mật khẩu phải có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.",

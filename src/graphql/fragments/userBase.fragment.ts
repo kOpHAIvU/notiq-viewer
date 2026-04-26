@@ -2,11 +2,30 @@ import { gql } from '@apollo/client';
 
 export const UserBase = gql`
   fragment UserBase on User {
-    _id
-    gmail
+    id
+    email
     fullName
-    avatar
-    accountType
-    isActive
+    provider
+    payment {
+      preferredMethod
+      subscription {
+        tier
+        status
+        startDate
+        endData
+        autoRenew
+      }
+      transactions {
+        transactionId
+        method
+        tier
+        amount
+        currency
+        status
+        createdAt
+        paidAt
+      }
+    }
+    createdAt
   }
 `;

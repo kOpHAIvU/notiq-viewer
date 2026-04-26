@@ -1,10 +1,12 @@
-/* eslint-disable @typescript-eslint/default-param-last */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { ApolloClient, from, HttpLink, InMemoryCache } from '@apollo/client';
+import {
+  ApolloClient,
+  from,
+  HttpLink,
+  InMemoryCache,
+} from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
+import { onError } from '@apollo/client/link/error';
 
-import { AUTHORIZATION_HEADER } from '~/constants/authConstant';
 import { GRAPHQL_API } from '~/constants/urls';
 import { getAuthorizedToken } from '~/utils/session';
 
@@ -13,17 +15,26 @@ const httpLink = new HttpLink({
   credentials: 'include',
 });
 
-const authLink = setContext((_, { headers }) => {
+const authLink = setContext((_, context) => {
   const token = getAuthorizedToken();
+
+  const headers = context.headers as Record<string, string>;
+
   return {
     headers: {
-      ...(headers as Record<string, string>),
-      ...(token ? { [AUTHORIZATION_HEADER]: `Bearer ${token}` } : {}),
+      ...headers,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
   };
 });
 
-const link = from([authLink, httpLink]);
+const errorLink = onError(({ networkError }) => {
+  if ((networkError as { statusCode?: number })?.statusCode === 401) {
+    console.warn('Unauthorized - maybe token expired');
+  }
+});
+
+const link = from([errorLink, authLink, httpLink]);
 
 export const cache = new InMemoryCache({
   typePolicies: {
@@ -31,32 +42,45 @@ export const cache = new InMemoryCache({
       fields: {
         user: {
           keyArgs: ['id'],
-          merge: (_, incoming) => incoming as unknown as Record<string, any>,
+          merge: (_: unknown, incoming: unknown) => incoming,
         },
+
         recentDocuments: {
           keyArgs: ['page', 'limit', 'isDesc'],
-          merge(existing = { items: [], totalRecords: 0, totalPages: 0 }, incoming) {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+          merge(existing: { items: unknown[]; totalRecords: number; totalPages: number } | null, incoming: unknown) {
+            const safeExisting = existing ?? {
+              items: [],
+              totalRecords: 0,
+              totalPages: 0,
+            };
+
+            const data = incoming as {
+              items?: unknown[];
+              append?: boolean;
+            };
+
             return {
-              ...incoming,
-              items:
-                incoming.append ?? false
-                  ? [...(existing.items ?? []), ...(incoming.items ?? [])]
-                  : incoming.items ?? [],
+              ...(incoming as Record<string, unknown>),
+              items: data.append
+                ? [...(safeExisting.items ?? []), ...(data.items ?? [])]
+                : data.items ?? [],
             };
           },
         },
+
         availableUpgrades: {
           keyArgs: false,
-          merge: (_, incoming) => incoming as unknown as Record<string, any>,
+          merge: (_: unknown, incoming: unknown) => incoming,
         },
+
         currentPlan: {
           keyArgs: false,
-          merge: (_, incoming) => incoming as unknown as Record<string, any>,
+          merge: (_: unknown, incoming: unknown) => incoming,
         },
+
         usageQuota: {
           keyArgs: false,
-          merge: (_, incoming) => incoming as unknown as Record<string, any>,
+          merge: (_: unknown, incoming: unknown) => incoming,
         },
       },
     },

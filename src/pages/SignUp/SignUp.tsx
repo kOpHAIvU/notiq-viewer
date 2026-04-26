@@ -19,6 +19,7 @@ import { useNavigate } from 'react-router-dom';
 
 import Logo from '~/assets/logo.svg';
 import { GoogleSignInButton } from '~/components/GoogleSignInButton';
+import { ROUTERS } from '~/constants/routers';
 import { useTranslation } from '~/hooks/useTranslation';
 
 import { useSignUp } from './useSignUp';
@@ -35,14 +36,6 @@ export const SignUp = () => {
     actions,
   } = useSignUp();
 
-  const goHome = () => {
-    Promise.resolve(navigate('/')).catch(() => undefined);
-  };
-
-  const goToSignIn = () => {
-    Promise.resolve(navigate('/auth/signin')).catch(() => undefined);
-  };
-
   return (
     <Paper className={styles.card} shadow="xl" radius="xl" p="xl">
       <LoadingOverlay visible={ui.isLoading || ui.googleLoading} zIndex={1000} overlayProps={{ radius: 'xl', blur: 3 }} />
@@ -52,7 +45,7 @@ export const SignUp = () => {
           src={Logo}
           alt={t('accessibility.logo')}
           className={styles.logo}
-          onClick={goHome}
+          onClick={() => navigate(ROUTERS.HOME)}
         />
         <Title order={2} className={styles.title}>
           {t('common.signUp')}
@@ -88,6 +81,7 @@ export const SignUp = () => {
           }}
           error={fieldErrors.fullName}
           size="xl"
+          classNames={{ label: styles.label }}
         />
         <TextInput
           label={t('signUp.email')}
@@ -101,6 +95,7 @@ export const SignUp = () => {
           error={fieldErrors.email}
           size="xl"
           autoComplete="email"
+          classNames={{ label: styles.label }}
         />
         <PasswordInput
           label={t('common.password')}
@@ -113,6 +108,7 @@ export const SignUp = () => {
           }}
           error={fieldErrors.password}
           size="xl"
+          classNames={{ label: styles.label }}
         />
         <PasswordInput
           label={t('signUp.rePassword')}
@@ -125,6 +121,7 @@ export const SignUp = () => {
           }}
           error={fieldErrors.confirmPassword}
           size="xl"
+          classNames={{ label: styles.label }}
         />
 
         <Checkbox
@@ -164,7 +161,7 @@ export const SignUp = () => {
         <Anchor
           size="lg"
           fw={600}
-          onClick={goToSignIn}
+          onClick={() => navigate(ROUTERS.SIGN_IN)}
           className={styles.link}
         >
           {t('common.signIn')}

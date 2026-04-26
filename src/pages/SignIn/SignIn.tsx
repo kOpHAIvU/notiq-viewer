@@ -89,6 +89,7 @@ export const SignIn = () => {
           size="xl"
           name="email"
           autoComplete="email"
+          classNames={{ label: styles.label }}
         />
 
         <PasswordInput
@@ -104,6 +105,7 @@ export const SignIn = () => {
           size="xl"
           name="password"
           autoComplete="current-password"
+          classNames={{ label: styles.label }}
         />
 
         <Button

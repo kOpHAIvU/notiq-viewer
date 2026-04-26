@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { DEFAULT_AVATAR } from '../../constants/assets';
 import { useAuth } from '../../hooks/useAuth';
-import { getUser } from '../../services/graphServices';
+import { getCurrentUser, Profile } from '../../services/graphServices';
 
 export interface UserItemInterface {
   userId: string;
@@ -17,13 +17,13 @@ export interface UserItemInterface {
 export function AdminItem({ ownerId }: { ownerId: string }) {
   const { t } = useTranslation();
   const profile = useAuth();
-  const [userData, setUserData] = useState<UserItemInterface | null>(null);
+  const [userData, setUserData] = useState<Profile | null>(null);
 
   useEffect(() => {
     if (!ownerId) return;
-    getUser(ownerId)
+    getCurrentUser()
       .then((data) => {
-        if (data) setUserData({ ...data, userId: data._id, access: 'Owner' });
+        if (data) setUserData(data);
       })
       .catch(() => undefined);
   }, [ownerId]);
@@ -35,14 +35,14 @@ export function AdminItem({ ownerId }: { ownerId: string }) {
         <div>
           <Text size="sm" fw={600}>
             {userData?.fullName || t('adminItem.emptyName')}{' '}
-            {userData?.userId === profile?._id && (
+            {userData?.id === profile?._id && (
               <Text span c="blue" size="xs">
                 {t('common.you')}
               </Text>
             )}
           </Text>
           <Text size="xs" c="dimmed">
-            {userData?.gmail || t('adminItem.emptyEmail')}
+            {userData?.email || t('adminItem.emptyEmail')}
           </Text>
         </div>
       </Group>

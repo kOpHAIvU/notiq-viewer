@@ -2,18 +2,9 @@ import { gql } from '@apollo/client';
 
 import { UserBase } from '~/graphql/fragments/userBase.fragment';
 
-export const GET_ME = gql`
-  query getMe {
-    me {
-      ...UserBase
-    }
-  }
-  ${UserBase}
-`;
-
-export const GET_USER = gql`
-  query getUser($id: ID!) {
-    user(id: $id) {
+export const GET_CURRENT_USER = gql`
+  query getCurrentUser {
+    getCurrentUser {
       ...UserBase
     }
   }

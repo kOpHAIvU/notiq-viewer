@@ -11,7 +11,7 @@ export async function fetchDocuments(params: {
   limit: number;
   isDesc: boolean;
 }): Promise<DocumentsListResponse> {
-  const response = await getRecentDocuments(params.page, params.limit, params.isDesc);
+  const response = null;
   if (!response) {
     return {
       totalRecords: 0,

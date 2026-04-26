@@ -41,6 +41,10 @@
   }
 }
 
+.label {
+  padding-bottom: var(--mantine-spacing-xs);
+}
+
 .link {
   color: var(--app-link) !important;
 

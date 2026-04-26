@@ -11,9 +11,9 @@ export const SIGN_IN_ALERT_TRANSLATION_KEY = {
 };
 
 export const AUTH_ERROR_CODE = {
-  userNotFound: 101,
-  googleOnlyAccount: 102,
-  emailPasswordOnlyAccount: 103,
-  invalidPassword: 104,
-  usedEmail: 105,
+  USER_NOT_FOUND: 101,
+  GOOGLE_ONLY_ACCOUNT: 102,
+  EMAIL_PASSWORD_ONLY_ACCOUNT: 103,
+  INVALID_PASSWORD: 104,
+  USED_EMAIL: 105,
 } as const;

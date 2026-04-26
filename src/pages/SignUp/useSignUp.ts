@@ -81,7 +81,7 @@ export function useSignUp() {
       const result = await register(fullName, emailValue, password);
       if (result.success) {
         await Promise.resolve(navigate('/'));
-      } else if (result.code === AUTH_ERROR_CODE.usedEmail) {
+      } else if (result.code === AUTH_ERROR_CODE.USED_EMAIL) {
         setEmailError(t('validation.emailAlreadyRegistered'));
       } else {
         setGoogleError(result.message ?? t('signUp.defaultError'));
@@ -102,7 +102,7 @@ export function useSignUp() {
           await Promise.resolve(navigate('/'));
         } else {
           setGoogleError(
-            result.code === AUTH_ERROR_CODE.emailPasswordOnlyAccount
+            result.code === AUTH_ERROR_CODE.EMAIL_PASSWORD_ONLY_ACCOUNT
               ? t('signIn.emailPasswordAccountError')
               : result.message ?? t('signIn.defaultError')
           );

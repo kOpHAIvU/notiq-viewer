@@ -11,7 +11,8 @@
     "signUp": "Sign Up",
     "email": "Email",
     "password": "Password",
-    "you": "(You)"
+    "you": "(You)",
+    "or": "or"
   },
   "header": {
     "greeting": "Good day",
@@ -22,7 +23,7 @@
     "Logout": "Logout"
   },
   "guestDashboard": {
-    "welcome": "Welcome to Notiq",
+    "welcome": "Welcome to <b>Notiq</b>",
     "please": "Please <b>Sign In</b> to experience more features...",
     "createAnAccount": "Create an account"
   },
@@ -168,7 +169,6 @@
     "noPermissionIllustration": "No permission illustration",
     "noDocumentsIllustration": "No documents illustration"
   },
-  "or": "or",
   "Mandatory field": "Mandatory field",
   "Wrong format": "Wrong format",
   "Password must be 8+ chars with upper, lower, number & symbol.": "Password must be 8+ chars with upper, lower, number & symbol.",

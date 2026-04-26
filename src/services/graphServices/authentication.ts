@@ -2,7 +2,6 @@ import { DocumentNode, print } from 'graphql';
 import Cookies from 'js-cookie';
 
 import { AUTH_TOKEN_COOKIE } from '~/constants/authConstant';
-import { COOKIE_STORAGE_KEY } from '~/constants/cookieName';
 import { GRAPHQL_API } from '~/constants/urls';
 import { LOGIN, LOGIN_WITH_GOOGLE, REGISTER } from '~/graphql/mutations/auth';
 import { client } from '~/services/apollo/client';
@@ -39,7 +38,6 @@ interface AuthGraphQlResponse<ResponseKey extends string> {
 const setToken = (token: string, expires?: number) => {
   const options = expires ? { expires: new Date(expires) } : { expires: TOKEN_EXPIRES_DAYS };
   Cookies.set(AUTH_TOKEN_COOKIE, token, options);
-  Cookies.set(COOKIE_STORAGE_KEY.DESK_LANG, token, options);
 };
 
 function getAuthError<ResponseKey extends string>(response?: AuthGraphQlResponse<ResponseKey>) {
@@ -133,6 +131,5 @@ export function setAuthToken(token: string, expires?: number) {
 
 export function clearAuth() {
   Cookies.remove(AUTH_TOKEN_COOKIE);
-  Cookies.remove(COOKIE_STORAGE_KEY.DESK_LANG);
   client.clearStore().catch(() => undefined);
 }

@@ -6,6 +6,7 @@ import {
   AUTH_ERROR_CODE,
   AUTH_VIEW_ERROR_KEY,
 } from '~/constants/authErrors';
+import { ROUTERS } from '~/constants/routers';
 import { login, loginWithGoogle } from '~/services/graphServices';
 import { getAlertKey } from '~/utils/alertKey';
 import { isValidEmail, isValidPassword } from '~/utils/validation';
@@ -25,8 +26,8 @@ function getSignInErrorMessage(
   message: string | undefined,
   t: AppTFunction
 ): string {
-  if (code === AUTH_ERROR_CODE.userNotFound) return t('signIn.userNotFoundError');
-  if (code === AUTH_ERROR_CODE.invalidPassword) return t('signIn.invalidPasswordError');
+  if (code === AUTH_ERROR_CODE.USER_NOT_FOUND) return t('signIn.userNotFoundError');
+  if (code === AUTH_ERROR_CODE.INVALID_PASSWORD) return t('signIn.invalidPasswordError');
   return message || t(DEFAULT_GOOGLE_ERROR_KEY);
 }
 
@@ -81,11 +82,10 @@ export function useSignIn() {
     try {
       const result = await login(emailValue, passwordValue);
       if (result.success) {
-        await Promise.resolve(navigate('/'));
-        return;
+        navigate(ROUTERS.HOME);
       }
 
-      if (result.code === AUTH_ERROR_CODE.googleOnlyAccount) {
+      if (result.code === AUTH_ERROR_CODE.GOOGLE_ONLY_ACCOUNT) {
         setAlertErrorKey(AUTH_VIEW_ERROR_KEY.googleAccount);
       } else {
         setGoogleError(getSignInErrorMessage(result.code, result.message, t));
@@ -105,11 +105,10 @@ export function useSignIn() {
       try {
         const result = await loginWithGoogle(idToken);
         if (result.success) {
-          await Promise.resolve(navigate('/'));
-          return;
+          navigate(ROUTERS.HOME);
         }
 
-        if (result.code === AUTH_ERROR_CODE.emailPasswordOnlyAccount) {
+        if (result.code === AUTH_ERROR_CODE.EMAIL_PASSWORD_ONLY_ACCOUNT) {
           setAlertErrorKey(AUTH_VIEW_ERROR_KEY.emailPasswordAccount);
         } else {
           setGoogleError(result.message ?? t(DEFAULT_GOOGLE_ERROR_KEY));
