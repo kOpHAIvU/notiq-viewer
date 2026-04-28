@@ -1,15 +1,12 @@
 import { Avatar, Button, Group, Menu, Select, Text } from '@mantine/core';
 import { CaretDown } from '@phosphor-icons/react';
-import Cookies from 'js-cookie';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import { ROUTERS } from '~/constants/routers';
 
 import Logo from '../../assets/logo.svg';
-import { DEFAULT_AVATAR } from '../../constants/assets';
-import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
 import { LANGUAGE_TEXT, LANGUAGES } from '../../constants/language';
 import { useAuth } from '../../hooks/useAuth';
 import { clearAuth } from '../../services/graphServices';
@@ -19,11 +16,9 @@ import styles from './Header.module.scss';
 
 function Header() {
   const { t } = useTranslation();
-  const [token, setToken] = useState(Cookies.get(AUTH_TOKEN_COOKIE));
   const profile = useAuth();
   const navigate = useNavigate();
-  const [langValue] = useState<string>(getLanguage());
-
+  const langValue = getLanguage();
   const handleLangChange = (value: string | null) => {
     if (!value || value === langValue) return;
     switchLanguage(value as LANGUAGES);
@@ -34,19 +29,10 @@ function Header() {
     navigate(ROUTERS.HOME);
   };
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const currentToken = Cookies.get(AUTH_TOKEN_COOKIE);
-      setToken((previousToken) => (previousToken !== currentToken ? currentToken : previousToken));
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Group gap="sm" style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
+        <Group gap="sm" style={{ cursor: 'pointer' }} onClick={() => navigate(ROUTERS.HOME)}>
           <img src={Logo} alt={t('accessibility.logo')} className={styles.logo} />
           <Text fw={700} size="xl" className={styles.brand}>
             {t('app.brand')}
@@ -66,14 +52,14 @@ function Header() {
             classNames={{ input: styles.langSelect }}
           />
 
-          {token === undefined ? (
+          {profile === null ? (
             <Group gap="md">
               <Button
                 variant="outline"
                 color="dark"
                 size="lg"
                 radius="md"
-                onClick={() => navigate('/auth/signin')}
+                onClick={() => navigate(ROUTERS.SIGN_IN)}
                 className={styles.authBtn}
               >
                 {t('common.signIn')}
@@ -83,7 +69,7 @@ function Header() {
                 color="dark"
                 size="lg"
                 radius="md"
-                onClick={() => navigate('/auth/signup')}
+                onClick={() => navigate(ROUTERS.SIGN_UP)}
                 className={styles.signUpBtn}
               >
                 {t('common.signUp')}
@@ -97,7 +83,6 @@ function Header() {
               <Menu shadow="md" width={160} position="bottom-end" radius="md">
                 <Menu.Target>
                   <Avatar
-                    src={profile?.avatar?.trim() ? profile.avatar : DEFAULT_AVATAR}
                     alt={t('accessibility.avatar')}
                     radius="xl"
                     size="md"

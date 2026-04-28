@@ -3,9 +3,11 @@ import { MantineProvider } from '@mantine/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React, { useMemo } from 'react';
 import { I18nextProvider } from 'react-i18next';
+import { Provider } from 'react-redux';
 
 import { client } from '~/apollo';
 import i18n from '~/localization';
+import { store } from '~/reduxStore/store';
 import { theme } from '~/theme';
 
 import { ErrorBoundary } from './ErrorBoundary';
@@ -37,7 +39,11 @@ export function AppProviders({ children }: AppProvidersProps) {
       <QueryClientProvider client={queryClient}>
         <ApolloProvider client={client}>
           <MantineProvider theme={theme} defaultColorScheme="auto">
-            <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
+            <I18nextProvider i18n={i18n}>
+              <Provider store={store}>
+                {children}
+              </Provider>
+            </I18nextProvider>
           </MantineProvider>
         </ApolloProvider>
       </QueryClientProvider>

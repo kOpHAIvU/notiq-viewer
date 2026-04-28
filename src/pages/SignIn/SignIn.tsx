@@ -19,9 +19,9 @@ import { useNavigate } from 'react-router-dom';
 
 import { ROUTERS } from '~/constants/routers';
 
+import { useSignIn } from './hooks/useSignIn';
 import Logo from '../../assets/logo.svg';
 import { GoogleSignInButton } from '../../components/GoogleSignInButton';
-import { useSignIn } from '../../hooks/useSignIn';
 
 import styles from './SignIn.module.scss';
 
@@ -56,24 +56,25 @@ export const SignIn = () => {
         </Text>
       </Stack>
 
+      {ui.alertTranslationKey && (
+        <Alert color="orange" radius="md" mb="md" variant="light">
+          <Text size="xl">{t(ui.alertTranslationKey)}</Text>
+        </Alert>
+      )}
+
+      {ui.googleError && (
+        <Alert color="red" radius="md" mb="md" variant="light">
+          <Text size="xl">{ui.googleError}</Text>
+        </Alert>
+      )}
+
       <GoogleSignInButton
         disabled={ui.isLoading || ui.googleLoading}
         onSuccess={actions.handleGoogleSuccess}
         onFailure={actions.handleGoogleFailure}
       />
 
-      <Divider label={t('or')} labelPosition="center" my="md" />
-
-      {ui.alertTranslationKey && (
-        <Alert color="orange" radius="md" mb="md" variant="light">
-          <Text size="xl">{t(ui.alertTranslationKey)}</Text>
-        </Alert>
-      )}
-      {ui.googleError && (
-        <Alert color="red" radius="md" mb="md" variant="light">
-          <Text size="xl">{ui.googleError}</Text>
-        </Alert>
-      )}
+      <Divider label={<Text size='lg'>{t('common.or')}</Text>} labelPosition="center" my="md" />
 
       <form className={styles.form}>
         <TextInput
@@ -132,6 +133,7 @@ export const SignIn = () => {
           fw={600}
           onClick={() => navigate(ROUTERS.SIGN_UP)}
           className={styles.link}
+          classNames={{ root: styles.link }}
         >
           {t('common.signUp')}
         </Anchor>

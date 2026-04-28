@@ -11,7 +11,7 @@ import { login, loginWithGoogle } from '~/services/graphServices';
 import { getAlertKey } from '~/utils/alertKey';
 import { isValidEmail, isValidPassword } from '~/utils/validation';
 
-import { useTranslation } from './useTranslation';
+import { useTranslation } from '../../../hooks/useTranslation';
 
 const DEFAULT_GOOGLE_ERROR_KEY = 'signIn.defaultError';
 

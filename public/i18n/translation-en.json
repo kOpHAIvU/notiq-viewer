@@ -62,7 +62,6 @@
     "email": "Email",
     "password": "Password",
     "rePassword": "Re-confirm Password",
-    "acceptTerms": "I accept all Terms of Service and Privacy Policy",
     "didNotReceiveEmail": "Didn't receive an email?",
     "resendVerificationLink": "Resend verification link.",
     "serviceAndPolicy": "I accept all <b>Terms of Service</b> and <b>Privacy Policy</b>",
@@ -70,22 +69,8 @@
     "emailNotification": "We've just sent a verification email to. Please check your inbox <b>{{email}}</b>."
   },
   "dashboard": {
-    "dragAndDrop": "Drag and drop files here to upload",
-    "recentDocuments": "Recent Notes",
-    "totalDocuments": "Total {{count}} docs",
-    "luminUpload": "Lumin Upload",
-    "defaultUpload": "Default Upload",
-    "fromLocalFile": "From local file",
-    "fromGoogleDrive": "From Google Drive",
-    "fileName": "File name",
-    "documentOwner": "Document Owner",
-    "lastUpdated": "Last Updated",
-    "uploadValidationError": "Please ensure the upload file is not more than 20MB and in .pdf format.",
-    "googleDriveTokenMissing": "Google Drive access token not found.",
-    "googleDriveLoadFailed": "Failed to load file from Google Drive.",
-    "passwordProtectedFileError": "Please ensure the upload file does not require any password.",
-    "outOfMemory": "You have used up all 1GB of space.",
-    "uploadFailed": "Upload failed. Please try again."
+    "welcome": "Welcome to Vu's Notiq",
+    "createNote": "Create a note"
   },
   "settings": {
     "profileTitle": "Profile settings",

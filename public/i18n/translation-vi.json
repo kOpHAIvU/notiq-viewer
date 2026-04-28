@@ -70,22 +70,8 @@
     "emailNotification": "Chúng tôi vừa gửi email xác thực đến. Vui lòng kiểm tra hộp thư <b>{{email}}</b>."
   },
   "dashboard": {
-    "dragAndDrop": "Kéo và thả tệp vào đây để tải lên",
-    "recentDocuments": "Ghi chú gần đây",
-    "totalDocuments": "Tổng cộng {{count}} tài liệu",
-    "luminUpload": "Tải lên Lumin",
-    "defaultUpload": "Tải lên mặc định",
-    "fromLocalFile": "Từ tệp trên máy",
-    "fromGoogleDrive": "Từ Google Drive",
-    "fileName": "Tên tệp",
-    "documentOwner": "Người sở hữu tài liệu",
-    "lastUpdated": "Cập nhật gần nhất",
-    "uploadValidationError": "Vui lòng đảm bảo tệp tải lên không vượt quá 20MB và có định dạng .pdf.",
-    "googleDriveTokenMissing": "Không tìm thấy token truy cập Google Drive.",
-    "googleDriveLoadFailed": "Không thể tải tệp từ Google Drive.",
-    "passwordProtectedFileError": "Vui lòng đảm bảo tệp tải lên không yêu cầu mật khẩu.",
-    "outOfMemory": "Bạn đã sử dụng hết 1GB dung lượng.",
-    "uploadFailed": "Tải tệp thất bại. Vui lòng thử lại."
+    "welcome": "Chào mừng đến với Notiq của Vu",
+    "createNote": "Tạo một ghi chú"
   },
   "settings": {
     "profileTitle": "Cài đặt hồ sơ",

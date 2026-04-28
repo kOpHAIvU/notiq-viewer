@@ -4,9 +4,8 @@ import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
+import UserIcon from '~/assets/plane-to-bull-eye.svg';
 import { ROUTERS } from '~/constants/routers';
-
-import UserIcon from '../../assets/user.svg';
 
 import styles from './GuestDashboard.module.scss';
 
@@ -39,7 +38,11 @@ const GuestDashboard = () => {
               <Trans
                 i18nKey="guestDashboard.please"
                 components={{
-                  b: <Anchor className={styles.subTextLink} onClick={() => navigate(ROUTERS.SIGN_IN)}
+                  b: <Anchor
+                    className={styles.subTextLink}
+                    target="_blank"
+                    underline="always"
+                    onClick={() => navigate(ROUTERS.SIGN_IN)}
                   />,
                 }}
               />
@@ -47,14 +50,18 @@ const GuestDashboard = () => {
           </Stack>
 
           <div className={styles.divider}>
-            <Divider className={styles.dividerLine}/>
-            <Text size='lg'>{t('common.or')}</Text>
-            <Divider className={styles.dividerLine} />
+            <Divider
+              className={styles.dividerLine}
+              label={<Text size='lg'>{t('common.or')}</Text>}
+              labelPosition="center" my="md" />
           </div>
 
           <Anchor
             variant="subtle"
             size="xl"
+            target="_blank"
+            underline="always"
+            className={styles.createAccountLink}
             onClick={() => navigate(ROUTERS.SIGN_UP)}
           >
             {t('guestDashboard.createAnAccount')}

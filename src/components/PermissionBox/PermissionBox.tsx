@@ -22,7 +22,6 @@ import { usePermissionBox } from './usePermissionBox';
 import { PermissionError } from '../Popup/PermissionError';
 import { PermissionOnProcess } from '../Popup/PermissionOnProcess';
 import { PermissionSuccess } from '../Popup/PermissionSuccess';
-import { SearchUser } from '../SearchUser';
 import { UserItem } from '../UserItem';
 
 import styles from './PermissionBox.module.scss';
@@ -38,7 +37,6 @@ export function PermissionBox({ setPermissionPopup, pdfData }: PermissionBoxProp
     isPublic,
     linkReady,
     sharedUser,
-    setSharedUser,
     editorLink,
     viewerLink,
     saveError,
@@ -73,8 +71,6 @@ export function PermissionBox({ setPermissionPopup, pdfData }: PermissionBoxProp
           </div>
 
           <Divider my="sm" color="blue.1" />
-
-          {isPublic && <SearchUser fileId={pdfData?._id} sharedUser={sharedUser} setSharedUser={setSharedUser} />}
 
           <ScrollArea mah={240} mt="sm">
             <Stack gap="xs">

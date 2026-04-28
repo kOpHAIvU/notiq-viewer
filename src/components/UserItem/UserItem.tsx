@@ -2,9 +2,10 @@ import { Avatar, Group, Select, Text } from '@mantine/core';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { DEFAULT_AVATAR } from '../../constants/assets';
+import { Profile } from '~/interfaces/user.interface';
+
 import { useAuth } from '../../hooks/useAuth';
-import { getCurrentUser, Profile } from '../../services/graphServices';
+import { getCurrentUser } from '../../services/graphServices';
 import { SharedUser } from '../../types/pdf';
 
 export interface UserItemInterface {
@@ -33,7 +34,7 @@ export function UserItem({ sharedUser }: { sharedUser: SharedUser | null }) {
   return (
     <Group justify="space-between" py="xs">
       <Group gap="sm">
-        <Avatar src={userData?.avatar || DEFAULT_AVATAR} size="sm" radius="xl" />
+        <Avatar src={userData?.avatar} size="sm" radius="xl" />
         <div>
           <Text size="sm" fw={600}>
             {userData?.fullName || t('userItem.emptyName')}{' '}

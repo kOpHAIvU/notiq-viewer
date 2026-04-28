@@ -15,16 +15,6 @@ export const UserBase = gql`
         endData
         autoRenew
       }
-      transactions {
-        transactionId
-        method
-        tier
-        amount
-        currency
-        status
-        createdAt
-        paidAt
-      }
     }
     createdAt
   }

@@ -22,7 +22,7 @@ import { GoogleSignInButton } from '~/components/GoogleSignInButton';
 import { ROUTERS } from '~/constants/routers';
 import { useTranslation } from '~/hooks/useTranslation';
 
-import { useSignUp } from './useSignUp';
+import { useSignUp } from './hooks/useSignUp';
 
 import styles from './SignUp.module.scss';
 
@@ -55,19 +55,24 @@ export const SignUp = () => {
         </Text>
       </Stack>
 
+      {ui.googleError && (
+        <Alert color="red" radius="md" mb="md" variant="light" classNames={{ root: styles.alertRoot }}>
+          <Text size="xl">{ui.googleError}</Text>
+        </Alert>
+      )}
+
       <GoogleSignInButton
         disabled={ui.isLoading || ui.googleLoading}
         onSuccess={actions.handleGoogleSuccess}
         onFailure={actions.handleGoogleFailure}
       />
 
-      {ui.googleError && (
-        <Alert color="red" radius="md" mb="md" variant="light">
-          {ui.googleError}
-        </Alert>
-      )}
-
-      <Divider label={t('or')} labelPosition="center" my="md" />
+      <Divider
+        classNames={{ label: styles.divider }}
+        label={<Text size='lg'>{t('common.or')}</Text>}
+        labelPosition="center"
+        my="md"
+      />
 
       <Stack gap="md">
         <TextInput
@@ -108,6 +113,7 @@ export const SignUp = () => {
           }}
           error={fieldErrors.password}
           size="xl"
+          autoComplete="new-password"
           classNames={{ label: styles.label }}
         />
         <PasswordInput
@@ -121,6 +127,7 @@ export const SignUp = () => {
           }}
           error={fieldErrors.confirmPassword}
           size="xl"
+          autoComplete="new-password"
           classNames={{ label: styles.label }}
         />
 
@@ -128,11 +135,12 @@ export const SignUp = () => {
           size="lg"
           checked={values.acceptStatus}
           onChange={(e) => actions.setAcceptStatus(e.currentTarget.checked)}
+          color="var(--app-surface)"
           label={
             <Text size="lg">
               <Trans
                 i18nKey="signUp.serviceAndPolicy"
-                components={{ b: <Text span fw={600} c="var(--mantine-color-blue-6)" /> }}
+                components={{ b: <Text span fw={600} c="var(--app-link)" /> }}
               />
             </Text>
           }

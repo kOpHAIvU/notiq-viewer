@@ -7,6 +7,9 @@
 
 .main {
   flex: 1;
-  margin-top: 64px;
   width: 100%;
+
+  &.withHeader {
+    margin-top: 64px;
+  }
 }

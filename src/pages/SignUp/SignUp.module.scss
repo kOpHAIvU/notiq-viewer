@@ -1,7 +1,7 @@
 .card {
   width: 100%;
   max-width: 460px;
-  background: var(--app-surface) !important;
+  background: var(--app-surface);
   border: 1px solid var(--app-border);
   position: relative;
 }
@@ -21,23 +21,27 @@
   }
 }
 
+.alertRoot {
+  padding: var(--mantine-spacing-xs);
+}
+
 .title {
-  font-size: 2.4rem !important;
-  color: var(--app-text-primary) !important;
-  font-weight: 700 !important;
+  font-size: 2.4rem;
+  color: var(--app-text-primary);
+  font-weight: 700;
 }
 
 .submitBtn {
-  background: var(--app-accent) !important;
-  color: var(--app-accent-contrast) !important;
-  font-size: 1.5rem !important;
-  font-weight: 600 !important;
+  background: var(--app-accent);
+  color: var(--app-accent-contrast);
+  font-size: 1.5rem;
+  font-weight: 600;
   letter-spacing: 0.3px;
-  height: 46px !important;
+  height: 46px;
 
   &:hover:not(:disabled) {
-    background: var(--app-text-secondary) !important;
-    box-shadow: var(--mantine-shadow-sm) !important;
+    background: var(--app-text-secondary);
+    box-shadow: var(--mantine-shadow-sm);
   }
 }
 
@@ -46,10 +50,10 @@
 }
 
 .link {
-  color: var(--app-link) !important;
+  color: var(--app-link);
 
   &:hover {
-    color: var(--app-text-primary) !important;
+    color: var(--app-text-primary);
   }
 }
 
