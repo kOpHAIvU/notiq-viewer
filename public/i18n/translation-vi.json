@@ -10,13 +10,12 @@
     "or": "hoặc"
   },
   "header": {
-    "greeting": "Xin chào",
     "logout": "Đăng xuất"
   },
   "guestDashboard": {
     "welcome": "Chào mừng đến với <b>Notiq</b>",
-    "please": "Vui lòng <b>Đăng nhập</b> để trải nghiệm thêm tính năng...",
-    "createAnAccount": "Tạo tài khoản"
+    "createAnAccount": "Tạo tài khoản",
+    "subtitle": "Đăng nhập để tiếp tục công việc, hoặc tạo tài khoản miễn phí."
   },
   "placeholder": {
     "email": "Nhập địa chỉ email",
@@ -54,10 +53,11 @@
     "serviceAndPolicy": "Tôi đồng ý với tất cả <b>Điều khoản dịch vụ</b> và <b>Chính sách bảo mật</b>"
   },
   "accessibility": {
-    "logo": "Logo",
-    "avatar": "Ảnh đại diện",
-    "userIllustration": "Hình minh họa người dùng",
-    "googleLogo": "Logo Google"
+    "goHome": "Về trang chủ",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "language": "Ngôn ngữ",
+    "accountMenu": "Menu tài khoản"
   },
   "home": {
     "welcome": "Chào {{name}}",

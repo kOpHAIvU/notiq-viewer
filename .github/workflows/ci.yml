@@ -20,11 +20,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # @vulh/dsys is a git submodule (./dsys); `npm ci` builds it in its preinstall step.
+          submodules: true
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            dsys/package-lock.json
 
       # Plain `npm ci`: no --legacy-peer-deps. If this fails, a dependency's peer range is broken; fix it, don't bypass it.
       - run: npm ci
@@ -38,4 +44,4 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          REACT_APP_GRAPHQL_URI: https://api.example.com/graphql
+          NEXT_PUBLIC_GRAPHQL_URI: https://api.example.com/graphql

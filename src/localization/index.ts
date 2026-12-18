@@ -1,56 +1,57 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import { LANGUAGES, PLURAL_CATEGORY } from '~/constants/language';
-import { getLanguage } from '~/utils/getLanguage';
+import { LANGUAGES } from '~/constants/language';
+import { getLanguage, setStoredLanguage } from '~/utils/getLanguage';
 
 import { loadTranslation } from './loadTranslation';
 
-const language = getLanguage();
+const ensureLanguageLoaded = async (language: LANGUAGES) => {
+  if (i18n.hasResourceBundle(language, 'translation')) return;
 
-function patchPluralResolver() {
-  const { pluralResolver } = i18n.services as unknown as {
-    pluralResolver?: {
-      getSuffix: (lng: string, count: number, options?: { ordinal?: boolean }) => string;
-    };
-  };
-
-  if (!pluralResolver || typeof pluralResolver.getSuffix !== 'function') {
-    return;
+  try {
+    i18n.addResourceBundle(language, 'translation', await loadTranslation(language));
+  } catch (error) {
+    console.error(error);
   }
+};
 
-  const originalGetSuffix = pluralResolver.getSuffix.bind(pluralResolver);
-  pluralResolver.getSuffix = (lng: string, count: number, options?: { ordinal?: boolean }) => {
-    if (lng === LANGUAGES.VI) {
-      const suffix = count === 1 ? PLURAL_CATEGORY.ONE : PLURAL_CATEGORY.OTHER;
-      return `_${suffix}`;
-    }
+const syncHtmlLang = (language: LANGUAGES) => {
+  document.documentElement.lang = language;
+};
 
-    return originalGetSuffix(lng, count, options);
-  };
-}
+async function initI18nOnce() {
+  const language = getLanguage();
 
-function initI18n(resources: Record<string, string>) {
-  return i18n.use(initReactI18next).init({
+  await i18n.use(initReactI18next).init({
     lng: language,
-    compatibilityJSON: 'v4',
+    fallbackLng: LANGUAGES.EN,
     interpolation: { escapeValue: false },
-    resources: { [language]: { translation: resources } },
+    resources: {},
   });
+
+  await ensureLanguageLoaded(language);
+  if (language !== LANGUAGES.EN) await ensureLanguageLoaded(LANGUAGES.EN); // fallback strings
+
+  await i18n.changeLanguage(language);
+  syncHtmlLang(language);
+  return i18n;
 }
 
-loadTranslation(language)
-  .then((translation) => initI18n(translation))
-  .then(() => {
-    patchPluralResolver();
-  })
-  .catch(() =>
-    i18n.use(initReactI18next).init({
-      lng: language,
-      compatibilityJSON: 'v4',
-      interpolation: { escapeValue: false },
-      resources: { [language]: { translation: {} } },
-    }),
-  );
+let initPromise: Promise<typeof i18n> | null = null;
+
+/** Loads translations before the app renders (see `src/providers/AppProviders.tsx`). Safe to call more than once. */
+export function initI18n() {
+  initPromise ??= initI18nOnce();
+  return initPromise;
+}
+
+/** Switches language at runtime, without a reload, and remembers the choice. */
+export async function changeLanguage(language: LANGUAGES) {
+  await ensureLanguageLoaded(language);
+  setStoredLanguage(language);
+  await i18n.changeLanguage(language);
+  syncHtmlLang(language);
+}
 
 export default i18n;

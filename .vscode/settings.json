@@ -1,5 +1,4 @@
 {
-  "eslint.experimental.useFlatConfig": false,
   "eslint.validate": [
     "javascript",
     "javascriptreact",

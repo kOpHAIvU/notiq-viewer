@@ -10,13 +10,12 @@
     "or": "or"
   },
   "header": {
-    "greeting": "Good day",
     "logout": "Logout"
   },
   "guestDashboard": {
     "welcome": "Welcome to <b>Notiq</b>",
-    "please": "Please <b>Sign In</b> to experience more features...",
-    "createAnAccount": "Create an account"
+    "createAnAccount": "Create an account",
+    "subtitle": "Sign in to pick up where you left off, or create a free account."
   },
   "placeholder": {
     "email": "Input email address",
@@ -54,10 +53,11 @@
     "serviceAndPolicy": "I accept all <b>Terms of Service</b> and <b>Privacy Policy</b>"
   },
   "accessibility": {
-    "logo": "Logo",
-    "avatar": "Avatar",
-    "userIllustration": "User illustration",
-    "googleLogo": "Google logo"
+    "goHome": "Go to the home page",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "language": "Language",
+    "accountMenu": "Account menu"
   },
   "home": {
     "welcome": "Welcome, {{name}}",

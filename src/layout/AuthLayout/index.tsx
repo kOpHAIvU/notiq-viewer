@@ -1,35 +1,26 @@
-import Cookies from 'js-cookie';
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { type ReactNode, useEffect } from 'react';
 
 import { ROUTERS } from '~/constants/routers';
-
-import { AUTH_TOKEN_COOKIE } from '../../constants/authConstant';
-
-import styles from './AuthLayout.module.scss';
+import { getAuthorizedToken } from '~/utils/session';
 
 interface AuthLayoutProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
-const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
-  const navigate = useNavigate();
-  const token = Cookies.get(AUTH_TOKEN_COOKIE);
+/** Frame of the sign-in and sign-up pages. Someone already signed in goes straight home. */
+export default function AuthLayout({ children }: AuthLayoutProps) {
+  const router = useRouter();
 
   useEffect(() => {
-    if (token) {
-      void navigate(ROUTERS.HOME);
-    }
-  }, [token, navigate]);
+    if (getAuthorizedToken()) router.replace(ROUTERS.HOME);
+  }, [router]);
 
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.bgDecor1} />
-      <div className={styles.bgDecor2} />
-      <div className={styles.bgDecor3} />
-      <main className={styles.main}>{children}</main>
+    <div className="flex min-h-svh items-center justify-center bg-muted/40 px-4 py-10">
+      <main className="w-full max-w-md">{children}</main>
     </div>
   );
-};
-
-export default AuthLayout;
+}

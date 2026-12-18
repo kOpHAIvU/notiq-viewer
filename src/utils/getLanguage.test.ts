@@ -1,31 +1,28 @@
-import { getLanguage, getLanguageFromUrl, getPathnameWithoutLanguage, setStoredLanguage } from './getLanguage';
-import { LANGUAGES } from '../constants/language';
+import { LANGUAGES } from '~/constants/language';
 
-const setPath = (path: string) => window.history.replaceState({}, '', path);
+import { getLanguage, setStoredLanguage } from './getLanguage';
 
 describe('getLanguage', () => {
   afterEach(() => {
     localStorage.clear();
-    setPath('/');
     vi.restoreAllMocks();
   });
 
-  it('reads a supported language from the URL prefix', () => {
-    setPath('/vi/dashboard');
-    expect(getLanguageFromUrl()).toBe('vi');
-    expect(getPathnameWithoutLanguage()).toBe('/dashboard');
-  });
-
-  it('ignores an unsupported URL prefix', () => {
-    setPath('/xx/dashboard');
-    expect(getLanguageFromUrl()).toBe('');
-    expect(getPathnameWithoutLanguage()).toBe('/xx/dashboard');
-  });
-
-  it('prefers the stored language over the URL and browser', () => {
-    setPath('/en/dashboard');
+  it('prefers the stored language over the browser language', () => {
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('en-US');
     setStoredLanguage(LANGUAGES.VI);
     expect(getLanguage()).toBe(LANGUAGES.VI);
+  });
+
+  it('uses a supported browser language when nothing is stored', () => {
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('vi-VN');
+    expect(getLanguage()).toBe(LANGUAGES.VI);
+  });
+
+  it('ignores an unsupported stored value', () => {
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('en-US');
+    localStorage.setItem('app_language', 'xx');
+    expect(getLanguage()).toBe(LANGUAGES.EN);
   });
 
   it('falls back to English for an unsupported browser language', () => {

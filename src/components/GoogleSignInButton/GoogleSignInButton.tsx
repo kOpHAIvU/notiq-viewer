@@ -1,50 +1,21 @@
-import { Button, Image } from '@mantine/core';
-import React, { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+'use client';
 
-import GoogleLogo from '~/assets/google-logo.svg';
+import { Button } from '@vulh/dsys';
+import Image from 'next/image';
+import { useEffect, useEffectEvent, useState } from 'react';
+
 import { GOOGLE_SIGN_IN_SCRIPT_URL } from '~/constants/externalLinks';
+import { IMAGES } from '~/constants/images';
+import { GOOGLE_CLIENT_ID } from '~/constants/urls';
+import { useTranslation } from '~/hooks/useTranslation';
 
-import styles from './GoogleSignInButton.module.scss';
-
-declare global {
-  interface Window {
-    google?: {
-      accounts: {
-        id: {
-          initialize: (config: {
-            client_id: string;
-            callback: (response: { credential: string }) => void;
-            auto_select?: boolean;
-          }) => void;
-          renderButton: (
-            parent: HTMLElement,
-            options: {
-              theme?: 'outline' | 'filled_blue' | 'filled_black';
-              size?: 'large' | 'medium' | 'small';
-              type?: 'standard' | 'icon';
-              text?: 'signin_with' | 'signup_with' | 'continue_with' | 'signin';
-              width?: number;
-            },
-          ) => void;
-          prompt: (momentListener?: (notification?: PromptMomentNotification) => void) => void;
-        };
-      };
-    };
-  }
-}
+import type { PromptMomentNotification } from './google-identity';
 
 interface GoogleSignInButtonProps {
   onSuccess: (idToken: string) => void | Promise<void>;
   onFailure?: (error: unknown) => void;
   disabled?: boolean;
-}
-
-interface PromptMomentNotification {
-  isNotDisplayed?: () => boolean;
-  isSkippedMoment?: () => boolean;
-  getNotDisplayedReason?: () => string;
-  getSkippedReason?: () => string;
+  loading?: boolean;
 }
 
 const loadGoogleScript = (): Promise<void> => {
@@ -63,23 +34,25 @@ const loadGoogleScript = (): Promise<void> => {
   });
 };
 
-export function GoogleSignInButton({ onSuccess, onFailure, disabled = false }: GoogleSignInButtonProps) {
+/** "Continue with Google": loads Google Identity Services and hands the ID token to `onSuccess`. */
+export function GoogleSignInButton({
+  onSuccess,
+  onFailure,
+  disabled = false,
+  loading = false,
+}: GoogleSignInButtonProps) {
   const { t } = useTranslation();
   const [isReady, setIsReady] = useState(false);
-  const clientId = import.meta.env.REACT_APP_GOOGLE_CLIENT_ID ?? '';
 
-  const handleCredential = useCallback(
-    (response: { credential: string }) => {
-      Promise.resolve(onSuccess(response.credential)).catch((err) => {
-        onFailure?.(err);
-      });
-    },
-    [onFailure, onSuccess],
-  );
+  // Effect events always see the latest callbacks, so the script loads once however often the parent re-renders.
+  const handleCredential = useEffectEvent((response: { credential: string }) => {
+    Promise.resolve(onSuccess(response.credential)).catch((err: unknown) => onFailure?.(err));
+  });
+  const reportFailure = useEffectEvent((error: unknown) => onFailure?.(error));
 
   useEffect(() => {
-    if (!clientId) {
-      onFailure?.(new Error(t('googleSignIn.missingClientId')));
+    if (!GOOGLE_CLIENT_ID) {
+      reportFailure(new Error(t('googleSignIn.missingClientId')));
       return undefined;
     }
 
@@ -89,22 +62,20 @@ export function GoogleSignInButton({ onSuccess, onFailure, disabled = false }: G
         if (!mounted || !window.google?.accounts?.id) return;
 
         window.google.accounts.id.initialize({
-          client_id: clientId,
-          callback: handleCredential,
+          client_id: GOOGLE_CLIENT_ID,
+          callback: (response) => handleCredential(response),
           auto_select: false,
         });
         setIsReady(true);
       })
-      .catch((scriptError) => {
-        if (!mounted) return;
-
-        onFailure?.(scriptError);
+      .catch((scriptError: unknown) => {
+        if (mounted) reportFailure(scriptError);
       });
 
     return () => {
       mounted = false;
     };
-  }, [clientId, handleCredential, onFailure, t]);
+  }, [t]);
 
   const handleClick = () => {
     if (!isReady || !window.google?.accounts?.id) {
@@ -128,15 +99,15 @@ export function GoogleSignInButton({ onSuccess, onFailure, disabled = false }: G
 
   return (
     <Button
-      fullWidth
-      size="xl"
-      radius="md"
-      variant="default"
+      type="button"
+      variant="outline"
+      size="lg"
+      className="w-full"
       onClick={handleClick}
       disabled={disabled || !isReady}
-      classNames={{ root: styles.googleBtn, label: styles.googleBtnLabel }}
+      loading={loading}
     >
-      <Image src={GoogleLogo} alt={t('accessibility.googleLogo')} width={24} height={24} />
+      {!loading && <Image src={IMAGES.googleLogo} alt="" width={18} height={18} unoptimized />}
       {t('signIn.continueWithGoogle')}
     </Button>
   );

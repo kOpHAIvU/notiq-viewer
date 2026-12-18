@@ -1,11 +1,21 @@
 import { isValidEmail, isValidPassword } from './validation';
 
 describe('isValidEmail', () => {
-  it.each(['user@example.com', 'first.last+tag@sub.domain.vn'])('accepts %s', (email) => {
+  it.each(['user@example.com', 'first.last+tag@sub.domain.vn', 'a@b.c'])('accepts %s', (email) => {
     expect(isValidEmail(email)).toBe(true);
   });
 
-  it.each(['', 'user', 'user@', '@example.com', 'user@example', 'us er@example.com'])('rejects "%s"', (email) => {
+  it.each([
+    '',
+    'user',
+    'user@',
+    '@example.com',
+    'user@example',
+    'us er@example.com',
+    'user@.com',
+    'user@example.',
+    'a@b@example.com',
+  ])('rejects "%s"', (email) => {
     expect(isValidEmail(email)).toBe(false);
   });
 });
