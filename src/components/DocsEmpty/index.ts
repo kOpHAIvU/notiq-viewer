@@ -1,1 +1,0 @@
-export { DocsEmpty } from './DocsEmpty';

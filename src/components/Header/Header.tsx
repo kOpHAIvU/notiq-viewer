@@ -1,110 +1,85 @@
-import { Avatar, Button, Group, Menu, Select, Text } from '@mantine/core';
-import { CaretDown } from '@phosphor-icons/react';
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+'use client';
 
+import { faArrowRightFromBracket } from '@fortawesome/free-solid-svg-icons';
+import {
+  Avatar,
+  AvatarFallback,
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  Icon,
+} from '@vulh/dsys';
+import Image from 'next/image';
+import Link from 'next/link';
+
+import { LanguageSelect } from '~/components/LanguageSelect';
+import { IMAGES } from '~/constants/images';
 import { ROUTERS } from '~/constants/routers';
+import { useGetCurrentUser } from '~/hooks/useGetCurrentUser';
+import { useSignOut } from '~/hooks/useSignOut';
+import { useTranslation } from '~/hooks/useTranslation';
+import { getInitials } from '~/utils/initials';
 
-import Logo from '../../assets/logo.svg';
-import { LANGUAGE_TEXT, LANGUAGES } from '../../constants/language';
-import { useAuth } from '../../hooks/useAuth';
-import { clearAuth } from '../../services/graphServices';
-import { getLanguage, switchLanguage } from '../../utils/getLanguage';
-
-import styles from './Header.module.scss';
-
-function Header() {
+export default function Header() {
   const { t } = useTranslation();
-  const profile = useAuth();
-  const navigate = useNavigate();
-  const langValue = getLanguage();
-  const handleLangChange = (value: string | null) => {
-    if (!value || value === langValue) return;
-    switchLanguage(value as LANGUAGES);
-  };
-
-  const handleLogout = () => {
-    clearAuth();
-    navigate(ROUTERS.HOME);
-  };
+  const profile = useGetCurrentUser();
+  const signOut = useSignOut();
 
   return (
-    <header className={styles.header}>
-      <div className={styles.inner}>
-        <Group gap="sm" style={{ cursor: 'pointer' }} onClick={() => navigate(ROUTERS.HOME)}>
-          <img src={Logo} alt={t('accessibility.logo')} className={styles.logo} />
-          <Text fw={700} size="xl" className={styles.brand}>
-            {t('app.brand')}
-          </Text>
-        </Group>
+    <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <Link href={ROUTERS.HOME} className="flex shrink-0 items-center gap-2 rounded-md">
+          <Image src={IMAGES.logo} alt="" width={28} height={28} unoptimized />
+          <span className="text-base font-semibold tracking-tight">{t('app.brand')}</span>
+        </Link>
 
-        <Group gap="md">
-          <Select
-            data={Object.values(LANGUAGES).map((language) => ({ value: language, label: LANGUAGE_TEXT[language] }))}
-            value={langValue}
-            onChange={handleLangChange}
-            size="lg"
-            radius="md"
-            w={200}
-            allowDeselect={false}
-            rightSection={<CaretDown size={16} />}
-            classNames={{ input: styles.langSelect }}
-          />
+        <div className="flex items-center gap-2">
+          <LanguageSelect />
 
-          {profile === null ? (
-            <Group gap="md">
-              <Button
-                variant="outline"
-                color="dark"
-                size="lg"
-                radius="md"
-                onClick={() => navigate(ROUTERS.SIGN_IN)}
-                className={styles.authBtn}
-              >
-                {t('common.signIn')}
-              </Button>
-              <Button
-                variant="filled"
-                color="dark"
-                size="lg"
-                radius="md"
-                onClick={() => navigate(ROUTERS.SIGN_UP)}
-                className={styles.signUpBtn}
-              >
-                {t('common.signUp')}
-              </Button>
-            </Group>
+          {profile?.id ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="rounded-full"
+                  aria-label={t('accessibility.accountMenu')}
+                >
+                  <Avatar className="size-8">
+                    <AvatarFallback>{getInitials(profile.fullName || profile.email)}</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel className="flex flex-col gap-0.5">
+                  <span className="truncate">{profile.fullName || profile.email}</span>
+                  {profile.fullName && (
+                    <span className="truncate text-xs font-normal text-muted-foreground">{profile.email}</span>
+                  )}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={signOut}>
+                  <Icon icon={faArrowRightFromBracket} />
+                  {t('header.logout')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
-            <Group gap="sm">
-              <Text size="sm" className={styles.greeting} lineClamp={1}>
-                {t('header.greeting')}, <strong>{profile?.fullName}</strong>
-              </Text>
-              <Menu shadow="md" width={160} position="bottom-end" radius="md">
-                <Menu.Target>
-                  <Avatar
-                    alt={t('accessibility.avatar')}
-                    radius="xl"
-                    size="md"
-                    style={{ cursor: 'pointer', border: '1px solid var(--app-border)' }}
-                  />
-                </Menu.Target>
-                <Menu.Dropdown>
-                  <Menu.Label>{profile?.fullName}</Menu.Label>
-                  <Menu.Item onClick={() => navigate('/settings/profile')}>{t('header.profile')}</Menu.Item>
-                  <Menu.Item onClick={() => navigate('/settings/billing')}>{t('header.billing')}</Menu.Item>
-                  <Menu.Divider />
-                  <Menu.Item color="red" onClick={handleLogout}>
-                    {t('header.logout')}
-                  </Menu.Item>
-                </Menu.Dropdown>
-              </Menu>
-            </Group>
+            <>
+              <Button variant="ghost" className="hidden sm:inline-flex" asChild>
+                <Link href={ROUTERS.SIGN_IN}>{t('common.signIn')}</Link>
+              </Button>
+              <Button className="hidden sm:inline-flex" asChild>
+                <Link href={ROUTERS.SIGN_UP}>{t('common.signUp')}</Link>
+              </Button>
+            </>
           )}
-        </Group>
+        </div>
       </div>
     </header>
   );
 }
-
-export default Header;

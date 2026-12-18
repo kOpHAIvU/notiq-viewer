@@ -5,10 +5,8 @@ import { AUTH_TOKEN_COOKIE } from '~/constants/authConstant';
 import { GRAPHQL_API } from '~/constants/urls';
 import { LOGIN, LOGIN_WITH_GOOGLE, REGISTER } from '~/graphql/mutations/auth';
 import { client } from '~/services/apollo/client';
-import { restFetch } from '~/services/restClient';
 
 const TOKEN_EXPIRES_DAYS = 10;
-const VERIFY_EXPIRES_MS = 30 * 60 * 1000;
 
 interface AuthUser {
   id?: string;
@@ -35,9 +33,8 @@ interface AuthGraphQlResponse<ResponseKey extends string> {
   }>;
 }
 
-const setToken = (token: string, expires?: number) => {
-  const options = expires ? { expires: new Date(expires) } : { expires: TOKEN_EXPIRES_DAYS };
-  Cookies.set(AUTH_TOKEN_COOKIE, token, options);
+const setToken = (token: string) => {
+  Cookies.set(AUTH_TOKEN_COOKIE, token, { expires: TOKEN_EXPIRES_DAYS });
 };
 
 function getAuthError<ResponseKey extends string>(response?: AuthGraphQlResponse<ResponseKey>) {
@@ -63,7 +60,7 @@ async function executeAuthMutation<ResponseKey extends string>(
   mutation: DocumentNode,
   responseKey: ResponseKey,
   variables: Record<string, unknown>,
-  fallbackMessage: string
+  fallbackMessage: string,
 ) {
   const response = await fetch(GRAPHQL_API, {
     method: 'POST',
@@ -109,24 +106,6 @@ export async function loginWithGoogle(idToken: string) {
 
 export async function register(fullName: string, email: string, password: string) {
   return executeAuthMutation(REGISTER, 'register', { fullName, email, password }, 'Register failed');
-}
-
-export async function verifyCode(codeId: string) {
-  const { data, message } = await restFetch<{ access_token: string }>('/auth/verify-code', {
-    method: 'POST',
-    skipAuth: true,
-    body: JSON.stringify({ codeId }),
-  });
-  if (message === 'Success' && data?.access_token) {
-    const expiresAt = Date.now() + VERIFY_EXPIRES_MS;
-    setToken(data.access_token, expiresAt);
-    return { success: true };
-  }
-  return { success: false };
-}
-
-export function setAuthToken(token: string, expires?: number) {
-  setToken(token, expires);
 }
 
 export function clearAuth() {

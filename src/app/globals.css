@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+/* @vulh/dsys: tokens, dark variant, @theme mapping and @source for its compiled components. */
+@import '../../dsys/dist/theme.css';
+
+/* The dsys submodule lives inside this app; only its compiled dist/ (added by theme.css) should be scanned. */
+@source not '../../dsys/src';
+@source not '../../dsys/site';
+@source not '../../dsys/docs';
+@source not '../../dsys/test';
+@source not '../../dsys/public';
+@source not '../../dsys/scripts';
+
+/* Colors, radius and type come from dsys tokens (dsys/styles/tokens.css). Override them here, not in components. */
+
+@layer base {
+  html,
+  body {
+    @apply m-0 min-h-full p-0;
+  }
+
+  body {
+    @apply bg-background font-sans text-base leading-normal text-foreground antialiased;
+  }
+}

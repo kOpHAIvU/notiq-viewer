@@ -1,0 +1,47 @@
+# Runs on every pull request and on pushes to main: lint, typecheck, unit tests and the production build.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # @vulh/dsys is a git submodule (./dsys); `npm ci` builds it in its preinstall step.
+          submodules: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            dsys/package-lock.json
+
+      # Plain `npm ci`: no --legacy-peer-deps. If this fails, a dependency's peer range is broken; fix it, don't bypass it.
+      - run: npm ci
+
+      - run: npm run lint
+      - run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test:coverage
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_GRAPHQL_URI: https://api.example.com/graphql
