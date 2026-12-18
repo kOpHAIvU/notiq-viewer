@@ -29,24 +29,18 @@ import styles from './SignUp.module.scss';
 export const SignUp = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const {
-    values,
-    fieldErrors,
-    ui,
-    actions,
-  } = useSignUp();
+  const { values, fieldErrors, ui, actions } = useSignUp();
 
   return (
     <Paper className={styles.card} shadow="xl" radius="xl" p="xl">
-      <LoadingOverlay visible={ui.isLoading || ui.googleLoading} zIndex={1000} overlayProps={{ radius: 'xl', blur: 3 }} />
+      <LoadingOverlay
+        visible={ui.isLoading || ui.googleLoading}
+        zIndex={1000}
+        overlayProps={{ radius: 'xl', blur: 3 }}
+      />
 
       <Stack align="center" gap="xs" mb="lg">
-        <img
-          src={Logo}
-          alt={t('accessibility.logo')}
-          className={styles.logo}
-          onClick={() => navigate(ROUTERS.HOME)}
-        />
+        <img src={Logo} alt={t('accessibility.logo')} className={styles.logo} onClick={() => navigate(ROUTERS.HOME)} />
         <Title order={2} className={styles.title}>
           {t('common.signUp')}
         </Title>
@@ -69,7 +63,7 @@ export const SignUp = () => {
 
       <Divider
         classNames={{ label: styles.divider }}
-        label={<Text size='lg'>{t('common.or')}</Text>}
+        label={<Text size="lg">{t('common.or')}</Text>}
         labelPosition="center"
         my="md"
       />
@@ -138,10 +132,7 @@ export const SignUp = () => {
           color="var(--app-surface)"
           label={
             <Text size="lg">
-              <Trans
-                i18nKey="signUp.serviceAndPolicy"
-                components={{ b: <Text span fw={600} c="var(--app-link)" /> }}
-              />
+              <Trans i18nKey="signUp.serviceAndPolicy" components={{ b: <Text span fw={600} c="var(--app-link)" /> }} />
             </Text>
           }
         />
@@ -166,12 +157,7 @@ export const SignUp = () => {
         <Text size="lg" c="dimmed">
           {t('signIn.alreadyHaveAnAccount')}
         </Text>
-        <Anchor
-          size="lg"
-          fw={600}
-          onClick={() => navigate(ROUTERS.SIGN_IN)}
-          className={styles.link}
-        >
+        <Anchor size="lg" fw={600} onClick={() => navigate(ROUTERS.SIGN_IN)} className={styles.link}>
           {t('common.signIn')}
         </Anchor>
       </Group>

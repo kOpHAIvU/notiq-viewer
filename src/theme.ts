@@ -1,5 +1,9 @@
 import { createTheme, MantineColorsTuple } from '@mantine/core';
 
+const APP_BORDER = 'var(--app-border)';
+const APP_SURFACE = 'var(--app-surface)';
+const APP_TEXT_PRIMARY = 'var(--app-text-primary)';
+
 const brandViolet: MantineColorsTuple = [
   '#f3f0ff',
   '#e5dbff',
@@ -72,9 +76,9 @@ export const theme = createTheme({
       styles: {
         root: {
           fontWeight: 600,
-          border: '1px solid var(--app-border)',
-          background: 'var(--app-surface)',
-          color: 'var(--app-text-primary)',
+          border: `1px solid ${APP_BORDER}`,
+          background: APP_SURFACE,
+          color: APP_TEXT_PRIMARY,
           transition: 'all 0.15s ease',
         },
       },
@@ -85,9 +89,9 @@ export const theme = createTheme({
       },
       styles: {
         input: {
-          background: 'var(--app-surface)',
-          borderColor: 'var(--app-border)',
-          color: 'var(--app-text-primary)',
+          background: APP_SURFACE,
+          borderColor: APP_BORDER,
+          color: APP_TEXT_PRIMARY,
         },
       },
     },
@@ -97,9 +101,9 @@ export const theme = createTheme({
       },
       styles: {
         input: {
-          background: 'var(--app-surface)',
-          borderColor: 'var(--app-border)',
-          color: 'var(--app-text-primary)',
+          background: APP_SURFACE,
+          borderColor: APP_BORDER,
+          color: APP_TEXT_PRIMARY,
         },
       },
     },
@@ -110,24 +114,24 @@ export const theme = createTheme({
       },
       styles: {
         root: {
-          background: 'var(--app-surface)',
-          border: '1px solid var(--app-border)',
+          background: APP_SURFACE,
+          border: `1px solid ${APP_BORDER}`,
         },
       },
     },
     Card: {
       styles: {
         root: {
-          background: 'var(--app-surface)',
-          border: '1px solid var(--app-border)',
+          background: APP_SURFACE,
+          border: `1px solid ${APP_BORDER}`,
         },
       },
     },
     Menu: {
       styles: {
         dropdown: {
-          background: 'var(--app-surface)',
-          border: '1px solid var(--app-border)',
+          background: APP_SURFACE,
+          border: `1px solid ${APP_BORDER}`,
         },
       },
     },

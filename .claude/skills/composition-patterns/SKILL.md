@@ -13,7 +13,7 @@ metadata:
 
 # React Composition Patterns
 
-This app is on **React 18**, so `rules/react19-no-forwardref.md` does **not** apply yet: keep `forwardRef` and `useContext()` until the app moves to React 19. Existing pattern: page + colocated hook (`pages/PdfViewer/PdfViewer.tsx` + `pages/PdfViewer/usePdfViewer.ts`). UI primitives come from Mantine (`@mantine/core`); compose them rather than re-implementing.
+This app is on **React 18**, so `rules/react19-no-forwardref.md` does **not** apply yet: keep `forwardRef` and `useContext()` until the app moves to React 19. Existing pattern: page + colocated hook (`pages/SignIn/SignIn.tsx` + `pages/SignIn/hooks/useSignIn.ts`). UI primitives come from Mantine (`@mantine/core`); compose them rather than re-implementing.
 
 Composition patterns for building flexible, maintainable React components. Avoid
 boolean prop proliferation by using compound components, lifting state, and

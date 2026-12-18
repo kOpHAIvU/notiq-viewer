@@ -50,7 +50,7 @@ loadTranslation(language)
       compatibilityJSON: 'v4',
       interpolation: { escapeValue: false },
       resources: { [language]: { translation: {} } },
-    })
+    }),
   );
 
 export default i18n;

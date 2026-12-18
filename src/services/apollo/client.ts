@@ -1,9 +1,4 @@
-import {
-  ApolloClient,
-  from,
-  HttpLink,
-  InMemoryCache,
-} from '@apollo/client';
+import { ApolloClient, from, HttpLink, InMemoryCache } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 import { onError } from '@apollo/client/link/error';
 
@@ -61,9 +56,7 @@ export const cache = new InMemoryCache({
 
             return {
               ...(incoming as Record<string, unknown>),
-              items: data.append
-                ? [...(safeExisting.items ?? []), ...(data.items ?? [])]
-                : data.items ?? [],
+              items: data.append ? [...(safeExisting.items ?? []), ...(data.items ?? [])] : data.items ?? [],
             };
           },
         },

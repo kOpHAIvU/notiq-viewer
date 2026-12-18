@@ -1,4 +1,4 @@
-import { SIGN_IN_ALERT_TRANSLATION_KEY } from "~/constants/authErrors";
+import { SIGN_IN_ALERT_TRANSLATION_KEY } from '~/constants/authErrors';
 
 export function getAlertKey(errorKey?: string | null): string | null {
   if (!errorKey) return null;

@@ -74,13 +74,13 @@ export function GoogleSignInButton({ onSuccess, onFailure, disabled = false }: G
         onFailure?.(err);
       });
     },
-    [onFailure, onSuccess]
+    [onFailure, onSuccess],
   );
 
   useEffect(() => {
     if (!clientId) {
       onFailure?.(new Error(t('googleSignIn.missingClientId')));
-      return;
+      return undefined;
     }
 
     let mounted = true;

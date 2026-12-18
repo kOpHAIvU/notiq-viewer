@@ -7,19 +7,20 @@ Frontend application for **Notiq**, a Notion-like workspace and knowledge manage
 
 👉 Backend API: https://github.com/kOpHAIvU/notiq-backend
 
-## Product highlights
+## What it does
 
-- Modern workspace UI for content organization and collaboration
-- **Google OAuth** sign-in flow
-- Billing and upgrade journeys connected to **ZaloPay** and **VNPay**
-- File and media flows backed by **S3** through backend APIs
-- Internationalization support (English and Vietnamese)
+The sign-in and sign-up front end for Notiq:
+
+- Email/password **sign up** and **sign in**
+- **Google** sign-in
+- A home page that greets the signed-in user, with sign out
+- English and Vietnamese
 
 ## Tech stack
 
 - **React 18** built with **Vite**
 - **Vitest** + **Testing Library** for unit tests
-- **Apollo Client** for GraphQL communication
+- **Apollo Client** for GraphQL, **Redux Toolkit** for the signed-in user
 - **Mantine** UI
 - **i18n** via `public/i18n/translation-*.json`
 
@@ -45,13 +46,10 @@ Create local environment file:
 cp .env.example .env
 ```
 
-Set required values in `.env`:
+Set the values in `.env`:
 
-- `REACT_APP_BE_URI`: backend base URL (example: `http://localhost:8080`)
-- `REACT_APP_GRAPHQL_URI`: GraphQL endpoint (example: `http://localhost:8080/graphql`)
-- `REACT_APP_GOOGLE_CLIENT_ID`: Google OAuth client ID
-- `REACT_APP_FE_URI`: optional frontend base URL
-- `REACT_APP_GOOGLE_API_KEY`: optional (if your Google integration needs it)
+- `REACT_APP_GRAPHQL_URI`: backend GraphQL endpoint (example: `http://localhost:8080/graphql`)
+- `REACT_APP_GOOGLE_CLIENT_ID`: Google OAuth client ID (Google sign-in is disabled without it)
 
 ## Run locally
 
@@ -80,7 +78,7 @@ npm run test:coverage # with coverage report
 ```
 
 Tests sit next to the code they cover as `*.test.ts(x)`. Use `renderWithProviders` from `src/test/` to render
-components inside the Mantine provider.
+components inside Mantine, Redux and a router; pass `user` to render signed in.
 
 ## Lint and typecheck
 
@@ -93,6 +91,8 @@ npm run typecheck
 ## CI
 
 `.github/workflows/ci.yml` runs lint, typecheck, unit tests and the build on every pull request.
+Lint fails on any warning, and on code Prettier would reformat (`prettier/prettier`), so format-on-save and lint
+always agree.
 
 ## Development notes
 

@@ -1,22 +1,11 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import { AppProviders } from './app/AppProviders';
 import { LANGUAGES } from './constants/language';
-import DashBoardLayout from './layout/DashBoardLayout';
 import NotFoundLayout from './layout/NotFoundLayout';
-import { privateRoutes, publicRoutes } from './routes';
+import { AppRoute, routes } from './routes';
 import { getLanguage, getLanguageFromUrl, getPathnameWithoutLanguage } from './utils/getLanguage';
-
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-interface RouteType {
-  path: string;
-  Component: React.ComponentType;
-  layout?: React.ComponentType<LayoutProps>;
-}
 
 function App() {
   const language = getLanguage();
@@ -33,15 +22,15 @@ function App() {
       } else if (languageFromUrl) {
         const pathWithoutLang = getPathnameWithoutLanguage();
         window.location.replace(
-          `${window.location.origin}${pathWithoutLang || '/'}${window.location.search}${window.location.hash}`
+          `${window.location.origin}${pathWithoutLang || '/'}${window.location.search}${window.location.hash}`,
         );
       }
     }
   }, [language, languageFromUrl]);
 
-  const renderRoute = (route: RouteType) => {
+  const renderRoute = (route: AppRoute) => {
     const Page = route.Component;
-    const Layout = route.layout || DashBoardLayout;
+    const Layout = route.layout;
 
     return (
       <Route
@@ -60,8 +49,7 @@ function App() {
     <AppProviders>
       <Router basename={basename}>
         <Routes>
-          {publicRoutes.map(renderRoute)}
-          {privateRoutes.map(renderRoute)}
+          {routes.map(renderRoute)}
           <Route path="*" element={<NotFoundLayout />} />
         </Routes>
       </Router>

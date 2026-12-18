@@ -13,18 +13,18 @@ Comprehensive performance optimization guide for React applications, maintained 
 
 ## notiq-viewer adaptation
 
-`notiq-viewer` is a **Vite single-page app** with **React 18**, React Router 7, Mantine 8, Apollo Client (GraphQL),
-TanStack Query and Redux Toolkit. There is no server rendering: everything runs in the browser.
+`notiq-viewer` is a small **Vite single-page app** (sign in, sign up, home) with **React 18**, React Router 7,
+Mantine 8, Apollo Client (GraphQL) and Redux Toolkit. There is no server rendering: everything runs in the browser.
 
 **Apply:** waterfall/async, bundle, client fetching, re-render, rendering, JS, advanced client rules.
 
 **Skip or translate:**
 - `server-*` rules and anything about Server Components, Server Actions or hydration: there is no server rendering
 - `bundle-dynamic-imports` → `React.lazy(() => import(...))` per route in `src/routes`, or a lazy `import()` inside the
-  function that needs it. The main chunk is large (~1.4 MB), so route-level splitting is the first win
+  function that needs it
 - `async-suspense-boundaries` → wrap lazy routes in `<Suspense>` with the `Loading` component
-- `client-swr-dedup` → GraphQL goes through Apollo (`src/services/apollo/client.ts`, cache dedupes); REST-ish data
-  goes through TanStack Query hooks under `src/features/*/hooks`. Use those, don't add another data library
+- `client-swr-dedup` → GraphQL goes through Apollo (`src/services/apollo/client.ts`, cache dedupes) and the
+  functions in `src/services/graphServices`. Don't add another data library
 - React 19 APIs (`use()`, ref as a prop, `useActionState`) are not available on React 18
 
 ## When to Apply

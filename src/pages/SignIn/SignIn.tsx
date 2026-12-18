@@ -28,16 +28,15 @@ import styles from './SignIn.module.scss';
 export const SignIn = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const {
-    values,
-    fieldErrors,
-    ui,
-    actions,
-  } = useSignIn();
+  const { values, fieldErrors, ui, actions } = useSignIn();
 
   return (
     <Paper className={styles.card} shadow="xl" radius="xl" p="xl">
-      <LoadingOverlay visible={ui.isLoading || ui.googleLoading} zIndex={1000} overlayProps={{ radius: 'xl', blur: 3 }} />
+      <LoadingOverlay
+        visible={ui.isLoading || ui.googleLoading}
+        zIndex={1000}
+        overlayProps={{ radius: 'xl', blur: 3 }}
+      />
 
       <Stack align="center" gap="xs" mb="lg">
         <Button variant="transparent" className={styles.logoBtn}>
@@ -74,7 +73,7 @@ export const SignIn = () => {
         onFailure={actions.handleGoogleFailure}
       />
 
-      <Divider label={<Text size='lg'>{t('common.or')}</Text>} labelPosition="center" my="md" />
+      <Divider label={<Text size="lg">{t('common.or')}</Text>} labelPosition="center" my="md" />
 
       <form className={styles.form}>
         <TextInput

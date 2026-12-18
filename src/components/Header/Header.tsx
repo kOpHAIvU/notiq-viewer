@@ -8,7 +8,9 @@ import { ROUTERS } from '~/constants/routers';
 
 import Logo from '../../assets/logo.svg';
 import { LANGUAGE_TEXT, LANGUAGES } from '../../constants/language';
-import { useAuth } from '../../hooks/useAuth';
+import { clearUser } from '../../features/user/userSlice';
+import { useGetCurrentUser } from '../../hooks/useGetCurrentUser';
+import { useAppDispatch } from '../../reduxStore/hooks';
 import { clearAuth } from '../../services/graphServices';
 import { getLanguage, switchLanguage } from '../../utils/getLanguage';
 
@@ -16,7 +18,8 @@ import styles from './Header.module.scss';
 
 function Header() {
   const { t } = useTranslation();
-  const profile = useAuth();
+  const profile = useGetCurrentUser();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const langValue = getLanguage();
   const handleLangChange = (value: string | null) => {
@@ -26,7 +29,8 @@ function Header() {
 
   const handleLogout = () => {
     clearAuth();
-    navigate(ROUTERS.HOME);
+    dispatch(clearUser());
+    void navigate(ROUTERS.SIGN_IN);
   };
 
   return (
@@ -52,7 +56,7 @@ function Header() {
             classNames={{ input: styles.langSelect }}
           />
 
-          {profile === null ? (
+          {!profile?.id ? (
             <Group gap="md">
               <Button
                 variant="outline"
@@ -91,9 +95,6 @@ function Header() {
                 </Menu.Target>
                 <Menu.Dropdown>
                   <Menu.Label>{profile?.fullName}</Menu.Label>
-                  <Menu.Item onClick={() => navigate('/settings/profile')}>{t('header.profile')}</Menu.Item>
-                  <Menu.Item onClick={() => navigate('/settings/billing')}>{t('header.billing')}</Menu.Item>
-                  <Menu.Divider />
                   <Menu.Item color="red" onClick={handleLogout}>
                     {t('header.logout')}
                   </Menu.Item>

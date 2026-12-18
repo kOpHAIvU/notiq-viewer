@@ -28,22 +28,21 @@ const GuestDashboard = () => {
 
           <Stack align="center" gap="xs">
             <Text className={styles.heading}>
-              <Trans
-                i18nKey="guestDashboard.welcome"
-                components={{ b: <Text span className={styles.headingApp} /> }}
-              />
+              <Trans i18nKey="guestDashboard.welcome" components={{ b: <Text span className={styles.headingApp} /> }} />
             </Text>
 
             <Text className={styles.subText} ta="center">
               <Trans
                 i18nKey="guestDashboard.please"
                 components={{
-                  b: <Anchor
-                    className={styles.subTextLink}
-                    target="_blank"
-                    underline="always"
-                    onClick={() => navigate(ROUTERS.SIGN_IN)}
-                  />,
+                  b: (
+                    <Anchor
+                      className={styles.subTextLink}
+                      target="_blank"
+                      underline="always"
+                      onClick={() => navigate(ROUTERS.SIGN_IN)}
+                    />
+                  ),
                 }}
               />
             </Text>
@@ -52,8 +51,10 @@ const GuestDashboard = () => {
           <div className={styles.divider}>
             <Divider
               className={styles.dividerLine}
-              label={<Text size='lg'>{t('common.or')}</Text>}
-              labelPosition="center" my="md" />
+              label={<Text size="lg">{t('common.or')}</Text>}
+              labelPosition="center"
+              my="md"
+            />
           </div>
 
           <Anchor

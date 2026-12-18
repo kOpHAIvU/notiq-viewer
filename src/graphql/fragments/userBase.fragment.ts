@@ -6,16 +6,6 @@ export const UserBase = gql`
     email
     fullName
     provider
-    payment {
-      preferredMethod
-      subscription {
-        tier
-        status
-        startDate
-        endData
-        autoRenew
-      }
-    }
     createdAt
   }
 `;

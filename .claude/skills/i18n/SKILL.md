@@ -36,12 +36,9 @@ t('dashboard.totalDocuments', { count: totalDocs })
 ```
 
 Keys are dotted paths in one `translation` namespace. Top-level groups today: `app`, `common`, `header`,
-`guestDashboard`, `placeholder`, `validation`, `googleSignIn`, `signIn`, `signUp`, `dashboard`, `settings`,
-`billing`, `pdfViewer`, `permissionBox`, `searchUser`, `adminItem`, `userItem`, `noPermission`, `docsEmpty`,
-`accessibility`. Add new keys under the closest group; reuse `common.*` for generic words (Cancel, Save, …).
-
-The files also hold older flat keys that are whole English sentences (`"Copy link"`, `"Uploaded successfully"`).
-Don't add new ones; when you touch a component that uses one, move it to a grouped key in both files.
+`guestDashboard`, `home`, `placeholder`, `validation`, `googleSignIn`, `signIn`, `signUp`, `notFound`,
+`accessibility`. Add new keys under the closest group; reuse `common.*` for generic words. Don't add flat keys that
+are whole English sentences.
 
 ## Plurals and interpolation
 

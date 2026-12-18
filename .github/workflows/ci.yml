@@ -38,5 +38,4 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          REACT_APP_BE_URI: https://api.example.com
           REACT_APP_GRAPHQL_URI: https://api.example.com/graphql

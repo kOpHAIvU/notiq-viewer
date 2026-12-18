@@ -18,7 +18,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      navigate(ROUTERS.HOME);
+      void navigate(ROUTERS.HOME);
     }
   }, [token, navigate]);
 

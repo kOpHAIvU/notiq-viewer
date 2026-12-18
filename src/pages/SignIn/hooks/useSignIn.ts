@@ -2,10 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AppTFunction } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import {
-  AUTH_ERROR_CODE,
-  AUTH_VIEW_ERROR_KEY,
-} from '~/constants/authErrors';
+import { AUTH_ERROR_CODE, AUTH_VIEW_ERROR_KEY } from '~/constants/authErrors';
 import { ROUTERS } from '~/constants/routers';
 import { login, loginWithGoogle } from '~/services/graphServices';
 import { getAlertKey } from '~/utils/alertKey';
@@ -24,7 +21,7 @@ function resolveGoogleErrorMessage(error: unknown, t: AppTFunction): string {
 function getSignInErrorMessage(
   code: number | string | undefined,
   message: string | undefined,
-  t: AppTFunction
+  t: AppTFunction,
 ): string {
   if (code === AUTH_ERROR_CODE.USER_NOT_FOUND) return t('signIn.userNotFoundError');
   if (code === AUTH_ERROR_CODE.INVALID_PASSWORD) return t('signIn.invalidPasswordError');
@@ -82,7 +79,8 @@ export function useSignIn() {
     try {
       const result = await login(emailValue, passwordValue);
       if (result.success) {
-        navigate(ROUTERS.HOME);
+        await navigate(ROUTERS.HOME);
+        return;
       }
 
       if (result.code === AUTH_ERROR_CODE.GOOGLE_ONLY_ACCOUNT) {
@@ -105,7 +103,8 @@ export function useSignIn() {
       try {
         const result = await loginWithGoogle(idToken);
         if (result.success) {
-          navigate(ROUTERS.HOME);
+          await navigate(ROUTERS.HOME);
+          return;
         }
 
         if (result.code === AUTH_ERROR_CODE.EMAIL_PASSWORD_ONLY_ACCOUNT) {
@@ -119,7 +118,7 @@ export function useSignIn() {
         setGoogleLoading(false);
       }
     },
-    [navigate, resetTransientErrors, t]
+    [navigate, resetTransientErrors, t],
   );
 
   useEffect(() => {

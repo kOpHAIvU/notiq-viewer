@@ -22,4 +22,4 @@ declare module 'react-i18next' {
   function useTranslation(ns?: 'translation'): UseTranslationResponse;
 }
 
-export { };
+export {};

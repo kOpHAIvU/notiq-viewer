@@ -104,14 +104,14 @@ export function useSignUp() {
           setGoogleError(
             result.code === AUTH_ERROR_CODE.EMAIL_PASSWORD_ONLY_ACCOUNT
               ? t('signIn.emailPasswordAccountError')
-              : result.message ?? t('signIn.defaultError')
+              : result.message ?? t('signIn.defaultError'),
           );
         }
       } finally {
         setGoogleLoading(false);
       }
     },
-    [navigate, resetGoogleError, t]
+    [navigate, resetGoogleError, t],
   );
 
   useEffect(() => {

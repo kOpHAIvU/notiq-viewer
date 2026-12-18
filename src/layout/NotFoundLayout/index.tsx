@@ -1,7 +1,8 @@
 import { Stack, Title, Text, Button } from '@mantine/core';
-import React from 'react';
-import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+
+import { ROUTERS } from '~/constants/routers';
+import { useTranslation } from '~/hooks/useTranslation';
 
 import styles from './NotFoundLayout.module.scss';
 
@@ -14,14 +15,14 @@ const NotFoundLayout = () => {
       <div className={styles.bgCircle1} />
       <div className={styles.bgCircle2} />
       <Stack align="center" gap="sm" className={styles.content}>
-        <Text className={styles.errorBadge}>{t('ERROR')}</Text>
+        <Text className={styles.errorBadge}>{t('notFound.badge')}</Text>
         <Title className={styles.code404}>404</Title>
-        <Text className={styles.message}>{t('Page not found')}</Text>
+        <Text className={styles.message}>{t('notFound.title')}</Text>
         <Text size="sm" c="dimmed" ta="center" maw={360}>
-          {t("The page you're looking for doesn't exist or has been moved.")}
+          {t('notFound.message')}
         </Text>
-        <Button size="md" radius="xl" mt="md" onClick={() => navigate('/')} className={styles.homeBtn}>
-          {t('Go To DashBoard')}
+        <Button size="md" radius="xl" mt="md" onClick={() => navigate(ROUTERS.HOME)} className={styles.homeBtn}>
+          {t('notFound.goHome')}
         </Button>
       </Stack>
     </div>
