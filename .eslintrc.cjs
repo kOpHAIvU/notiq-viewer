@@ -150,6 +150,8 @@ module.exports = {
     ],
 
     'import/extensions': 'off',
+    // Formatting comes from .prettierrc; this reports anything Prettier would change.
+    'prettier/prettier': 'error',
     semi: ['error', 'always'],
     'no-multiple-empty-lines': 'error',
     'object-curly-spacing': ['error', 'always'],
@@ -279,6 +281,7 @@ module.exports = {
           },
         ],
         '@typescript-eslint/naming-convention': 'off',
+        'prettier/prettier': 'error',
         semi: 'off',
         '@typescript-eslint/semi': ['error'],
         '@typescript-eslint/type-annotation-spacing': 'error',
@@ -287,16 +290,6 @@ module.exports = {
         'no-multi-spaces': 'error',
         'no-trailing-spaces': 'error',
         'arrow-parens': 'error',
-        'comma-dangle': [
-          'error',
-          {
-            arrays: 'always-multiline',
-            objects: 'always-multiline',
-            imports: 'always-multiline',
-            exports: 'never',
-            functions: 'never',
-          },
-        ],
         'react/jsx-max-props-per-line': ['error', { maximum: 4, when: 'multiline' }],
         'react/no-unused-prop-types': 0,
         'import/no-extraneous-dependencies': [
@@ -306,6 +299,8 @@ module.exports = {
           },
         ],
         '@typescript-eslint/no-floating-promises': 'warn',
+        // `void promise()` is how no-floating-promises marks a deliberate fire-and-forget call.
+        'no-void': ['error', { allowAsStatement: true }],
         'no-restricted-globals': [
           'error',
           {

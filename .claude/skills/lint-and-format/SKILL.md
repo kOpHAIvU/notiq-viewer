@@ -9,6 +9,10 @@ notiq-viewer uses **ESLint 8** (`.eslintrc.cjs`, airbnb + airbnb-typescript + so
 `@typescript-eslint` rules) and **Prettier** (`.prettierrc`: `printWidth: 120`, single quotes, semicolons,
 `trailingComma: "all"`, 2-space indent). Adapted from the DI-PDF-Remaster `lint-and-format` skill.
 
+Formatting belongs to Prettier only: ESLint runs it as the `prettier/prettier` rule, so code Prettier would
+change fails lint. Never add ESLint rules about commas, quotes or wrapping; they would fight `.prettierrc` and
+make format-on-save produce lint errors. Fix formatting with `npm run format` or `npx eslint --fix <files>`.
+
 | Task | Command |
 |---|---|
 | Lint | `npm run lint` |
@@ -16,7 +20,7 @@ notiq-viewer uses **ESLint 8** (`.eslintrc.cjs`, airbnb + airbnb-typescript + so
 | Format | `npm run format` |
 | Types | `npm run typecheck` |
 
-CI (`.github/workflows/ci.yml`) fails on any lint **error** or type error. Warnings don't fail CI, but don't add new ones.
+CI (`.github/workflows/ci.yml`) fails on any lint error **or warning** (`--max-warnings=0`) and on any type error.
 
 ## Before finishing code changes
 
@@ -37,8 +41,8 @@ import { useState } from 'react';
 
 import { useTranslation } from '~/hooks/useTranslation';
 
-import { usePdfViewer } from './usePdfViewer';
-import styles from './PdfViewer.module.scss';
+import { useSignIn } from './hooks/useSignIn';
+import styles from './SignIn.module.scss';
 ```
 
 Use the `~/` alias for anything outside the current feature folder. There is no `baseUrl`, so bare imports such as
@@ -58,11 +62,16 @@ Use the `~/` alias for anything outside the current feature folder. There is no 
 - `react-hooks/rules-of-hooks`: error. Keep dependency arrays complete.
 - `no-console`: only `console.warn` / `console.error`.
 - `no-empty`: an empty `catch {}` is an error; log or handle it.
+- `@typescript-eslint/no-floating-promises`: `await` it, `.catch()` it, or mark fire-and-forget with `void`
+  (`void navigate(ROUTERS.HOME)`; React Router 7's `navigate` can return a promise). `no-void` allows it as a statement.
+- `consistent-return` in effects: if the effect returns a cleanup, early exits `return undefined;`.
 - `react/react-in-jsx-scope` is off: the automatic JSX runtime needs no `import React`.
 - Env vars: `import.meta.env.REACT_APP_*` (typed in `src/vite-env.d.ts`), never `process.env`.
 
 ## Tests
 
 `npm test` (Vitest + Testing Library, jsdom). Put `Foo.test.tsx` next to `Foo.tsx`; render components with
-`renderWithProviders` from `~/test/renderWithProviders` so Mantine is available. `vi`, `describe`, `it`, `expect`
+`renderWithProviders` from `~/test/renderWithProviders` (Mantine, a fresh Redux store, a router). Options: `user` to
+render signed in, `path` to mount the page at, `routes` to add marker routes for asserting navigation. Mock
+`~/services/graphServices` with `vi.mock` instead of hitting the network. `vi`, `describe`, `it`, `expect`
 are globals.
