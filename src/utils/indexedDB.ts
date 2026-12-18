@@ -1,7 +1,7 @@
-import { openDB } from 'idb';
+import { openDB, type DBSchema } from 'idb';
 
 const DB_NAME = 'pdfStorage';
-const STORE_NAME = 'pdfFiles';
+const STORE_NAME = 'pdfFiles' as const;
 
 type StoredPDFData = {
   id: string;
@@ -10,8 +10,15 @@ type StoredPDFData = {
   xfdf: string;
 };
 
+interface PdfStorageSchema extends DBSchema {
+  [STORE_NAME]: {
+    key: string;
+    value: StoredPDFData;
+  };
+}
+
 export const initDB = async () =>
-  openDB(DB_NAME, 1, {
+  openDB<PdfStorageSchema>(DB_NAME, 1, {
     upgrade(db) {
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME);
@@ -46,5 +53,7 @@ export const deletePDF = async (id: string): Promise<void> => {
   try {
     const db = await initDB();
     await db.delete(STORE_NAME, id);
-  } catch (error) {}
+  } catch (error) {
+    console.warn(`Could not delete cached PDF "${id}"`, error);
+  }
 };

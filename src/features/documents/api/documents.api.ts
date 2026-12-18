@@ -1,4 +1,4 @@
-import { getRecentDocuments, RecentDocumentRow } from '~/services/graphServices';
+import type { RecentDocumentRow } from '~/services/graphServices';
 
 export interface DocumentsListResponse {
   totalRecords: number;
@@ -6,18 +6,17 @@ export interface DocumentsListResponse {
   items: RecentDocumentRow[];
 }
 
-export async function fetchDocuments(params: {
+export interface FetchDocumentsParams {
   page: number;
   limit: number;
   isDesc: boolean;
-}): Promise<DocumentsListResponse> {
-  const response = null;
-  if (!response) {
-    return {
-      totalRecords: 0,
-      totalPages: 0,
-      items: [],
-    };
-  }
-  return response;
+}
+
+// The backend has no recentDocuments query yet, so this returns an empty page until it does.
+export function fetchDocuments(_params: FetchDocumentsParams): Promise<DocumentsListResponse> {
+  return Promise.resolve({
+    totalRecords: 0,
+    totalPages: 0,
+    items: [],
+  });
 }

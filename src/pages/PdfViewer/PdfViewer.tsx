@@ -13,7 +13,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ActionIcon, Button, Group, Select, Text, Tooltip } from '@mantine/core';
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-
 import { Document, Page, pdfjs } from 'react-pdf';
 
 import { usePdfViewer, ZOOM_LEVELS } from './usePdfViewer';

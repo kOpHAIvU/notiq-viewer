@@ -1,3 +1,5 @@
+import type React from 'react';
+
 import './GlobalStyles.scss';
 
 interface GlobalStylesProps {
@@ -5,7 +7,7 @@ interface GlobalStylesProps {
 }
 
 function GlobalStyles({ children }: GlobalStylesProps) {
-  return <>{children}</>;
+  return children;
 }
 
 export default GlobalStyles;

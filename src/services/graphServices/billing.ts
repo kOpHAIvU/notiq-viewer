@@ -33,28 +33,28 @@ export interface CheckoutSession {
 }
 
 export async function getCurrentPlan(): Promise<CurrentPlan | null> {
-  const res = await client.query({ query: GET_CURRENT_PLAN, fetchPolicy: 'network-only' });
+  const res = await client.query<{ currentPlan?: CurrentPlan }>({ query: GET_CURRENT_PLAN, fetchPolicy: 'network-only' });
   if (res.errors?.length) return null;
-  return (res.data?.currentPlan as CurrentPlan) ?? null;
+  return res.data?.currentPlan ?? null;
 }
 
 export async function getUsageQuota(): Promise<UsageQuota | null> {
-  const res = await client.query({ query: GET_USAGE_QUOTA, fetchPolicy: 'network-only' });
+  const res = await client.query<{ usageQuota?: UsageQuota }>({ query: GET_USAGE_QUOTA, fetchPolicy: 'network-only' });
   if (res.errors?.length) return null;
-  return (res.data?.usageQuota as UsageQuota) ?? null;
+  return res.data?.usageQuota ?? null;
 }
 
 export async function getAvailableUpgrades(): Promise<UpgradeOption[]> {
-  const res = await client.query({ query: GET_AVAILABLE_UPGRADES, fetchPolicy: 'network-only' });
+  const res = await client.query<{ availableUpgrades?: UpgradeOption[] }>({ query: GET_AVAILABLE_UPGRADES, fetchPolicy: 'network-only' });
   if (res.errors?.length) return [];
-  return (res.data?.availableUpgrades as UpgradeOption[]) ?? [];
+  return res.data?.availableUpgrades ?? [];
 }
 
 export async function initiateCheckout(plan: PlanType, provider: PaymentProvider): Promise<CheckoutSession | null> {
-  const res = await client.mutate({
+  const res = await client.mutate<{ initiateCheckout?: CheckoutSession }>({
     mutation: INITIATE_CHECKOUT,
     variables: { plan, provider },
   });
   if (res.errors?.length) return null;
-  return (res.data?.initiateCheckout as CheckoutSession) ?? null;
+  return res.data?.initiateCheckout ?? null;
 }

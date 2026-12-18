@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './PermissionError.module.scss';
 
-export function PermissionError({ setSaveError }: { setSaveError: Function }) {
+export function PermissionError({ setSaveError }: { setSaveError: (value: boolean) => void }) {
   const { t } = useTranslation();
 
   return (
