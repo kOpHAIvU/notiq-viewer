@@ -17,15 +17,19 @@ Frontend application for **Notiq**, a Notion-like workspace and knowledge manage
 
 ## Tech stack
 
-- **React** (Create React App) with `react-app-rewired`
+- **React 18** built with **Vite**
+- **Vitest** + **Testing Library** for unit tests
 - **Apollo Client** for GraphQL communication
 - **Mantine** UI
 - **i18n** via `public/i18n/translation-*.json`
 
 ## Prerequisites
 
-- Node.js (LTS recommended)
+- Node.js 22 (see `.nvmrc`; `nvm use` picks it up)
 - npm
+
+`npm install` works without `--legacy-peer-deps`. Keep it that way: if a new package needs that flag, its peer
+ranges conflict with ours, so pick a compatible version instead.
 
 ## Setup
 
@@ -57,20 +61,39 @@ npm start
 
 Default dev server URL: `http://localhost:3000`
 
+Env vars keep the `REACT_APP_` prefix (Vite is configured with `envPrefix: 'REACT_APP_'`). Read them with
+`import.meta.env.REACT_APP_*`, not `process.env`.
+
 ## Build
 
 ```bash
-npm run build
+npm run build     # typecheck, then build to ./build
+npm run preview   # serve ./build locally
 ```
 
-## Lint
+## Test
+
+```bash
+npm test              # run once
+npm run test:watch    # watch mode
+npm run test:coverage # with coverage report
+```
+
+Tests sit next to the code they cover as `*.test.ts(x)`. Use `renderWithProviders` from `src/test/` to render
+components inside the Mantine provider.
+
+## Lint and typecheck
 
 ```bash
 npm run lint
 npm run lint:fix
+npm run typecheck
 ```
+
+## CI
+
+`.github/workflows/ci.yml` runs lint, typecheck, unit tests and the build on every pull request.
 
 ## Development notes
 
-- `src/setupProxy.ts` adds COOP/COEP headers for local PDF/WebWorker scenarios.
 - This app is designed to work with the Notiq backend GraphQL API.

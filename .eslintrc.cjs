@@ -3,13 +3,13 @@
 
 module.exports = {
   root: true,
-  parser: '@babel/eslint-parser',
+  parser: '@typescript-eslint/parser',
   env: {
     browser: true,
     node: true,
     jest: true,
   },
-  plugins: ['@babel', 'react', 'react-hooks', 'sonarjs', 'unused-imports', 'prettier', 'import', 'json'],
+  plugins: ['react', 'react-hooks', 'sonarjs', 'unused-imports', 'prettier', 'import', 'json'],
   settings: {
     'json/sort-package-json': false,
     react: {
@@ -48,10 +48,11 @@ module.exports = {
     'react/no-unknown-property': ['error', { ignore: ['css'] }],
     'no-restricted-exports': 0,
     'react/function-component-definition': 0,
-    'react/jsx-uses-react': 1,
+    'react/jsx-uses-react': 0,
     'react/jsx-uses-vars': 1,
     'react/jsx-no-duplicate-props': 1,
-    'react/react-in-jsx-scope': 'error',
+    // React 17+ automatic JSX runtime (tsconfig "jsx": "react-jsx") needs no React import.
+    'react/react-in-jsx-scope': 'off',
     'react/jsx-filename-extension': [
       1,
       {
@@ -223,7 +224,7 @@ module.exports = {
     'plugin:import/typescript',
     'plugin:json/recommended',
   ],
-  ignorePatterns: ['node_modules', 'build', 'core/core.d.ts'],
+  ignorePatterns: ['node_modules', 'build', 'coverage', 'core/core.d.ts'],
   overrides: [
     {
       files: ['**/*.{ts,tsx}'],
@@ -298,6 +299,12 @@ module.exports = {
         ],
         'react/jsx-max-props-per-line': ['error', { maximum: 4, when: 'multiline' }],
         'react/no-unused-prop-types': 0,
+        'import/no-extraneous-dependencies': [
+          'error',
+          {
+            devDependencies: ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}', 'src/setupTests.ts', 'src/test/**', 'vite.config.ts'],
+          },
+        ],
         '@typescript-eslint/no-floating-promises': 'warn',
         'no-restricted-globals': [
           'error',

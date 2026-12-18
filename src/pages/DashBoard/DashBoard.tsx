@@ -5,8 +5,7 @@ import React from 'react';
 import WritingWoman from '~/assets/writing-woman.svg';
 import { GuestDashboard } from '~/components/GuestDashboard';
 import { useGetCurrentUser } from '~/hooks/useGetCurrentUser';
-
-import { useTranslation } from 'hooks/useTranslation';
+import { useTranslation } from '~/hooks/useTranslation';
 
 import styles from './DashBoard.module.scss';
 

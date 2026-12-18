@@ -66,7 +66,7 @@ const loadGoogleScript = (): Promise<void> => {
 export function GoogleSignInButton({ onSuccess, onFailure, disabled = false }: GoogleSignInButtonProps) {
   const { t } = useTranslation();
   const [isReady, setIsReady] = useState(false);
-  const clientId = process.env.REACT_APP_GOOGLE_CLIENT_ID ?? '';
+  const clientId = import.meta.env.REACT_APP_GOOGLE_CLIENT_ID ?? '';
 
   const handleCredential = useCallback(
     (response: { credential: string }) => {
