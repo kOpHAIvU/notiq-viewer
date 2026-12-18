@@ -10,7 +10,7 @@ license: Apache-2.0
 Vendored from [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins/blob/2d6f7e22dd25593f0f748010430ef86f19659735/design/skills/design-critique/SKILL.md)
 (`design/skills/design-critique`, commit `2d6f7e2`), Apache License 2.0 (see `LICENSE`). Changes: this note and
 the `license` field. The `CONNECTORS.md` link below points into that repo and is not part of this one. In this repo,
-apply the findings with Mantine components and the theme in `src/theme.ts` (see `frontend-design`).
+apply the findings with `@vulh/dsys` components and tokens (see `ui-ux-design`).
 
 > If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 

@@ -1,6 +1,6 @@
 ---
 name: vercel-react-best-practices
-description: React performance optimization guidelines from Vercel Engineering, adapted for notiq-viewer (Vite single-page app + React 18). Use when writing, reviewing, or refactoring React components, data fetching, bundle size, or re-render performance.
+description: React performance optimization guidelines from Vercel Engineering, adapted for notiq-viewer (Next.js 16 App Router + React 19, client-rendered pages). Use when writing, reviewing, or refactoring React components, data fetching, bundle size, or re-render performance.
 license: MIT
 metadata:
   author: vercel
@@ -13,19 +13,22 @@ Comprehensive performance optimization guide for React applications, maintained 
 
 ## notiq-viewer adaptation
 
-`notiq-viewer` is a small **Vite single-page app** (sign in, sign up, home) with **React 18**, React Router 7,
-Mantine 8, Apollo Client (GraphQL) and Redux Toolkit. There is no server rendering: everything runs in the browser.
+`notiq-viewer` is a small **Next.js 16 (App Router)** app (sign in, sign up, home) with **React 19**, the
+`@vulh/dsys` design system, Apollo Client (GraphQL) and Redux Toolkit. Route files in `src/app/` are server
+components that only render a view; every view is a client component, and `AppProviders` waits for translations
+before rendering pages, so in practice everything renders in the browser (the app can be a static export).
 
-**Apply:** waterfall/async, bundle, client fetching, re-render, rendering, JS, advanced client rules.
+**Apply:** waterfall/async, bundle, client fetching, re-render, rendering, JS, advanced client rules, and the React 19
+APIs (`use()`, ref as a prop, `useActionState`, `useEffectEvent`).
 
 **Skip or translate:**
-- `server-*` rules and anything about Server Components, Server Actions or hydration: there is no server rendering
-- `bundle-dynamic-imports` → `React.lazy(() => import(...))` per route in `src/routes`, or a lazy `import()` inside the
-  function that needs it
-- `async-suspense-boundaries` → wrap lazy routes in `<Suspense>` with the `Loading` component
+- `server-*` rules (Server Actions, `React.cache`, `after()`, server-side data fetching): the backend is a separate
+  GraphQL API and auth lives in a browser cookie, so pages don't fetch on the server
+- `bundle-dynamic-imports` → `next/dynamic` or a lazy `import()` inside the function that needs it. Import dsys
+  components from `@vulh/dsys` (tree-shaken ESM build)
+- `async-suspense-boundaries` → a route `loading.tsx` or `<Suspense>` around the client view
 - `client-swr-dedup` → GraphQL goes through Apollo (`src/services/apollo/client.ts`, cache dedupes) and the
   functions in `src/services/graphServices`. Don't add another data library
-- React 19 APIs (`use()`, ref as a prop, `useActionState`) are not available on React 18
 
 ## When to Apply
 

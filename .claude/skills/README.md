@@ -7,7 +7,8 @@ Claude Code loads these automatically when working in this repo; each can also b
 | `commit`, `commit-push` | `Type: Subject` commits, branch + push flow | Adapted from DI-PDF-Remaster |
 | `lint-and-format` | ESLint, Prettier, tsc, Vitest rules for this app | Written for this repo (based on DI-PDF-Remaster) |
 | `i18n` | English + Vietnamese translation workflow | Adapted from DI-PDF-Remaster |
-| `react-best-practices` | React performance rules (Vercel), with a Vite + React 18 adaptation | DI-PDF-Remaster ← vercel-labs/agent-skills (MIT) |
+| `ui-ux-design` | Audit and build UI from `@vulh/dsys` components and tokens | Adapted from DI-PDF-Remaster |
+| `react-best-practices` | React performance rules (Vercel), adapted to Next.js 16 + React 19 | DI-PDF-Remaster ← vercel-labs/agent-skills (MIT) |
 | `composition-patterns` | Component API patterns (Vercel) | DI-PDF-Remaster ← vercel-labs/agent-skills (MIT) |
 | `frontend-design` | Visual direction and copy for new UI | DI-PDF-Remaster ← anthropics/skills (Apache-2.0) |
 | `unslop` | Remove the "AI-generated" look from a screen | DI-PDF-Remaster ← heydamir/unslop (CC BY 4.0) |
@@ -20,5 +21,5 @@ Vendored skills keep their upstream text and LICENSE; repo-specific guidance is 
 end, or in the adaptation section near the top of `react-best-practices` and `composition-patterns`.
 
 Not copied from DI-PDF-Remaster, because they describe that project only: `nestjs-backend`, `pdf-viewer`,
-`ui-ux-design` and `product-review` (built on the `@vulh/dsys` design system), and `no-inline-definitions`
-(enforced by an ESLint rule this repo doesn't have).
+`product-review` (written around DI-PDF's file screens), and `no-inline-definitions` (enforced by an ESLint rule this
+repo doesn't have). For dsys itself (adding a component or variant), use the skills in `dsys/.claude/skills`.

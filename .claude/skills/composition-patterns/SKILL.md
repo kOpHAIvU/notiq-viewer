@@ -4,7 +4,7 @@ description:
   React composition patterns that scale. Use when refactoring notiq-viewer
   components with boolean prop proliferation, building flexible UI, or designing
   reusable APIs. Triggers on compound components, render props, context
-  providers, or component architecture. This app is React 18, so skip the React 19 rules.
+  providers, or component architecture. This app is React 19, so the React 19 rules apply.
 license: MIT
 metadata:
   author: vercel
@@ -13,7 +13,7 @@ metadata:
 
 # React Composition Patterns
 
-This app is on **React 18**, so `rules/react19-no-forwardref.md` does **not** apply yet: keep `forwardRef` and `useContext()` until the app moves to React 19. Existing pattern: page + colocated hook (`pages/SignIn/SignIn.tsx` + `pages/SignIn/hooks/useSignIn.ts`). UI primitives come from Mantine (`@mantine/core`); compose them rather than re-implementing.
+This app is on **React 19**, so `rules/react19-no-forwardref.md` applies: no `forwardRef` (pass `ref` as a prop), `use()` over `useContext()`. Existing patterns: view + colocated hook (`views/SignIn/SignIn.tsx` + `views/SignIn/hooks/useSignIn.ts`), and shared frames composed from dsys parts (`components/AuthCard` takes the form as `children`). UI primitives come from `@vulh/dsys`; compose them rather than re-implementing, and propose a new dsys variant instead of repeating the same `className` override.
 
 Composition patterns for building flexible, maintainable React components. Avoid
 boolean prop proliferation by using compound components, lifting state, and
@@ -65,7 +65,7 @@ Reference these guidelines when:
 
 ### 4. React 19 APIs (MEDIUM)
 
-> **React 19+ only.** notiq-viewer is on React 18, so skip this section until it upgrades.
+> **React 19+ only.** notiq-viewer is on React 19, so this applies.
 
 - `react19-no-forwardref` - Don't use `forwardRef`; use `use()` instead of `useContext()`
 

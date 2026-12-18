@@ -33,7 +33,7 @@ Examples:
 ```
 Feat: Remember the last used email on the sign-in page
 Fix: Keep the language prefix when redirecting after sign-in
-Build: Replace Create React App with Vite
+Build: Move the viewer to Next.js and the dsys design system
 Test: Add unit tests for validation utils
 ```
 

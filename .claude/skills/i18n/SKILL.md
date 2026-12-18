@@ -6,7 +6,7 @@ description: i18next workflow for notiq-viewer (English + Vietnamese). Use when 
 # i18n
 
 Languages: `en` (default and fallback) and `vi`, defined in `src/constants/language.ts` (`LANGUAGES`,
-`LANGUAGE_TEXT`, `PLURAL_CATEGORY`). Adapted from the DI-PDF-Remaster `i18n` skill.
+`LANGUAGE_TEXT`). Adapted from the DI-PDF-Remaster `i18n` skill.
 
 ## Files that must stay in sync
 
@@ -14,10 +14,11 @@ Languages: `en` (default and fallback) and `vi`, defined in `src/constants/langu
 |------|------|
 | `public/i18n/translation-en.json` | English strings |
 | `public/i18n/translation-vi.json` | Vietnamese strings, **same keys** |
-| `src/constants/language.ts` | Supported languages and plural categories |
-| `src/localization/index.ts` | Initializes i18next with the one language in use; patches plurals for `vi` |
+| `src/constants/language.ts` | Supported languages and their names in the switcher |
+| `src/localization/index.ts` | `initI18n()` (run by `AppProviders` before any page renders) and `changeLanguage()` |
 | `src/localization/loadTranslation.ts` | Fetches `/i18n/translation-<lang>.json` |
-| `src/utils/getLanguage.ts` | Picks the language: stored choice → URL prefix (`/vi/...`) → browser → English; `switchLanguage()` |
+| `src/utils/getLanguage.ts` | Picks the language: stored choice (localStorage) → browser → English |
+| `src/components/LanguageSelect` | The header switcher |
 | `src/hooks/useTranslation.ts` | App hook, single `translation` namespace |
 
 Never add a key to only one JSON file. Never hardcode user-visible English (or Vietnamese) in components,
@@ -25,15 +26,20 @@ toasts, popups, `aria-label`s, `alt` or `placeholder`s.
 
 ## Usage
 
-Prefer the app hook in new code (older components still import `react-i18next` directly; both work):
+Use the app hook (only `Trans` and the `i18n` instance come from `react-i18next` directly):
 
 ```tsx
 import { useTranslation } from '~/hooks/useTranslation';
 
 const { t } = useTranslation();
-<span>{t('dashboard.recentDocuments')}</span>
-t('dashboard.totalDocuments', { count: totalDocs })
+<span>{t('home.signOut')}</span>
+t('home.welcome', { name: user.fullName })
 ```
+
+For a string with markup, use `<Trans i18nKey="signUp.serviceAndPolicy" components={{ b: <span className="…" /> }} />`.
+
+Components that call `t()` are client components (`'use client'`). Translations load in the browser before pages
+render, so a server component in `src/app/` can't translate; keep route files as thin wrappers around a view.
 
 Keys are dotted paths in one `translation` namespace. Top-level groups today: `app`, `common`, `header`,
 `guestDashboard`, `home`, `placeholder`, `validation`, `googleSignIn`, `signIn`, `signUp`, `notFound`,
@@ -42,14 +48,15 @@ are whole English sentences.
 
 ## Plurals and interpolation
 
-Use `_one` / `_other` suffixes and pass `count`. Vietnamese has no plural form, but `localization/index.ts` maps
-`vi` to `_one`/`_other` too, so always provide both keys in both files. Interpolate values (`{{name}}`) instead of
+Use `_one` / `_other` suffixes and pass `count`. Vietnamese has a single plural form, so i18next only reads `_other`
+for `vi`; still add both keys to both files so the files keep the same keys. Interpolate values (`{{name}}`) instead of
 concatenating strings.
 
 ## Switching language
 
-Call `switchLanguage(lang)` from `~/utils/getLanguage`. It stores the choice and reloads the page under the
-language prefix (`/vi/...`; English has no prefix). Only the active language's bundle is loaded.
+Call `changeLanguage(lang)` from `~/localization`. It loads that bundle if needed, stores the choice in localStorage,
+switches in place (no reload) and updates `<html lang>`. URLs carry no language prefix. The active language and
+English (the fallback) are loaded at start.
 
 ## Vietnamese copy
 
