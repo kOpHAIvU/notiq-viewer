@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.t{--bg:#ffffff;--side:#f7f7f5;--fg:#37352f;--muted:#73726e;--border:#ebebea;--input:#dcdcd8;--hover:#efefed;--primary:#2e6fd1;--primary-fg:#fff;--overlay:rgba(20,20,20,.45);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg)}
+.t.dark{--bg:#1f1f1f;--side:#262626;--fg:#d9d9d9;--muted:#a6a6a6;--border:rgba(255,255,255,.09);--input:rgba(255,255,255,.14);--hover:#2f2f2f;--primary:#5e9be6;--primary-fg:#1f1f1f;--overlay:rgba(0,0,0,.6)}
+a{color:var(--fg)}a:hover{color:var(--primary)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;color:var(--muted);text-decoration:none}
+.row{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border-radius:8px;font-size:16px;color:var(--fg)}
+.blk{font-size:16px;line-height:1.6;padding:3px 0}
+</style>
+</helmet>
+<div class="t {{themeClass}}" style="width: 390px; height: 844px; position: relative; background: var(--bg); overflow: hidden">
+<header style="height: 52px; display: flex; align-items: center; padding: 0 4px; border-bottom: 1px solid var(--border)">
+  <a class="ib" href="MobileSidebar.dc.html" aria-label="Open sidebar"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg></a>
+  <span style="flex: 1; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Editor spec</span>
+  <span role="status" style="font-size: 13px; color: var(--muted); padding: 0 6px">Saved</span>
+  <span class="ib" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 8h.01M8 8h.01M13 8h.01"/></svg></span>
+</header>
+<div style="height: 96px; background: var(--hover)"></div>
+<div style="padding: 0 20px">
+  <div style="width: 56px; height: 56px; margin-top: -28px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); display: flex; align-items: center; justify-content: center; color: var(--muted)"><svg width="28" height="28" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 2h5l3 3v9H4z M9 2v3h3 M6 8h4M6 10.5h4"/></svg></div>
+  <h1 style="font-size: 30px; margin: 12px 0 8px; line-height: 1.2">Editor spec</h1>
+  <div class="blk">How the block editor, page tree and image uploads fit together.</div>
+  <h2 style="font-size: 21px; margin: 16px 0 4px">Goals</h2>
+  <div class="blk" style="display: flex; gap: 8px"><span>•</span>Every keystroke is saved without a Save button</div>
+  <div class="blk" style="display: flex; gap: 8px"><span>•</span>Blocks can be dragged, nested and turned into other blocks</div>
+  <div style="height: 150px; margin: 12px 0; border-radius: 6px; background: var(--side); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px">Image block (full width on phones)</div>
+  <div class="blk">Images go straight from the browser to S3<span style="display: inline-block; width: 1px; height: 18px; background: var(--fg); vertical-align: middle"></span></div>
+</div>
+<div role="toolbar" aria-label="Formatting" style="position: absolute; left: 0; right: 0; bottom: 0; height: 52px; border-top: 1px solid var(--border); background: var(--side); display: flex; align-items: center; justify-content: space-around; font-size: 15px; color: var(--fg)">
+  <span class="ib" style="color: var(--fg); font-size: 18px" aria-label="Insert block">+</span>
+  <span class="ib" style="color: var(--fg)">Aa</span>
+  <span class="ib" style="color: var(--fg); font-weight: 700">B</span>
+  <span class="ib" style="color: var(--fg); font-style: italic">i</span>
+  <span class="ib" aria-label="Image"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="6.5" r="1"/><path d="M2.5 12l4-4 3 3 2-2 2.5 2.5"/></svg></span>
+  <span class="ib" style="color: var(--fg)">Done</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { themeClass: this.props.dark ? "dark" : "" }; }
+}
+</script>
+</body>
+</html>
