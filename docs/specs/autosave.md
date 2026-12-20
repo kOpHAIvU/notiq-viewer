@@ -81,7 +81,7 @@ others save immediately. Same offline queue (persisted in IndexedDB) and retry r
 
 ## 7. Save status and dialogs
 
-Header, right side (artboard 2), `role="status"` `aria-live="polite"`, never moves the layout:
+Header, right side ([design §1](../design/autosave.md)), `role="status"` `aria-live="polite"`, never moves the layout:
 
 | State | Shown | Colour |
 |---|---|---|
@@ -90,7 +90,7 @@ Header, right side (artboard 2), `role="status"` `aria-live="polite"`, never mov
 | Offline | wifi-off icon + "Offline · changes kept on this device" (icon only below 768 px, text in `Tooltip`) | warning |
 | Couldn't save | alert icon + "Couldn't save" + **Retry** link | destructive |
 
-**Conflict dialog** (`AlertDialog`, artboard 2): "This page changed in another tab or device" / "Your last edits
+**Conflict dialog** (`AlertDialog`, [design §2](../design/autosave.md)): "This page changed in another tab or device" / "Your last edits
 weren't saved. Reload to get the newest version; your unsaved text is copied to the clipboard." Actions:
 **Copy my text** (copies the local version as Markdown via `editor.blocksToMarkdownLossy()`, toast "Copied") and
 **Reload page** (primary; loads the server version and discards the draft). Esc does nothing: one of the two must be
