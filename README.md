@@ -172,6 +172,7 @@ public/
 
 ## CI
 
-`.github/workflows/ci.yml` checks out the dsys submodule, then runs lint, typecheck, unit tests and the build on every
-pull request. Lint fails on any warning, and on code Prettier would reformat (`prettier/prettier`), so format-on-save
+`.github/workflows/ci.yml` checks out the dsys submodule, then runs `npm audit --audit-level=critical` on both lockfiles
+(the app's and `dsys/`), lint, typecheck, unit tests and the build on every pull request. Any critical advisory fails
+the run. Lint fails on any warning, and on code Prettier would reformat (`prettier/prettier`), so format-on-save
 and lint always agree.
