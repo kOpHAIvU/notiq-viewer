@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Image upload and save states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.t{--bg:#ffffff;--side:#f7f7f5;--fg:#37352f;--muted:#73726e;--border:#ebebea;--input:#dcdcd8;--hover:#efefed;--primary:#2e6fd1;--primary-fg:#fff;--pop:#ffffff;--success:#2f8a63;--warn:#9a6700;--destructive:#c4443a;--dsoft:#fbecea;--shadow:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.08),0 9px 24px rgba(15,15,15,.14);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg)}
+.t.dark{--bg:#1f1f1f;--side:#262626;--fg:#d9d9d9;--muted:#a6a6a6;--border:rgba(255,255,255,.09);--input:rgba(255,255,255,.14);--hover:#2f2f2f;--primary:#5e9be6;--primary-fg:#1f1f1f;--pop:#2a2a2a;--success:#5fb58c;--warn:#e9b949;--destructive:#e46f62;--dsoft:rgba(228,111,98,.14);--shadow:0 0 0 1px rgba(255,255,255,.09),0 3px 6px rgba(0,0,0,.25),0 9px 24px rgba(0,0,0,.4)}
+a{color:var(--fg)}a:hover{color:var(--primary)}
+.tag{font-size:12px;font-weight:600;color:var(--muted);margin:28px 0 8px;display:flex;gap:8px;align-items:center}
+.num{width:20px;height:20px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.btn{height:32px;padding:0 12px;border:1px solid var(--input);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
+.btn.p{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.st{display:flex;align-items:center;gap:8px;font-size:13px;padding:10px 12px;border:1px solid var(--border);border-radius:8px}
+.tb{height:28px;padding:0 8px;border:0;background:transparent;color:var(--fg);font:inherit;font-size:13px;border-radius:4px}
+</style>
+</helmet>
+<div class="t {{themeClass}}" style="width: 1440px; height: 900px; display: flex; background: var(--bg); overflow: hidden">
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--border)">
+  <header style="height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 14px">
+    <nav aria-label="Breadcrumb" style="display: flex; gap: 6px; color: var(--muted)"><span>Product</span><span>/</span><span style="color: var(--fg)">Editor spec</span></nav>
+    <button role="status" onClick="{{cycle}}" style="margin-left: auto; display: flex; align-items: center; gap: 6px; color: {{statusColor}}; font: inherit; font-size: 13px; border: 0; background: transparent; cursor: pointer">{{statusText}}</button>
+    <button class="btn" style="height: 28px">Share</button>
+  </header>
+  <article style="width: 720px; margin: 0 auto; padding: 8px 24px 0; box-sizing: border-box">
+    <div class="tag"><span class="num">1</span>Empty image block + picker (dsys Popover + Tabs)</div>
+    <div style="position: relative">
+      <div style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; background: var(--side); border-radius: 6px; color: var(--muted); font-size: 14px"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1"/><circle cx="6" cy="6.5" r="1"/><path d="M2.5 12l4-4 3 3 2-2 2.5 2.5"/></svg>Add an image</div>
+      <div style="position: absolute; left: 120px; top: 52px; width: 420px; background: var(--pop); border-radius: 8px; box-shadow: var(--shadow); z-index: 2; font-size: 14px">
+        <div role="tablist" style="display: flex; gap: 16px; padding: 0 14px; border-bottom: 1px solid var(--border)"><span role="tab" aria-selected="true" style="padding: 10px 0; border-bottom: 2px solid var(--fg)">Upload</span><span role="tab" style="padding: 10px 0; color: var(--muted)">Embed link</span></div>
+        <div style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+          <button class="btn p" style="width: 100%">Upload file</button>
+          <div style="border: 1px dashed var(--input); border-radius: 6px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px">or drop an image here · paste with <span style="border: 1px solid var(--border); border-radius: 4px; padding: 0 4px">⌘V</span></div>
+          <div style="font-size: 12px; color: var(--muted)">PNG, JPG, GIF or WebP · up to 10 MB</div>
+        </div>
+      </div>
+    </div>
+    <div class="tag" style="margin-top: 210px"><span class="num">2</span>Uploading straight to S3 (presigned POST)</div>
+    <div style="height: 120px; border-radius: 6px; background: var(--side); display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 24px">
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span>roadmap-hero.png · 2.4 MB</span><span style="color: var(--muted)">62%</span></div>
+      <div role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress" style="height: 6px; border-radius: 3px; background: var(--hover)"><div style="width: 62%; height: 6px; border-radius: 3px; background: var(--primary)"></div></div>
+      <button class="tb" style="align-self: flex-start; color: var(--muted); padding: 0">Cancel</button>
+    </div>
+    <div class="tag"><span class="num">3</span>Uploaded: resize handles, caption, hover toolbar</div>
+    <div style="position: relative; width: 480px; margin: 0 auto">
+      <div style="height: 150px; border-radius: 4px; background: var(--hover); overflow: hidden; outline: 2px solid var(--primary); outline-offset: 0">
+        <svg width="480" height="150" viewBox="0 0 480 150" aria-label="Uploaded image" role="img"><rect width="480" height="150" fill="var(--side)"/><circle cx="380" cy="42" r="18" fill="var(--input)"/><path d="M0 150 L140 60 L230 120 L320 70 L480 150Z" fill="var(--input)"/></svg>
+      </div>
+      <span style="position: absolute; left: -6px; top: 55px; width: 5px; height: 40px; border-radius: 3px; background: var(--fg)"></span>
+      <span style="position: absolute; right: -6px; top: 55px; width: 5px; height: 40px; border-radius: 3px; background: var(--fg)"></span>
+      <div style="position: absolute; right: 8px; top: 8px; display: flex; background: var(--pop); box-shadow: var(--shadow); border-radius: 6px; padding: 2px"><button class="tb">Replace</button><button class="tb">Caption</button><button class="tb">Download</button><button class="tb" style="color: var(--destructive)">Delete</button></div>
+      <div style="font-size: 13px; color: var(--muted); padding-top: 6px">Add a caption…</div>
+    </div>
+    <div class="tag"><span class="num">4</span>Failed upload (stays in the doc until removed)</div>
+    <div role="alert" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 6px; background: var(--dsoft); color: var(--destructive); font-size: 14px">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11h.01"/></svg>
+      <span style="flex: 1">Couldn't upload <b>scan.heic</b>. HEIC isn't supported, convert it to JPG or PNG.</span>
+      <button class="btn" style="height: 28px">Choose another</button><button class="tb" style="color: inherit">Remove</button>
+    </div>
+  </article>
+</main>
+<aside aria-label="Save states" style="width: 400px; flex: none; padding: 24px; box-sizing: border-box; background: var(--side); display: flex; flex-direction: column; gap: 10px">
+  <h2 style="margin: 0 0 4px; font-size: 16px">Save status (header, top right)</h2>
+  <p style="margin: 0 0 6px; font-size: 13px; color: var(--muted); line-height: 1.5">Click the status in the header to cycle through the states. Quiet when fine, loud only on failure.</p>
+  <div class="st" style="background: var(--bg)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--success)" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><b style="font-weight: 600">Saved</b><span style="color: var(--muted); margin-left: auto">no pending ops</span></div>
+  <div class="st" style="background: var(--bg)"><span style="width: 12px; height: 12px; border: 2px solid var(--input); border-top-color: var(--fg); border-radius: 50%"></span><b style="font-weight: 600">Saving…</b><span style="color: var(--muted); margin-left: auto">debounce 800 ms</span></div>
+  <div class="st" style="background: var(--bg)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--warn)" stroke-width="1.6" aria-hidden="true"><path d="M2 6a9 9 0 0 1 12 0M4.5 8.5a5 5 0 0 1 7 0M8 11.5h.01M2 2l12 12"/></svg><b style="font-weight: 600">Offline</b><span style="color: var(--muted); margin-left: auto">kept on this device</span></div>
+  <div class="st" style="background: var(--bg); color: var(--destructive)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11h.01"/></svg><b style="font-weight: 600">Couldn't save</b><span style="margin-left: auto; text-decoration: underline">Retry</span></div>
+  <h2 style="margin: 18px 0 4px; font-size: 16px">Edited elsewhere (version conflict)</h2>
+  <div style="background: var(--pop); box-shadow: var(--shadow); border-radius: 8px; padding: 14px; font-size: 14px; line-height: 1.5">
+    <b>This page changed in another tab</b>
+    <div style="color: var(--muted); font-size: 13px; margin: 4px 0 12px">Your last edits weren't saved. Reload to get the newest version; your unsaved text is copied to the clipboard.</div>
+    <div style="display: flex; gap: 8px; justify-content: flex-end"><button class="btn">Copy my text</button><button class="btn p">Reload page</button></div>
+  </div>
+  <h2 style="margin: 18px 0 4px; font-size: 16px">Leaving with unsaved edits</h2>
+  <p style="margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5">Flush on route change and <code>visibilitychange</code>; browser <code>beforeunload</code> prompt only while ops are pending.</p>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { i: 1 }; }
+  renderVals() {
+    const states = [
+      { t: 'Saved', c: 'var(--muted)' },
+      { t: 'Saving…', c: 'var(--muted)' },
+      { t: 'Offline · changes kept on this device', c: 'var(--warn)' },
+      { t: "Couldn't save · Retry", c: 'var(--destructive)' }
+    ];
+    const s = states[this.state.i % states.length];
+    return { statusText: s.t, statusColor: s.c, cycle: () => this.setState({ i: this.state.i + 1 }), themeClass: this.props.dark ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>
