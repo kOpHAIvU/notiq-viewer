@@ -12,8 +12,9 @@ The sign-in and sign-up front end for Notiq:
 
 - Email/password **sign up** and **sign in**
 - **Google** sign-in
-- A home page that greets the signed-in user, with sign out
-- English and Vietnamese, switchable from the header
+- A **workspace** for signed-in users: sidebar, and pages at `/p/<id>` with breadcrumb, title, icon, cover, favorite,
+  duplicate, move and trash. `/` opens the last page. The block editor and page tree come next (`docs/specs/`)
+- English and Vietnamese, switchable from the header or the account menu
 - Light and dark mode, following the operating system
 
 ## Tech stack
@@ -76,6 +77,9 @@ npm run dev
 
 Dev server: `http://localhost:3000`
 
+The workspace needs the backend's pages API (notiq-backend `docs/specs/pages-api.md`); covers and uploaded icons need
+`docs/specs/image-upload-s3.md` too. Without them, signing in works but `/` shows "Couldn't load your pages".
+
 ## Design system (dsys)
 
 `@vulh/dsys` lives in `./dsys` as a git submodule, the same setup as DI-PDF-Remaster. It is **not** an npm dependency:
@@ -120,6 +124,9 @@ also be exported as plain static files:
 STATIC_EXPORT=true npm run build   # writes ./out, deployable to any static host
 ```
 
+Page ids aren't known at build time, so the export writes one file for all of them: have the host serve
+`/p/_/index.html` for every `/p/<id>` (and `/p/_/*` for `/p/<id>/*`).
+
 ## Test
 
 ```bash
@@ -130,7 +137,8 @@ npm run test:coverage # with coverage report
 
 Tests sit next to the code they cover as `*.test.ts(x)`. Use `renderWithProviders` from `src/test/` to render with a
 fresh Redux store; pass `user` to render signed in. `next/navigation` is mocked in `src/setupTests.ts`: assert
-navigation on `mockRouter.push` from `src/test/navigation.ts`. Translations are not loaded in tests, so `t('a.b')`
+navigation on `mockRouter.push` from `src/test/navigation.ts`, and set `mockLocation.pathname` for the current path.
+`mockGraphql` from `src/test/graphql.ts` fakes the backend per operation, under the real Apollo client. Translations are not loaded in tests, so `t('a.b')`
 renders the key `a.b`.
 
 ## Lint and typecheck
@@ -150,12 +158,12 @@ import order, SonarJS, the Next.js rules, and Prettier as a rule. ESLint 10 is o
 
 ```
 src/
-  app/          Next.js routes: (home)/, auth/signin, auth/signup, not-found, root layout + globals.css
-  views/        page bodies (Home, SignIn, SignUp) with their hooks and tests
-  layout/       page frames (HomeLayout with header, AuthLayout, NotFoundLayout)
+  app/          Next.js routes: (workspace)/ (`/` and `/p/[pageId]`), auth/signin, auth/signup, not-found, root layout
+  views/        page bodies (Home, Page, SignIn, SignUp) with their hooks and tests
+  layout/       page frames (WorkspaceLayout with sidebar, HomeLayout for guests, AuthLayout, NotFoundLayout)
   components/   shared UI built from dsys (AuthCard, FormField, PasswordInput, Header, …)
   providers/    client-side providers: Apollo, Redux, i18n
-  services/     GraphQL calls (sign in/up, current user)
+  services/     GraphQL calls (sign in/up, current user, pages) and image upload
   graphql/      queries, mutations, fragments
 public/
   i18n/         translation-en.json, translation-vi.json

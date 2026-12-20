@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import HomeLayout from '~/layout/HomeLayout';
+import WorkspaceLayout from '~/layout/WorkspaceLayout';
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <HomeLayout>{children}</HomeLayout>;
+  return <WorkspaceLayout>{children}</WorkspaceLayout>;
 }
