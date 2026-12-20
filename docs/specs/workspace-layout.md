@@ -4,7 +4,7 @@
 |---|---|
 | Status | Draft for review |
 | Repos | `notiq-viewer` |
-| Design | [`docs/design/workspace-layout`](../design/workspace-layout/README.md) · live canvas: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) (artboards 1, 4a, 4b) |
+| Design | [`docs/design/workspace-layout.md`](../design/workspace-layout.md): dsys component trees, states, tokens (source of truth) · early sketch, not kept up to date: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) |
 | Related specs | [Sidebar](./sidebar.md) · [Block editor](./block-editor.md) · [Autosave](./autosave.md) · [Image upload](./image-upload.md) |
 | Date | 2026-12-20 |
 
@@ -54,7 +54,7 @@ and in the sidebar.", primary `Button` "Create your first page".
 ## 6. Layout
 
 ```
-┌──────────── Sidebar 260px ───────────┐┌──────────────── SidebarInset ─────────────────────────────┐
+┌──────────── Sidebar 256px ───────────┐┌──────────────── SidebarInset ─────────────────────────────┐
 │ (see sidebar spec)                    ││ [≡] Product / Editor spec        ✓ Saved  Share  ☆  …     │ 44px header
 │                                       ││ ┌──────────────── cover (optional) ────────────────────┐ │
 │                                       ││ └──────────────────────────────────────────────────────┘ │
@@ -86,7 +86,7 @@ src/views/Page/                        PageView, PageHeader, PageCover, PageTitl
 |---|---|---|
 | `< 768` (designed at 375) | dsys `Sidebar` mobile mode: left `Sheet` from a 44 px hamburger in the header, scrim closes it, closes on navigation | 20 px side padding, cover 96 px, H1 30 px, 44 px touch targets, 16 px body text (no iOS zoom) |
 | `768–1023` | Off-canvas, collapsed by default; `⌘\` toggles | 720 px column centred, 24 px padding |
-| `≥ 1024` | Docked 260 px; resizable 220–480 by dragging `SidebarRail`; width and open state saved in a cookie (dsys's `sidebar_state` pattern) | Same, plus a per-page "Full width" option in the page menu |
+| `≥ 1024` | Docked, dsys default width 16rem (256 px); `SidebarRail` toggles it; open state saved in dsys's `sidebar_state` cookie. Drag-to-resize isn't in dsys (design open question 1) | Same, plus a per-page "Full width" option in the page menu |
 
 ### 6.2 Page header
 
@@ -128,7 +128,7 @@ Left to right, 44 px tall, sticky at the top of `SidebarInset`:
 
 | Keys | Action |
 |---|---|
-| `⌘\` / `Ctrl+\` | Toggle sidebar |
+| `⌘\` / `Ctrl+\` | Toggle sidebar (`SidebarProvider keyboardShortcut="\\"`; dsys's default `⌘B` would clash with Bold in the editor) |
 | `⌘K` / `⌘P` | Search ([Sidebar](./sidebar.md)) |
 | `⌘⌥N` | New page |
 | `⌘⇧L` | Copy page link |
@@ -157,7 +157,7 @@ not wrap the header onto two lines.
 - [ ] Switching pages does not remount the sidebar (no flash, scroll position kept).
 - [ ] The header shows breadcrumb, save status, Share (disabled), Favorite and page menu, and fits on one line at
       375 px in en and vi.
-- [ ] Sidebar is a `Sheet` below 768 px, collapsible on tablet, docked and resizable from 1024 px.
+- [ ] Sidebar is a `Sheet` below 768 px, collapsible on tablet, docked from 1024 px.
 - [ ] Only dsys components and semantic tokens are used; contrast passes in both themes.
 
 ## 12. Open questions
