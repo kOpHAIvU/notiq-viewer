@@ -110,7 +110,7 @@ const editor = useCreateBlockNote({
 | Image | paste / drop an image | `image`, `img` / `anh`, `hinh` |
 
 Slash matching is accent-insensitive (`/anh` finds "Ảnh"). Items are grouped (Basic blocks, Lists, Media, Advanced)
-and show their Markdown shortcut on the right (artboard 1).
+and show their Markdown shortcut on the right ([design §4](../design/block-editor.md)).
 
 **Inline**: `⌘B` bold, `⌘I` italic, `⌘U` underline, `⌘⇧S` strike, `⌘E` inline code, `⌘K` link when text is
 selected (otherwise `⌘K` opens search), text colour and background from the formatting toolbar. Pasting a URL onto
@@ -127,7 +127,7 @@ are uploaded through the image flow, failures leave an image block in the error 
 
 ## 7. Mobile
 
-At `< 768` (artboard 4a): no hover handles; a formatting bar sits above the on-screen keyboard (`+` insert, Aa turn
+At `< 768` ([design §6](../design/block-editor.md)): no hover handles; a formatting bar sits above the on-screen keyboard (`+` insert, Aa turn
 into, B, i, image, Done), using `visualViewport` to stay above the keyboard. Long-press a block for its block menu.
 16 px body text so iOS doesn't zoom.
 
