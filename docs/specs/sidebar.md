@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Repos | `notiq-viewer` (sidebar UI), `notiq-backend` (`pages` table, page queries and mutations, trash purge) |
+| Repos | `notiq-viewer` (this spec: sidebar UI) · backend: [Pages API](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/pages-api.md) in notiq-backend |
 | Design | [`docs/design/sidebar`](../design/sidebar/README.md) · live canvas: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) (artboards 1, 3, 4b) |
 | Related specs | [Workspace layout](./workspace-layout.md) · [Block editor](./block-editor.md) · [Autosave](./autosave.md) · [Image upload](./image-upload.md) |
 | Date | 2026-12-20 |
@@ -131,77 +131,26 @@ parent's children in one batch.
 Below 768 px the sidebar is a `Sheet` (artboard 4b): rows 44 px tall, row actions open from a long-press menu
 instead of hover buttons, drag handles appear only after "Reorder" is chosen from that menu.
 
-## 7. Backend
+## 7. Backend contract
 
-### 7.1 Table `pages` (DynamoDB)
+Storage, resolvers, rules and the purge job are specified in notiq-backend:
+[Pages API](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/pages-api.md). What the sidebar relies on:
 
-| Attribute | Type | Notes |
-|---|---|---|
-| `id` (PK) | S | UUID v7, client-generated |
-| `ownerId` | S | every query is scoped by it |
-| `parentId` | S | parent id or `ROOT` |
-| `position` | S | fractional index among siblings |
-| `title` / `titleSearch` | S | ≤ 200 chars / normalised for search |
-| `icon` | M | `{ type: 'fa' \| 'asset', value }` |
-| `coverAssetId` | S | optional |
-| `isFavorite` / `favoritedAt` | BOOL / S | |
-| `hasChildren` | BOOL | maintained on create / move / trash / restore |
-| `trashedAt` / `trashedRootId` | S | set when in Trash |
-| `lastOpenedAt` | S | for Recent |
-| `createdAt` / `updatedAt` | S | ISO-8601 |
+| Need | API |
+|---|---|
+| Root pages / children of a node | `pages(parentId)`, ordered by `position`, trashed excluded; each with `hasChildren` |
+| Breadcrumb, auto-expand to the active page | `page(id) { ancestors }` |
+| Favorites, Recent, Trash lists | `favorites`, `recentPages(limit)`, `trashedPages` |
+| `⌘K` | `searchPages(query, limit)`: accent-insensitive title match, newest first |
+| Create (optimistic, client id) | `createPage({ id, parentId, position, title })`: idempotent on `id` |
+| Rename, icon, cover, favorite | `updatePage(id, input)` |
+| Drag and drop, Move to… | `movePage(id, parentId, position)`; the client computes `position` with `generateKeyBetween` |
+| Duplicate | `duplicatePage(id)` |
+| Trash / Undo / Restore / Delete forever | `trashPage`, `restorePage`, `deletePageForever` |
+| Recent | `markPageOpened(id)` on page open |
 
-GSIs: `byParent` (PK `ownerId#parentId`, SK `position`), `byOwnerUpdated` (PK `ownerId`, SK `updatedAt`) for
-Recent and search, `byTrashed` (sparse, PK `ownerId`, SK `trashedAt`). The page body lives in a separate table,
-specified in [Autosave](./autosave.md).
-
-Title search in v1 scans the user's `byOwnerUpdated` partition with a `contains(titleSearch, :q)` filter, capped at
-1000 items: fine for one user's pages. Content search (OpenSearch or similar) is phase 2.
-
-### 7.2 GraphQL
-
-```graphql
-type Page {
-  id: ID!
-  parentId: ID
-  position: String!
-  title: String!
-  icon: PageIcon
-  coverUrl: String
-  isFavorite: Boolean!
-  hasChildren: Boolean!
-  trashedAt: String
-  ancestors: [PageRef!]!
-  updatedAt: String!
-}
-
-type Query {
-  pages(parentId: ID): [Page!]!            # null = root
-  page(id: ID!): Page
-  favorites: [Page!]!
-  recentPages(limit: Int = 8): [Page!]!
-  searchPages(query: String!, limit: Int = 20): [Page!]!
-  trashedPages: [Page!]!
-}
-
-type Mutation {
-  createPage(input: CreatePageInput!): Page!      # { id, parentId, afterId, title }
-  updatePage(id: ID!, input: UpdatePageInput!): Page!  # title, icon, coverAssetId, isFavorite
-  movePage(id: ID!, parentId: ID, position: String!): Page!
-  duplicatePage(id: ID!): Page!
-  trashPage(id: ID!): Page!
-  restorePage(id: ID!): Page!
-  deletePageForever(id: ID!): Boolean!
-}
-```
-
-Error codes (same mechanism as `AuthErrorCode` + `GlobalGraphQLExceptionHandler`, mirrored in the viewer's
-`src/constants/`): `PAGE_NOT_FOUND` (also for other users' ids, so ids can't be probed), `PAGE_IN_TRASH`,
-`INVALID_MOVE` (into own subtree), `PAGE_TITLE_TOO_LONG`.
-
-### 7.3 Jobs
-
-Daily Spring `@Scheduled` purge: `byTrashed` where `trashedAt < now − 30 days` → delete pages, their content and
-their assets, descendants first, `BatchWriteItem` in 25s.
+Errors the sidebar maps to translated messages (`src/constants/pageErrors.ts`): 201 `PAGE_NOT_FOUND`,
+202 `PAGE_IN_TRASH`, 203 `INVALID_MOVE`, 204 `PAGE_TITLE_TOO_LONG`, 205 `PAGE_NOT_TRASHED`, 206 `INVALID_POSITION`.
 
 ## 8. i18n
 
@@ -214,7 +163,6 @@ translation files. Vietnamese row-menu labels are longer: the menu is 240 px min
   target when the parent is gone.
 - Viewer component: lazy expand, create child (optimistic row then server id), rename via popover, trash + Undo
   toast, keyboard tree navigation and keyboard drag.
-- Backend: ownership on every resolver, `INVALID_MOVE`, `hasChildren` maintenance, purge job, accent-insensitive
   search. Testcontainers LocalStack for DynamoDB.
 
 ## 10. Acceptance criteria
