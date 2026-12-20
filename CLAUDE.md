@@ -16,11 +16,13 @@ Google), a home page and sign out.
 ```bash
 git submodule update --init   # if dsys/ is empty
 npm install                   # also builds dsys/dist (preinstall); never use --legacy-peer-deps
-npm run dev                   # http://localhost:3000 (needs .env.local from .env.example)
+npm run dev                   # http://localhost:3000
 npm run lint                  # fails on any warning, including Prettier formatting
 npm run typecheck
 npm test                      # Vitest, run once
 npm run build
+npm audit --audit-level=critical               # CI fails on any critical advisory…
+npm audit --audit-level=critical --prefix dsys # …in the app or the dsys submodule
 ```
 
 Before finishing a change: `npx eslint <touched files>`, `npm run typecheck`, `npm test`. Don't run repo-wide
@@ -50,8 +52,6 @@ dsys/           @vulh/dsys submodule (has its own .claude/skills for dsys change
   `text-muted-foreground`…), never raw colors. See the `ui-ux-design` skill.
 - **i18n**: no hardcoded user-visible text (including `aria-label`, `alt`, `placeholder`). Add every key to
   **both** `translation-en.json` and `translation-vi.json`. See the `i18n` skill.
-- **Env**: only `NEXT_PUBLIC_GRAPHQL_URI` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID`. They're public (inlined in the
-  bundle), so no secrets; read them as the full literal `process.env.NEXT_PUBLIC_…` (see `src/constants/urls.ts`).
 - **Formatting** belongs to Prettier (`.prettierrc`, width 120, single quotes); ESLint enforces it plus
   `import/order`. Don't add style rules to ESLint. See the `lint-and-format` skill.
 - **Backend errors**: auth error codes from the backend's `AuthErrorCode` map to translated messages in
@@ -61,6 +61,9 @@ dsys/           @vulh/dsys submodule (has its own .claude/skills for dsys change
   loaded in tests, so `t('a.b')` renders `a.b`.
 - **Dependencies**: `npm install` must work without `--legacy-peer-deps`; pick compatible versions instead. Don't
   upgrade to ESLint 10 yet.
+- **Security audit**: CI fails on any critical `npm audit` advisory in either lockfile. When adding or upgrading a
+  package, run both audit commands above. A critical in `dsys/` is fixed in the dsys repo (upgrade there, bump its
+  patch version), then move the submodule pointer here. Never silence it with `--omit` or a lower audit level.
 - **dsys**: to update it, `git submodule update --remote dsys`, `npm run dsys:build`, then commit the new pointer.
 
 ## Workflow
