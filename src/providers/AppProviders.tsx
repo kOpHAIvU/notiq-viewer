@@ -1,7 +1,8 @@
 'use client';
 
 import { ApolloProvider } from '@apollo/client';
-import { Spinner } from '@vulh/dsys';
+import { config } from '@fortawesome/fontawesome-svg-core';
+import { Spinner, Toaster } from '@vulh/dsys';
 import { type ReactNode, useEffect, useState } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { Provider } from 'react-redux';
@@ -11,6 +12,9 @@ import { makeStore } from '~/reduxStore/store';
 import { client } from '~/services/apollo/client';
 
 import { ErrorBoundary } from './ErrorBoundary';
+
+// globals.css imports Font Awesome's styles in a layer. Injected at runtime they'd beat every size class on an icon.
+config.autoAddCss = false;
 
 interface AppProvidersProps {
   children: ReactNode;
@@ -40,6 +44,7 @@ export function AppProviders({ children }: AppProvidersProps) {
                 <Spinner label="" size="xl" className="text-muted-foreground" />
               </div>
             )}
+            <Toaster />
           </Provider>
         </I18nextProvider>
       </ApolloProvider>
