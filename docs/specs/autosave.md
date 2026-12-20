@@ -4,7 +4,7 @@
 |---|---|
 | Status | Draft for review |
 | Repos | `notiq-viewer` (this spec: autosave hook, local drafts, save status) · backend: [Page content save](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/page-content-save.md) in notiq-backend |
-| Design | [`docs/design/autosave`](../design/autosave/README.md) · live canvas: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) (artboard 2, right panel) |
+| Design | [`docs/design/autosave.md`](../design/autosave.md): dsys component trees, states, tokens (source of truth) · early sketch, not kept up to date: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) |
 | Related specs | [Workspace layout](./workspace-layout.md) · [Sidebar](./sidebar.md) · [Block editor](./block-editor.md) · [Image upload](./image-upload.md) |
 | Date | 2026-12-20 |
 
