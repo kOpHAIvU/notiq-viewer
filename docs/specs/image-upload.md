@@ -67,7 +67,7 @@ against AWS's published example.
 
 | Rule | Value |
 |---|---|
-| Types | `image/png`, `image/jpeg`, `image/gif`, `image/webp`. **SVG is refused** (can carry script). HEIC is refused with "convert to JPG or PNG" (artboard 2, state 4). |
+| Types | `image/png`, `image/jpeg`, `image/gif`, `image/webp`. **SVG is refused** (can carry script). HEIC is refused with "convert to JPG or PNG" ([design §4](../design/image-upload.md)). |
 | Size | ≤ 10 MB (`UPLOAD_MAX_IMAGE_BYTES`): checked in the browser, in the POST policy, and again in `complete` |
 | Upload URL lifetime | 5 min (`UPLOAD_URL_TTL`) |
 | Rate | 60 uploads per user per hour (error 305 carries `retryAfterSeconds`) |
@@ -107,7 +107,7 @@ A per-block upload store (`blockId → { progress, fileName, size, status, abort
 [Autosave](./autosave.md) saves a still-uploading block as an empty image block, so a document never holds a `blob:`
 URL.
 
-### 8.2 Image block states (artboard 2)
+### 8.2 Image block states ([design §1–4](../design/image-upload.md))
 
 | # | State | UI |
 |---|---|---|
