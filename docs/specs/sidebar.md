@@ -4,7 +4,7 @@
 |---|---|
 | Status | Draft for review |
 | Repos | `notiq-viewer` (this spec: sidebar UI) · backend: [Pages API](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/pages-api.md) in notiq-backend |
-| Design | [`docs/design/sidebar`](../design/sidebar/README.md) · live canvas: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) (artboards 1, 3, 4b) |
+| Design | [`docs/design/sidebar.md`](../design/sidebar.md): dsys component trees, states, tokens (source of truth) · early sketch, not kept up to date: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) |
 | Related specs | [Workspace layout](./workspace-layout.md) · [Block editor](./block-editor.md) · [Autosave](./autosave.md) · [Image upload](./image-upload.md) |
 | Date | 2026-12-20 |
 
