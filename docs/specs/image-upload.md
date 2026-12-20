@@ -4,7 +4,7 @@
 |---|---|
 | Status | Draft for review |
 | Repos | `notiq-viewer` (this spec: upload client, image block) · backend: [Image upload to S3](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/image-upload-s3.md) in notiq-backend |
-| Design | [`docs/design/image-upload`](../design/image-upload/README.md) · live canvas: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) (artboard 2, left) |
+| Design | [`docs/design/image-upload.md`](../design/image-upload.md): dsys component trees, states, tokens (source of truth) · early sketch, not kept up to date: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) |
 | Related specs | [Workspace layout](./workspace-layout.md) (covers, icons) · [Sidebar](./sidebar.md) (delete forever) · [Block editor](./block-editor.md) (image block) · [Autosave](./autosave.md) |
 | Date | 2026-12-20 |
 
