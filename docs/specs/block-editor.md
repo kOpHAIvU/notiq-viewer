@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Repos | `notiq-viewer` (editor), `notiq-backend` (block validation on save) |
+| Repos | `notiq-viewer` (this spec: editor) · backend: [Document validation](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/document-validation.md) in notiq-backend |
 | Design | [`docs/design/block-editor`](../design/block-editor/README.md) · live canvas: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) (artboards 1, 4a) |
 | Related specs | [Workspace layout](./workspace-layout.md) · [Sidebar](./sidebar.md) · [Autosave](./autosave.md) · [Image upload](./image-upload.md) |
 | Date | 2026-12-20 |
@@ -131,18 +131,18 @@ At `< 768` (artboard 4a): no hover handles; a formatting bar sits above the on-s
 into, B, i, image, Done), using `visualViewport` to stay above the keyboard. Long-press a block for its block menu.
 16 px body text so iOS doesn't zoom.
 
-## 8. Document format and validation
+## 8. Document format
 
 The document is BlockNote's `Block[]` JSON: `{ id, type, props, content, children }`. It is what
-[Autosave](./autosave.md) sends as `blocks`. The backend validates before storing:
+[Autosave](./autosave.md) sends as `blocks`. The server validates and sanitises it before storing
+([Document validation](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/document-validation.md) in notiq-backend). What the editor must respect:
 
-- array of objects with those five keys, depth ≤ 20, ≤ 10 000 blocks;
-- `type` in the allow-list of §6 (unknown → `INVALID_DOCUMENT`);
-- any `props.url` must be `notiq-asset://<id>` or `https://…`; anything else (`javascript:`, `data:`, `blob:`) is
-  stripped;
-- link marks: same URL rule.
-
-A `schemaVersion` is stored next to the document so a future BlockNote upgrade can migrate old documents on read.
+- Only the block types in §6; anything else is refused with 221 `INVALID_DOCUMENT`.
+- Image URLs are `notiq-asset://<id>` or `https://…`; links are `https://` or `mailto:`. Anything else is stripped,
+  and the save response reports how many values were removed (`extensions.sanitised`); the editor then reloads the
+  page content so what's on screen matches what's stored.
+- Limits: 20 levels of nesting (222), 10 000 blocks or 1 M characters (223). The editor blocks `Tab` past depth 20
+  and shows the error from [Autosave](./autosave.md) otherwise.
 
 Phase 3 (collaboration): BlockNote's `collaboration` option with a Yjs document per page and a WebSocket provider
 (e.g. Hocuspocus as a sidecar); the JSON snapshot stays as the read model.
@@ -164,7 +164,6 @@ aliases, hints, block menu, placeholders: "Type '/' for commands").
 - Unit: slash item filtering incl. accent-insensitive Vietnamese aliases; `dsysComponents` exports every slot
   BlockNote asks for (fails when a BlockNote upgrade adds one).
 - Component: Markdown shortcuts produce the right block types; block menu actions; editor read-only when trashed.
-- Backend: validation rejects unknown types, strips unsafe URLs, enforces depth/size.
 - Manual: paste from Notion and Google Docs; keyboard-only editing; VoiceOver reads the slash menu; 375 px.
 
 ## 12. Acceptance criteria
