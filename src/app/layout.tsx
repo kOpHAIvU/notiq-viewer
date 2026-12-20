@@ -6,8 +6,8 @@ import { AppProviders } from '~/providers/AppProviders';
 
 import './globals.css';
 
+// No title here: each route sets its own. Next's would win over the <title> PageView renders for the open page.
 export const metadata: Metadata = {
-  title: 'Notiq',
   description: 'Notiq: sign in to your account.',
   icons: { icon: '/favicon.ico', apple: '/logo192.png' },
   manifest: '/manifest.json',
