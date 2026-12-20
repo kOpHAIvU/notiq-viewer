@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | Draft for review |
-| Repos | `notiq-viewer` (autosave hook, local drafts, save status), `notiq-backend` (`page_contents` table, `savePageContent`) |
+| Repos | `notiq-viewer` (this spec: autosave hook, local drafts, save status) · backend: [Page content save](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/page-content-save.md) in notiq-backend |
 | Design | [`docs/design/autosave`](../design/autosave/README.md) · live canvas: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) (artboard 2, right panel) |
 | Related specs | [Workspace layout](./workspace-layout.md) · [Sidebar](./sidebar.md) · [Block editor](./block-editor.md) · [Image upload](./image-upload.md) |
 | Date | 2026-12-20 |
@@ -26,7 +26,7 @@ away someone's text.
 
 - Merging concurrent edits (phase 3, Yjs). v1 detects the conflict and lets the user choose.
 - Page history / restore an old version (data model leaves room: phase 2).
-- Saving titles, icons and covers: they're single fields and use `updatePage` (§7), not the document save.
+- Saving titles, icons and covers: they're single fields and use `updatePage` (§6, Metadata), not the document save.
 
 ## 4. User stories
 
@@ -34,49 +34,29 @@ away someone's text.
 - As a user on a train, I want to keep typing offline and have it sync when I'm back.
 - As a user who opened the same page in two tabs, I want to be told instead of losing one tab's edits.
 
-## 5. Data model (DynamoDB)
+## 5. Backend contract
 
-**Table `page_contents`**, one item per page, separate from `pages` (see [Sidebar](./sidebar.md) §7) so listing the
-tree never reads documents and a rename never conflicts with a body edit:
-
-| Attribute | Type | Notes |
-|---|---|---|
-| `pageId` (PK) | S | |
-| `ownerId` | S | checked on every read/write |
-| `version` | N | 0 on create, +1 per accepted save |
-| `blocks` | B | BlockNote `Block[]` JSON, gzip-compressed |
-| `schemaVersion` | N | document format version (see [Block editor](./block-editor.md) §8) |
-| `updatedAt` | S | ISO-8601; also copied to `pages.updatedAt` |
-
-DynamoDB caps an item at 400 KB. Compressed block JSON for a long text page is typically 20–60 KB, so v1 rejects
-saves above **350 KB compressed** with `PAGE_TOO_LARGE` ("This page is too long to save. Split it into sub-pages.").
-Images are never inline: blocks reference asset ids ([Image upload](./image-upload.md)). If real pages reach the cap,
-phase 2 moves `blocks` to S3 (`docs/{pageId}/{version}.json.gz`) and keeps only the pointer here, which also gives
-page history.
-
-## 6. API
+Storage and the save mutation are specified in notiq-backend:
+[Page content save](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/page-content-save.md). What the client relies on:
 
 ```graphql
-type PageContent { version: Int!, blocks: JSON!, updatedAt: String! }
-
-extend type Page { content: PageContent! }   # only resolved when asked for
-
-extend type Mutation {
-  savePageContent(id: ID!, expectedVersion: Int!, blocks: JSON!): SaveResult!
-}
-
-type SaveResult { version: Int!, updatedAt: String! }
+query  { page(id: $id) { content { version blocks updatedAt } } }
+mutation { savePageContent(id: $id, expectedVersion: $v, blocks: $blocks) { version updatedAt } }
 ```
 
-- `JSON` is a custom scalar (`graphql-java-extended-scalars`).
-- Server: validate `blocks` ([Block editor](./block-editor.md) §8), compress, then `UpdateItem` with
-  `ConditionExpression: version = :expected AND ownerId = :me`, setting `version = :expected + 1`.
-  Condition fails → read the item: missing/other owner → `PAGE_NOT_FOUND`, else `PAGE_VERSION_CONFLICT`.
-- Page in Trash → `PAGE_IN_TRASH`. Over the cap → `PAGE_TOO_LARGE`.
-- Rate limit: saves share the user's GraphQL bucket (`RateLimitingFilter`); one save per page per 500 ms at most is
-  expected from a well-behaved client.
+| Response | Client does |
+|---|---|
+| `{ version }` | store it as the new `expectedVersion`, delete the IndexedDB draft for that version |
+| 211 `PAGE_VERSION_CONFLICT` (`currentVersion`) | if `currentVersion == lastSent + 1`, treat as saved (lost response); else conflict dialog (§7) |
+| 212 `PAGE_TOO_LARGE` (`limitBytes`) | "too large" alert, pause autosave |
+| 213 `SAVE_RATE_LIMITED` | wait 1 s and resend (should never happen with the debounce) |
+| 201 / 202 | page gone or trashed: reload the page view |
+| 221–223 | document refused by validation: "Couldn't save" + report; see [Block editor](./block-editor.md) §8 |
 
-## 7. Client: `usePageAutosave(pageId)`
+The document is stored gzip-compressed with a 350 KB cap, separate from page metadata; titles and icons use
+`updatePage` ([Sidebar](./sidebar.md) §7).
+
+## 6. Client: `usePageAutosave(pageId)`
 
 The editor calls only `schedule(blocks)`; the hook owns everything else.
 
@@ -90,7 +70,7 @@ The editor calls only `schedule(blocks)`; the hook owns everything else.
 | Offline | network error or `navigator.onLine === false` → status Offline, keep the draft, retry on the `online` event, then backoff 2 s, 5 s, 15 s, 30 s (cap) |
 | Server error | 5xx / unknown: retry twice with backoff, then "Couldn't save · Retry"; the draft stays |
 | Leaving | on route change and `visibilitychange → hidden`: flush now (skip the debounce) with `fetch(…, { keepalive: true })` and the auth header, so the request outlives the tab. `beforeunload` prompt only while a save is pending or failed |
-| Conflict | `PAGE_VERSION_CONFLICT`: stop autosaving this page, keep the draft, show the conflict dialog (§8) |
+| Conflict | `PAGE_VERSION_CONFLICT`: stop autosaving this page, keep the draft, show the conflict dialog (§7) |
 | Other tabs | after each confirmed save, post `{ pageId, version }` on `BroadcastChannel('notiq-pages')`; a tab with the same page open and a lower version shows the conflict dialog at once if it has unsaved edits, or silently reloads the content if it has none |
 
 Images still uploading are saved as empty image blocks until their upload completes, so a stored document never
@@ -99,7 +79,7 @@ holds a `blob:` URL.
 **Metadata** (title, icon, cover, favorite, full width): `updatePage`, last write wins. Title debounced 500 ms; the
 others save immediately. Same offline queue (persisted in IndexedDB) and retry rules.
 
-## 8. Save status and dialogs
+## 7. Save status and dialogs
 
 Header, right side (artboard 2), `role="status"` `aria-live="polite"`, never moves the layout:
 
@@ -119,23 +99,22 @@ chosen.
 **Too large** (`PAGE_TOO_LARGE`): `Alert variant="destructive"` above the editor; autosave pauses until the document
 shrinks below the cap.
 
-## 9. i18n
+## 8. i18n
 
 `page.save.*` (four states, retry, restored toast), `page.conflict.*`, `errors.page.tooLarge` in both files. The
 Offline text is the longest in Vietnamese: check it at 768 px.
 
-## 10. Testing
+## 9. Testing
 
 - Unit (`usePageAutosave`, Vitest fake timers + mocked Apollo + `fake-indexeddb`): debounce, max wait, single flight
   with coalescing, offline retry schedule, conflict stops saving, draft restore with equal / older `baseVersion`,
   flush on `visibilitychange`, BroadcastChannel handling.
 - Component: status text and colour per state; conflict dialog actions; `beforeunload` only while pending.
-- Backend: conditional write accepts `expected` and rejects stale; ownership; trash; size cap; validation failures
   never bump `version`. Testcontainers LocalStack.
 - Manual: two tabs, one page → conflict dialog; DevTools offline → type → online → Saved; close the tab within the
   debounce window → reopen → text there; slow 3G → Saving… appears, typing stays smooth.
 
-## 11. Acceptance criteria
+## 10. Acceptance criteria
 
 - [ ] Typing then waiting 1 s shows "Saved"; a reload shows the text.
 - [ ] Killing the network shows "Offline"; typing continues; reconnecting saves without user action.
@@ -144,6 +123,6 @@ Offline text is the longest in Vietnamese: check it at 768 px.
 - [ ] A save never blocks input (no frame over 50 ms on a 2 000-block page while saving).
 - [ ] A rejected save never increments the stored version.
 
-## 12. Open questions
+## 11. Open questions
 
 1. Keep the last N versions for "page history" from day one (cheap if stored in S3), or wait for phase 2?
