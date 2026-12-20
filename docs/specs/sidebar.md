@@ -36,7 +36,7 @@ create the next one, and reorganise them as their notes grow, without losing any
 
 ## 5. Structure
 
-Top to bottom (artboard 1):
+Top to bottom ([design §1](../design/sidebar.md)):
 
 | Section | dsys | Content |
 |---|---|---|
@@ -70,7 +70,7 @@ The tree uses `role="tree"` / `treeitem` with `aria-level`, `aria-expanded`, `ar
 
 ### 6.3 Row menu
 
-`DropdownMenu` from "…", same items as a `ContextMenu` on right-click / long-press (artboard 3, A):
+`DropdownMenu` from "…", same items as a `ContextMenu` on right-click / long-press ([design §2.1](../design/sidebar.md)):
 
 | Item | Shortcut | Does |
 |---|---|---|
@@ -106,18 +106,18 @@ parent's children in one batch.
 - Move to trash trashes the page and all descendants (`trashedAt`, `trashedRootId`), shows a toast "Moved to Trash"
   with **Undo** for 10 s, and if the open page was trashed, navigates to its parent, else the previous sibling,
   else `/`. No confirm dialog: it's undoable.
-- Trash (`Popover` from the footer, artboard 3, C): filter `Input`, rows with title and "Parent · deleted <when>",
+- Trash (`Popover` from the footer, [design §4](../design/sidebar.md)): filter `Input`, rows with title and "Parent · deleted <when>",
   **Restore** and **Delete** per row, footer "Pages in Trash are deleted forever after 30 days."
 - Restore puts the subtree back under its old parent; if the parent is gone or trashed, at the top level, with a toast
   saying so.
 - Delete forever: `AlertDialog` "Delete '<title>' forever? This deletes it, its sub-pages and their images. You can't
   undo this." → destructive button. Images are removed as in [Image upload](./image-upload.md) §Deleting.
-- Opening a trashed page (link, history): read-only editor with a banner (artboard 3, C2) "This page is in Trash."
+- Opening a trashed page (link, history): read-only editor with a banner ([design §5](../design/sidebar.md)) "This page is in Trash."
   **Restore page** / **Delete forever**.
 
 ### 6.7 Search (`⌘K`)
 
-`CommandDialog` (artboard 3, B):
+`CommandDialog` ([design §3](../design/sidebar.md)):
 
 - Empty query: "Recent" (last 8 opened, `recentPages`).
 - Typing: debounced 150 ms, `searchPages(query)`; results show icon, title with the match in bold, breadcrumb path
@@ -128,7 +128,7 @@ parent's children in one batch.
 
 ### 6.8 Mobile
 
-Below 768 px the sidebar is a `Sheet` (artboard 4b): rows 44 px tall, row actions open from a long-press menu
+Below 768 px the sidebar is a `Sheet` ([design §6](../design/sidebar.md)): rows 48 px tall, row actions open from a long-press menu
 instead of hover buttons, drag handles appear only after "Reorder" is chosen from that menu.
 
 ## 7. Backend contract
