@@ -4,7 +4,7 @@
 |---|---|
 | Status | Draft for review |
 | Repos | `notiq-viewer` (this spec: editor) · backend: [Document validation](https://github.com/kOpHAIvU/notiq-backend/blob/production/docs/specs/document-validation.md) in notiq-backend |
-| Design | [`docs/design/block-editor`](../design/block-editor/README.md) · live canvas: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) (artboards 1, 4a) |
+| Design | [`docs/design/block-editor.md`](../design/block-editor.md): dsys component trees, states, tokens (source of truth) · early sketch, not kept up to date: [Notiq workspace & editor wireframe](https://claude.ai/artifact/6baLGa3ZsFDEZq8YZnvbw6) |
 | Related specs | [Workspace layout](./workspace-layout.md) · [Sidebar](./sidebar.md) · [Autosave](./autosave.md) · [Image upload](./image-upload.md) |
 | Date | 2026-12-20 |
 
