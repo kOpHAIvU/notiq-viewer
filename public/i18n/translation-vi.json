@@ -482,5 +482,105 @@
       "notTrashed": "Trang này không còn trong thùng rác.",
       "invalidPosition": "Thứ tự trang đã thay đổi. Hãy tải lại rồi thử lại."
     }
+  },
+  "editor": {
+    "placeholder": "Gõ '/' để chọn khối",
+    "addBlock": "Thêm khối",
+    "dragHandle": "Menu khối, kéo để di chuyển",
+    "codeLanguage": "Ngôn ngữ mã",
+    "done": "Xong",
+    "block": {
+      "delete": "Xóa",
+      "duplicate": "Nhân bản",
+      "turnInto": "Chuyển thành",
+      "color": "Màu",
+      "copyLink": "Sao chép liên kết đến khối",
+      "copyFailed": "Không sao chép được liên kết"
+    },
+    "slash": {
+      "label": "Các khối",
+      "groups": {
+        "basic": "Cơ bản",
+        "lists": "Danh sách",
+        "media": "Đa phương tiện",
+        "advanced": "Nâng cao"
+      },
+      "text": "Văn bản",
+      "textHint": "Đoạn văn thường",
+      "textAliases": "text, p, paragraph, van ban",
+      "h1": "Tiêu đề 1",
+      "h1Hint": "Tiêu đề phần lớn",
+      "h1Aliases": "h1, heading, tieu de",
+      "h2": "Tiêu đề 2",
+      "h2Hint": "Tiêu đề phần vừa",
+      "h2Aliases": "h2, heading, tieu de",
+      "h3": "Tiêu đề 3",
+      "h3Hint": "Tiêu đề phần nhỏ",
+      "h3Aliases": "h3, heading, tieu de",
+      "quote": "Trích dẫn",
+      "quoteHint": "Tách riêng một câu trích",
+      "quoteAliases": "quote, blockquote, trich dan",
+      "divider": "Đường kẻ",
+      "dividerHint": "Đường phân cách các phần",
+      "dividerAliases": "divider, hr, line, duong ke",
+      "bullet": "Danh sách dấu đầu dòng",
+      "bulletHint": "Danh sách đơn giản",
+      "bulletAliases": "bullet, ul, list, danh sach",
+      "number": "Danh sách số",
+      "numberHint": "Danh sách có thứ tự",
+      "numberAliases": "number, ol, list, danh sach so",
+      "todo": "Việc cần làm",
+      "todoHint": "Đánh dấu các việc đã xong",
+      "todoAliases": "todo, check, task, viec can lam",
+      "toggle": "Danh sách thu gọn",
+      "toggleHint": "Ẩn chi tiết bên trong",
+      "toggleAliases": "toggle, collapse, thu gon",
+      "image": "Hình ảnh",
+      "imageHint": "Tải ảnh lên",
+      "imageAliases": "image, img, picture, photo, anh, hinh",
+      "code": "Mã",
+      "codeHint": "Một khối mã",
+      "codeAliases": "code, codeblock, ma",
+      "callout": "Ghi chú",
+      "calloutHint": "Làm nổi bật một lưu ý",
+      "calloutAliases": "callout, note, ghi chu",
+      "table": "Bảng",
+      "tableHint": "Hàng và cột",
+      "tableAliases": "table, grid, bang",
+      "noMatch": "Không có khối phù hợp",
+      "filterHint": "Gõ để lọc"
+    },
+    "format": {
+      "label": "Định dạng văn bản",
+      "bold": "Đậm",
+      "italic": "Nghiêng",
+      "underline": "Gạch chân",
+      "strike": "Gạch ngang",
+      "code": "Mã",
+      "link": "Liên kết",
+      "color": "Màu"
+    },
+    "color": {
+      "textColor": "Màu chữ",
+      "backgroundColor": "Màu nền",
+      "default": "Mặc định",
+      "gray": "Xám",
+      "blue": "Xanh dương",
+      "green": "Xanh lá",
+      "orange": "Cam",
+      "purple": "Tím",
+      "pink": "Hồng"
+    },
+    "link": {
+      "url": "Địa chỉ liên kết",
+      "apply": "Áp dụng",
+      "remove": "Gỡ",
+      "edit": "Sửa liên kết",
+      "invalid": "Nhập địa chỉ web (https://) hoặc địa chỉ email."
+    },
+    "image": {
+      "upload": "Tải ảnh lên",
+      "uploading": "Đang tải lên…"
+    }
   }
 }

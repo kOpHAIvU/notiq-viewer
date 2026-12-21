@@ -482,5 +482,105 @@
       "notTrashed": "This page isn't in Trash anymore.",
       "invalidPosition": "The page order changed. Reload and try again."
     }
+  },
+  "editor": {
+    "placeholder": "Type '/' for commands",
+    "addBlock": "Add a block",
+    "dragHandle": "Block menu, drag to move",
+    "codeLanguage": "Code language",
+    "done": "Done",
+    "block": {
+      "delete": "Delete",
+      "duplicate": "Duplicate",
+      "turnInto": "Turn into",
+      "color": "Color",
+      "copyLink": "Copy link to block",
+      "copyFailed": "Couldn't copy the link"
+    },
+    "slash": {
+      "label": "Blocks",
+      "groups": {
+        "basic": "Basic",
+        "lists": "Lists",
+        "media": "Media",
+        "advanced": "Advanced"
+      },
+      "text": "Text",
+      "textHint": "Plain text",
+      "textAliases": "text, p, paragraph, van ban",
+      "h1": "Heading 1",
+      "h1Hint": "Large section title",
+      "h1Aliases": "h1, heading, title, tieu de",
+      "h2": "Heading 2",
+      "h2Hint": "Medium section title",
+      "h2Aliases": "h2, heading, title, tieu de",
+      "h3": "Heading 3",
+      "h3Hint": "Small section title",
+      "h3Aliases": "h3, heading, title, tieu de",
+      "quote": "Quote",
+      "quoteHint": "Set a quotation apart",
+      "quoteAliases": "quote, blockquote, trich dan",
+      "divider": "Divider",
+      "dividerHint": "A line between sections",
+      "dividerAliases": "divider, hr, line, duong ke",
+      "bullet": "Bulleted list",
+      "bulletHint": "A simple list",
+      "bulletAliases": "bullet, ul, list, danh sach",
+      "number": "Numbered list",
+      "numberHint": "A list in order",
+      "numberAliases": "number, ol, list, danh sach so",
+      "todo": "To-do list",
+      "todoHint": "Tasks to tick off",
+      "todoAliases": "todo, check, task, viec can lam",
+      "toggle": "Toggle list",
+      "toggleHint": "Hide details inside",
+      "toggleAliases": "toggle, collapse, thu gon",
+      "image": "Image",
+      "imageHint": "Upload a picture",
+      "imageAliases": "image, img, picture, photo, anh, hinh",
+      "code": "Code",
+      "codeHint": "A block of code",
+      "codeAliases": "code, codeblock, ma",
+      "callout": "Callout",
+      "calloutHint": "Make a note stand out",
+      "calloutAliases": "callout, note, ghi chu",
+      "table": "Table",
+      "tableHint": "Rows and columns",
+      "tableAliases": "table, grid, bang",
+      "noMatch": "No matching blocks",
+      "filterHint": "Type to filter"
+    },
+    "format": {
+      "label": "Text formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strike": "Strikethrough",
+      "code": "Code",
+      "link": "Link",
+      "color": "Color"
+    },
+    "color": {
+      "textColor": "Text color",
+      "backgroundColor": "Background color",
+      "default": "Default",
+      "gray": "Gray",
+      "blue": "Blue",
+      "green": "Green",
+      "orange": "Orange",
+      "purple": "Purple",
+      "pink": "Pink"
+    },
+    "link": {
+      "url": "Link address",
+      "apply": "Apply",
+      "remove": "Remove",
+      "edit": "Edit link",
+      "invalid": "Enter a web address (https://) or an email address."
+    },
+    "image": {
+      "upload": "Upload an image",
+      "uploading": "Uploading…"
+    }
   }
 }

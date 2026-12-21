@@ -1,6 +1,7 @@
 import { cn } from '@vulh/dsys';
 import { useEffect, useRef, useState } from 'react';
 
+import { Editor, type EditorHandle } from '~/components/Editor';
 import { MovePageDialog } from '~/components/MovePageDialog';
 import { WorkspaceHeader } from '~/components/WorkspaceHeader';
 import { PAGE_SHORTCUTS } from '~/constants/pageShortcuts';
@@ -26,12 +27,13 @@ interface PageContentProps {
 
 /** One open page. Keyed by page id, so nothing carries over to the next page. */
 export function PageContent({ page, onReload }: PageContentProps) {
-  const bodyRef = useRef<HTMLDivElement>(null);
+  const editorRef = useRef<EditorHandle>(null);
   const [moveOpen, setMoveOpen] = useState(false);
   const { status, save, flush } = usePageSaver(page.id, onReload);
   const actions = usePageActions(flush);
   const readOnly = Boolean(page.trashedAt);
-  const columnClass = cn('mx-auto w-full px-5 md:px-6', !page.fullWidth && 'max-w-[720px]');
+  // 56 px at the sides: room for the editor's ＋ and ⠿ beside a block. The text is as wide as in the design.
+  const columnClass = cn('mx-auto w-full px-5 md:px-14', !page.fullWidth && 'max-w-[720px] md:max-w-[784px]');
 
   useEffect(() => {
     if (readOnly) return;
@@ -87,16 +89,12 @@ export function PageContent({ page, onReload }: PageContentProps) {
           readOnly={readOnly}
           onChange={(title) => save({ title }, TITLE_SAVE_DELAY)}
           onBlur={flush}
-          onLeave={() => bodyRef.current?.focus()}
+          onLeave={() => editorRef.current?.focusStart()}
         />
       </PageTop>
-      {/* The block editor goes here (docs/specs/block-editor.md). Until then it only takes focus from the title. */}
-      <div
-        ref={bodyRef}
-        tabIndex={-1}
-        data-testid="page-body"
-        className={cn(columnClass, 'flex-1 pb-24 outline-none')}
-      />
+      <div className={cn(columnClass, 'flex-1')}>
+        <Editor handleRef={editorRef} pageId={page.id} title={page.title} readOnly={readOnly} />
+      </div>
       <MovePageDialog page={page} open={moveOpen} onOpenChange={setMoveOpen} />
     </>
   );

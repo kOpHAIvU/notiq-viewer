@@ -21,6 +21,18 @@ globalThis.matchMedia ??= (query) =>
     removeEventListener: () => {},
   }) as unknown as MediaQueryList;
 
+// Nor does it lay text out. ProseMirror (the page editor) asks where the cursor is.
+const layoutStubs: [object, string, () => unknown][] = [
+  [Range.prototype, 'getClientRects', () => []],
+  [Range.prototype, 'getBoundingClientRect', () => new DOMRect()],
+  [Document.prototype, 'elementFromPoint', () => null],
+  [Element.prototype, 'scrollIntoView', () => undefined],
+  [Element.prototype, 'hasPointerCapture', () => false],
+];
+layoutStubs.forEach(([target, name, value]) => {
+  if (!(name in target)) Object.defineProperty(target, name, { value, configurable: true, writable: true });
+});
+
 vi.mock('next/navigation', () => ({
   useRouter: () => mockRouter,
   usePathname: () => mockLocation.pathname,
