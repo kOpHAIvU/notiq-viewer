@@ -5,10 +5,12 @@ import { SidebarProvider, Toaster } from '@vulh/dsys';
 
 import { ROUTERS } from '~/constants/routers';
 import { client } from '~/services/apollo/client';
+import { clearPageStore, writeChanges, writeDraft } from '~/services/pageStore';
 import { GraphqlFailure, type GraphqlHandler, makePage, mockGraphql } from '~/test/graphql';
 import { mockLocation, mockRouter } from '~/test/navigation';
 import { renderWithProviders } from '~/test/renderWithProviders';
 import { getLastPageId } from '~/utils/lastPage';
+import { dropUnsaved } from '~/utils/unsavedChanges';
 
 import PageView from './PageView';
 
@@ -17,6 +19,7 @@ const UPDATED = { __typename: 'Page', id: 'p1', updatedAt: '2026-12-20T11:00:00Z
 const renderPage = (fields: Record<string, unknown> = {}, handlers: Record<string, GraphqlHandler> = {}) => {
   const requests = mockGraphql({
     page: () => ({ page: makePage(fields) }),
+    pageContent: () => ({ page: { id: 'p1', content: null } }),
     markPageOpened: () => ({ markPageOpened: true }),
     updatePage: () => ({ updatePage: UPDATED }),
     ...handlers,
@@ -47,6 +50,8 @@ const typeTitle = (title: HTMLElement, text: string) => {
 describe('PageView', () => {
   beforeEach(async () => {
     localStorage.clear();
+    dropUnsaved();
+    await clearPageStore();
     await client.clearStore();
   });
 
@@ -175,5 +180,101 @@ describe('PageView', () => {
     fireEvent.click(retry);
 
     expect(await findTitle()).toHaveTextContent('Roadmap');
+  });
+
+  describe('body', () => {
+    const paragraph = (content: string) => ({ id: 'b1', type: 'paragraph' as const, content });
+    const makeBody = (content: string, version = 3) => ({
+      page: { id: 'p1', content: { version, blocks: [paragraph(content)] } },
+    });
+
+    it("shows no editor when the body can't be loaded, so nothing is saved over it", async () => {
+      let online = false;
+      const { requests } = renderPage(
+        {},
+        {
+          pageContent: () => {
+            if (!online) throw new TypeError('Failed to fetch');
+            return makeBody('Stored');
+          },
+        },
+      );
+      const retry = await screen.findByRole('button', { name: 'workspace.loadError.retry' });
+      expect(screen.queryByRole('textbox', { name: 'Roadmap' })).not.toBeInTheDocument();
+
+      online = true;
+      fireEvent.click(retry);
+
+      expect(await screen.findByText('Stored')).toBeInTheDocument();
+      expect(requests.map(({ name }) => name)).not.toContain('savePageContent');
+    });
+
+    it('restores a draft, saves it, and warns before leaving only until then', async () => {
+      await writeDraft('p1', { blocks: [paragraph('Draft')], baseVersion: 3, savedAt: 0 });
+      let online = false;
+      renderPage(
+        {},
+        {
+          pageContent: () => makeBody('Stored'),
+          savePageContent: () => {
+            if (!online) throw new TypeError('Failed to fetch');
+            return { savePageContent: { version: 4, updatedAt: '' } };
+          },
+        },
+      );
+      const isWarned = () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }));
+
+      expect(await screen.findByText('Draft')).toBeInTheDocument();
+      expect(await screen.findByText('page.save.restored')).toBeInTheDocument();
+      await waitFor(() => expect(getSaveStatus()).toHaveTextContent('page.save.offline'));
+      expect(isWarned()).toBe(true);
+
+      online = true;
+      window.dispatchEvent(new Event('online'));
+      await waitFor(() => expect(getSaveStatus()).toHaveTextContent('page.save.saved'));
+      expect(isWarned()).toBe(false);
+    });
+
+    it('makes the user choose on a conflict: copy keeps the dialog, Reload shows the new version', async () => {
+      await writeDraft('p1', { blocks: [paragraph('Mine')], baseVersion: 2, savedAt: 0 });
+      renderPage({}, { pageContent: () => makeBody('Theirs') });
+      const user = userEvent.setup();
+      const dialog = await screen.findByRole('alertdialog', { name: 'page.conflict.title' });
+      const reload = within(dialog).getByRole('button', { name: 'page.conflict.reload' });
+      expect(reload).toHaveFocus();
+      await screen.findByText('Mine');
+
+      await user.keyboard('{Escape}');
+      await user.click(within(dialog).getByRole('button', { name: 'page.conflict.copy' }));
+      expect((await navigator.clipboard.readText()).trim()).toBe('Mine');
+      expect(dialog).toBeInTheDocument();
+
+      await user.click(reload);
+      expect(await screen.findByText('Theirs')).toBeInTheDocument();
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+      expect(screen.queryByText('Mine')).not.toBeInTheDocument();
+    });
+
+    it('says when the page is too large', async () => {
+      await writeDraft('p1', { blocks: [paragraph('Long')], baseVersion: 3, savedAt: 0 });
+      renderPage(
+        {},
+        {
+          pageContent: () => makeBody('Stored'),
+          savePageContent: () => {
+            throw new GraphqlFailure(212, { limitBytes: 1 });
+          },
+        },
+      );
+      expect(await screen.findByText('page.save.tooLargeTitle')).toBeInTheDocument();
+      expect(getSaveStatus()).toHaveTextContent('page.save.error');
+    });
+  });
+
+  it("sends a title that couldn't be sent last time", async () => {
+    await writeChanges('p1', { title: 'Offline title' });
+    const { saved } = renderPage();
+    await waitFor(() => expect(saved()).toEqual([{ title: 'Offline title' }]));
+    expect(await findTitle()).toHaveTextContent('Offline title');
   });
 });

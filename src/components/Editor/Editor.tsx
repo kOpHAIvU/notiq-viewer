@@ -49,6 +49,8 @@ import { useLongPress } from './useLongPress';
 export interface EditorHandle {
   /** Puts the cursor in the first block. */
   focusStart: () => void;
+  /** The document as Markdown. Loses what Markdown can't say, such as colors. */
+  toMarkdown: () => string;
 }
 
 export interface EditorProps {
@@ -56,7 +58,7 @@ export interface EditorProps {
   /** The page's title, which names the text box for screen readers. */
   title: string;
   readOnly: boolean;
-  /** Read once. An empty page starts with one empty paragraph. */
+  /** Read once: give the editor another `key` to show another document. An empty page starts with one empty paragraph. */
   initialBlocks?: EditorPartialBlock[];
   /** Called with the whole document after every change. */
   onChange?: (blocks: EditorBlock[]) => void;
@@ -116,6 +118,7 @@ function EditorView({ pageId, title, readOnly, initialBlocks, onChange, handleRe
       editor.focus();
       editor.setTextCursorPosition(editor.document[0], 'start');
     },
+    toMarkdown: () => editor.blocksToMarkdownLossy(),
   }));
   useEffect(() => {
     const { domElement } = editor;

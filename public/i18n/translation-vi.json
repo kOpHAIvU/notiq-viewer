@@ -410,9 +410,22 @@
     "save": {
       "saved": "Đã lưu",
       "saving": "Đang lưu…",
-      "offline": "Ngoại tuyến · sẽ lưu khi có mạng",
+      "offline": "Ngoại tuyến · thay đổi được giữ trên thiết bị này",
       "error": "Không lưu được",
-      "retry": "Thử lại"
+      "retry": "Thử lại",
+      "restored": "Đã khôi phục thay đổi chưa lưu",
+      "sanitised": "Một số nội dung không được hỗ trợ và đã bị xóa",
+      "tooLargeTitle": "Trang này quá lớn nên không lưu được",
+      "tooLargeBody": "Thay đổi mới nhất chỉ có trên thiết bị này. Hãy xóa bớt nội dung hoặc chuyển sang trang khác để tiếp tục lưu."
+    },
+    "conflict": {
+      "title": "Trang này đã thay đổi ở tab hoặc thiết bị khác",
+      "body": "Các chỉnh sửa gần nhất của bạn chưa được lưu. Hãy sao chép nội dung nếu muốn giữ lại, rồi tải lại để xem phiên bản mới nhất.",
+      "copy": "Sao chép nội dung của tôi",
+      "copied": "Đã sao chép",
+      "copyError": "Không sao chép được nội dung",
+      "reload": "Tải lại trang",
+      "reloadError": "Không tải lại được trang"
     }
   },
   "editor": {
@@ -606,7 +619,13 @@
       "invalidMove": "Không thể chuyển trang vào chính nó.",
       "titleTooLong": "Tiêu đề dài tối đa 200 ký tự.",
       "notTrashed": "Trang này không còn trong thùng rác.",
-      "invalidPosition": "Thứ tự trang đã thay đổi. Hãy tải lại rồi thử lại."
+      "invalidPosition": "Thứ tự trang đã thay đổi. Hãy tải lại rồi thử lại.",
+      "versionConflict": "Trang này đã thay đổi ở tab hoặc thiết bị khác.",
+      "tooLarge": "Trang này quá lớn nên không lưu được.",
+      "rateLimited": "Lưu quá nhiều lần cùng lúc. Hãy đợi một lát rồi thử lại.",
+      "invalidDocument": "Trang này có nội dung không lưu được.",
+      "tooDeep": "Các khối chỉ có thể lồng tối đa 20 cấp.",
+      "tooLong": "Một trang có tối đa 10.000 khối hoặc 1 triệu ký tự."
     }
   }
 }

@@ -1,14 +1,19 @@
 import { ApolloError } from '@apollo/client';
+import { GraphQLError } from 'graphql';
 
 import { createPageSaver } from './pageSaver';
 
-const refused = new ApolloError({ errorMessage: 'refused' });
+const refused = new ApolloError({ graphQLErrors: [new GraphQLError('refused', { extensions: { code: 204 } })] });
 const unreachable = new ApolloError({ networkError: new TypeError('Failed to fetch') });
 
 const setup = () => {
   const save = vi.fn<(changes: object) => Promise<void>>().mockResolvedValue();
   const onStatus = vi.fn();
-  return { save, onStatus, saver: createPageSaver({ save, onStatus }) };
+  return {
+    save,
+    onStatus,
+    saver: createPageSaver<object>({ save, onStatus, merge: (older, newer) => ({ ...older, ...newer }) }),
+  };
 };
 
 describe('createPageSaver', () => {
@@ -71,6 +76,31 @@ describe('createPageSaver', () => {
     expect(save).toHaveBeenLastCalledWith({ title: 'b', isFavorite: true });
     expect(save).toHaveBeenCalledTimes(3);
     expect(onStatus).toHaveBeenLastCalledWith('saved');
+  });
+
+  it('tries twice more when the server had a problem, then waits for Retry', async () => {
+    const { save, onStatus, saver } = setup();
+    save.mockRejectedValue(new ApolloError({ errorMessage: 'Internal error' }));
+
+    saver.schedule({ title: 'a' });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(onStatus).toHaveBeenLastCalledWith('saving');
+    await vi.advanceTimersByTimeAsync(60_000);
+
+    expect(save).toHaveBeenCalledTimes(3);
+    expect(onStatus).toHaveBeenLastCalledWith('error');
+    expect(saver.isDirty()).toBe(true);
+  });
+
+  it('sends nothing more once stopped', async () => {
+    const { save, saver } = setup();
+    save.mockRejectedValue(unreachable);
+    saver.schedule({ title: 'a' });
+    await vi.advanceTimersByTimeAsync(0);
+    saver.stop();
+    saver.schedule({ title: 'b' });
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(save).toHaveBeenCalledTimes(1);
   });
 
   it('waits for Retry when the server refused', async () => {
