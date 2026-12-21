@@ -1,18 +1,6 @@
-import {
-  Alert,
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-  AlertTitle,
-  Button,
-} from '@vulh/dsys';
+import { Alert, AlertTitle, Button } from '@vulh/dsys';
 
+import { DeleteForeverDialog } from '~/components/DeleteForeverDialog';
 import { useTranslation } from '~/hooks/useTranslation';
 
 interface TrashBannerProps {
@@ -31,27 +19,11 @@ export function TrashBanner({ title, onRestore, onDeleteForever }: TrashBannerPr
         <Button variant="outline" size="sm" className="text-foreground max-md:h-11" onClick={onRestore}>
           {t('trash.restorePage')}
         </Button>
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="destructive" size="sm" className="max-md:h-11">
-              {t('trash.deleteForever')}
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>
-                {t('trash.confirmTitle', { title: title || t('page.title.untitled') })}
-              </AlertDialogTitle>
-              <AlertDialogDescription>{t('trash.confirmBody')}</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{t('trash.cancel')}</AlertDialogCancel>
-              <AlertDialogAction variant="destructive" onClick={onDeleteForever}>
-                {t('trash.deleteForever')}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <DeleteForeverDialog title={title} onConfirm={onDeleteForever}>
+          <Button variant="destructive" size="sm" className="max-md:h-11">
+            {t('trash.deleteForever')}
+          </Button>
+        </DeleteForeverDialog>
       </div>
     </Alert>
   );

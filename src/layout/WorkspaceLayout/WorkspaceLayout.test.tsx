@@ -1,3 +1,4 @@
+import { ApolloProvider } from '@apollo/client';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Cookies from 'js-cookie';
@@ -20,20 +21,27 @@ const alice = {
   createdAt: null,
 };
 
+const renderLayout = () =>
+  renderWithProviders(
+    <ApolloProvider client={client}>
+      <WorkspaceLayout>content</WorkspaceLayout>
+    </ApolloProvider>,
+  );
+
 describe('WorkspaceLayout', () => {
   beforeEach(() => client.clearStore());
   afterEach(() => Cookies.remove(AUTH_TOKEN_COOKIE));
 
   it('sends a signed-out visitor to sign in, and back to the page afterwards', () => {
     mockLocation.pathname = '/p/p1';
-    renderWithProviders(<WorkspaceLayout>content</WorkspaceLayout>);
+    renderLayout();
 
     expect(mockRouter.replace).toHaveBeenCalledWith('/auth/signin?next=%2Fp%2Fp1');
     expect(screen.queryByText('content')).not.toBeInTheDocument();
   });
 
   it('shows the guest page at / when signed out', () => {
-    renderWithProviders(<WorkspaceLayout>content</WorkspaceLayout>);
+    renderLayout();
 
     expect(screen.getByText('content')).toBeInTheDocument();
     expect(mockRouter.replace).not.toHaveBeenCalled();
@@ -42,7 +50,7 @@ describe('WorkspaceLayout', () => {
   it('shows the shell, loads the user, and signs out from the account menu', async () => {
     Cookies.set(AUTH_TOKEN_COOKIE, 'token');
     mockGraphql({ getCurrentUser: () => ({ getCurrentUser: alice }) });
-    const { store } = renderWithProviders(<WorkspaceLayout>content</WorkspaceLayout>);
+    const { store } = renderLayout();
 
     expect(screen.getByText('content')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'workspace.skipToContent' })).toHaveAttribute('href', '#page');
@@ -58,7 +66,7 @@ describe('WorkspaceLayout', () => {
     Cookies.set(AUTH_TOKEN_COOKIE, 'expired');
     mockLocation.pathname = '/p/p1';
     mockGraphql({ getCurrentUser: () => ({ getCurrentUser: null }) });
-    renderWithProviders(<WorkspaceLayout>content</WorkspaceLayout>);
+    renderLayout();
 
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/auth/signin?next=%2Fp%2Fp1'));
     expect(Cookies.get(AUTH_TOKEN_COOKIE)).toBeUndefined();
@@ -67,9 +75,9 @@ describe('WorkspaceLayout', () => {
   it('stays signed in when the server cannot be reached', async () => {
     Cookies.set(AUTH_TOKEN_COOKIE, 'token');
     const requests = mockGraphql({});
-    renderWithProviders(<WorkspaceLayout>content</WorkspaceLayout>);
+    renderLayout();
 
-    await waitFor(() => expect(requests).toHaveLength(1));
+    await waitFor(() => expect(requests.map(({ name }) => name)).toContain('getCurrentUser'));
     expect(await screen.findByText('content')).toBeInTheDocument();
     expect(Cookies.get(AUTH_TOKEN_COOKIE)).toBe('token');
   });

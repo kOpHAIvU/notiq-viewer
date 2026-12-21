@@ -20,10 +20,11 @@ import { LoadErrorAlert } from '~/components/LoadErrorAlert';
 import { PageSkeleton } from '~/components/PageSkeleton';
 import { WorkspaceHeader } from '~/components/WorkspaceHeader';
 import { PAGE_ERROR_CODE } from '~/constants/pageErrors';
-import { ROUTERS } from '~/constants/routers';
+import { getPageIdFromPath, ROUTERS } from '~/constants/routers';
 import { GET_PAGE } from '~/graphql/queries/page';
 import { useTranslation } from '~/hooks/useTranslation';
 import type { Page } from '~/interfaces/page.interface';
+import { isCreatedHere } from '~/services/graphServices';
 import { getErrorCode } from '~/utils/graphqlError';
 
 import { PageContent } from './PageContent';
@@ -56,10 +57,10 @@ const APP_TITLE = 'Notiq';
 /** `/p/[pageId]`. Reads the id from the URL rather than `params`, so one static file can serve every page. */
 export default function PageView() {
   const { t } = useTranslation();
-  const pageId = usePathname().split('/')[2] ?? '';
+  const pageId = getPageIdFromPath(usePathname()) ?? '';
   const { data, error, loading, refetch } = useQuery<{ page: Page | null }>(GET_PAGE, {
     variables: { id: pageId },
-    fetchPolicy: 'cache-and-network',
+    fetchPolicy: isCreatedHere(pageId) ? 'cache-first' : 'cache-and-network',
     nextFetchPolicy: 'cache-first',
     errorPolicy: 'all',
     notifyOnNetworkStatusChange: true, // `loading` again on Retry

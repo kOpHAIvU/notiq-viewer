@@ -49,8 +49,11 @@ describe('Home', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'workspace.empty.create' }));
 
-    await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith('/p/new'));
-    expect(requests.at(-1)?.variables).toEqual({ input: { parentId: null, position: 'a0' } });
+    await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith(expect.stringMatching(/^\/p\/.+/)));
+    const id = String(mockRouter.push.mock.calls[0][0]).replace('/p/', '');
+    await waitFor(() =>
+      expect(requests.at(-1)?.variables).toEqual({ input: { id, parentId: null, position: 'a0', title: '' } }),
+    );
   });
 
   it('offers Retry when the pages could not be loaded', async () => {

@@ -61,7 +61,13 @@ export function WorkspaceHome() {
             <EmptyDescription>{t('workspace.empty.description')}</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button className="max-md:h-11" loading={creating} onClick={create}>
+            <Button
+              className="max-md:h-11"
+              loading={creating}
+              onClick={() => {
+                void create();
+              }}
+            >
               {t('workspace.empty.create')}
             </Button>
           </EmptyContent>

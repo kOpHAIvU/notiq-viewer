@@ -26,3 +26,11 @@ export interface Page extends PageRef {
 
 /** The page fields saved as you go. The cover is separate: it's saved by asset id (`setPageCover`). */
 export type PageChanges = Partial<Pick<Page, 'title' | 'icon' | 'isFavorite' | 'fullWidth'>>;
+
+/** A page as the sidebar's lists have it. */
+export type PageRow = Omit<Page, 'coverUrl' | 'fullWidth' | 'ancestors'>;
+
+/** A page as search, Recent and Trash have it. */
+export type PageHit = Pick<Page, 'id' | 'title' | 'icon' | 'updatedAt' | 'ancestors'>;
+
+export type TrashedPage = PageRow & Pick<Page, 'ancestors'>;

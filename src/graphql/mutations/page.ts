@@ -2,13 +2,14 @@ import { gql } from '@apollo/client';
 
 import { PageDetail } from '~/graphql/fragments/page.fragment';
 
+/** Returns only `updatedAt`, like UPDATE_PAGE: the page is already on screen and its title may have been typed. */
 export const CREATE_PAGE = gql`
   mutation createPage($input: CreatePageInput!) {
     createPage(input: $input) {
-      ...PageDetail
+      id
+      updatedAt
     }
   }
-  ${PageDetail}
 `;
 
 /** Returns only `updatedAt`: echoing the saved fields back would overwrite what was typed while the save was running. */

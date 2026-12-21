@@ -14,10 +14,9 @@ import {
 } from '@vulh/dsys';
 import { useTranslation as useI18next } from 'react-i18next';
 
+import { PAGE_SHORTCUTS } from '~/constants/pageShortcuts';
 import { getShortcutLabel } from '~/hooks/useShortcut';
 import { useTranslation } from '~/hooks/useTranslation';
-
-import { PAGE_SHORTCUTS } from './pageShortcuts';
 
 interface PageMenuProps {
   fullWidth: boolean;

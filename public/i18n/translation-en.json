@@ -85,7 +85,48 @@
     "workspace": "{{name}}'s workspace",
     "defaultName": "My workspace",
     "newPage": "New page",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "search": "Search",
+    "home": "Home",
+    "settings": "Settings",
+    "comingSoon": "Coming soon",
+    "favorites": "Favorites",
+    "private": "Private",
+    "addPage": "Add a page",
+    "expand": "Expand {{title}}",
+    "collapse": "Collapse {{title}}",
+    "rowMenu": "Actions for {{title}}",
+    "addChild": "Add a page inside {{title}}",
+    "noPages": "No pages yet",
+    "noPagesInside": "No pages inside",
+    "trash": "Trash",
+    "loadError": "Couldn't load pages",
+    "moveError": "Couldn't move {{title}}",
+    "loading": "Loading pages",
+    "renameLabel": "Page title",
+    "reorderDone": "Done",
+    "dragHandle": "Drag {{title}}",
+    "menu": {
+      "favorite": "Add to favorites",
+      "unfavorite": "Remove from favorites",
+      "copyLink": "Copy link",
+      "duplicate": "Duplicate",
+      "rename": "Rename",
+      "moveTo": "Move to…",
+      "reorder": "Reorder",
+      "trash": "Move to trash",
+      "editedBy": "Edited by {{name}} · {{when}}"
+    },
+    "dnd": {
+      "instructions": "Press Space to pick up a page. Use the up and down arrows to move it, right and left to nest it or take it out, Space to drop it, Escape to cancel.",
+      "lifted": "Picked up {{title}}.",
+      "before": "{{title}} will go before {{target}}.",
+      "after": "{{title}} will go after {{target}}.",
+      "inside": "{{title}} will go inside {{target}}.",
+      "notAllowed": "{{title}} can't go here.",
+      "dropped": "Dropped {{title}}.",
+      "cancelled": "Move cancelled. {{title}} is back where it was."
+    }
   },
   "page": {
     "header": {
@@ -395,12 +436,51 @@
     "deleteForever": "Delete forever",
     "confirmTitle": "Delete '{{title}}' forever?",
     "confirmBody": "This deletes it, its sub-pages and their images. You can't undo this.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "search": "Search pages in Trash",
+    "where": "{{parent}} · deleted {{when}}",
+    "restore": "Restore",
+    "delete": "Delete",
+    "restoreLabel": "Restore {{title}}",
+    "deleteLabel": "Delete {{title}} forever",
+    "retention": "Pages in Trash are deleted forever after 30 days.",
+    "empty": "Trash is empty",
+    "loading": "Loading Trash",
+    "loadError": "Couldn't load Trash",
+    "restoredTopLevel": "Page restored to the top level, because the page it was in is gone"
   },
   "notFound": {
     "badge": "ERROR",
     "title": "Page not found",
     "message": "The page you are looking for does not exist or has been moved.",
     "goHome": "Go to home"
+  },
+  "search": {
+    "title": "Search pages",
+    "description": "Find a page by its title.",
+    "placeholder": "Search pages…",
+    "pages": "Pages",
+    "recent": "Recent",
+    "edited": "edited {{when}}",
+    "noResults": "No pages match '{{query}}'",
+    "noResultsHint": "Check the spelling, or look in Trash.",
+    "noRecent": "Pages you open show up here.",
+    "create": "Create '{{query}}'",
+    "loading": "Searching",
+    "error": "Couldn't search. Check your connection and try again.",
+    "move": "to move",
+    "open": "to open",
+    "newTab": "to open in a new tab",
+    "close": "to close"
+  },
+  "errors": {
+    "page": {
+      "notFound": "This page doesn't exist or was deleted.",
+      "inTrash": "This page is in Trash.",
+      "invalidMove": "A page can't be moved inside itself.",
+      "titleTooLong": "Titles can have up to 200 characters.",
+      "notTrashed": "This page isn't in Trash anymore.",
+      "invalidPosition": "The page order changed. Reload and try again."
+    }
   }
 }
