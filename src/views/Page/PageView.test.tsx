@@ -1,5 +1,5 @@
 import { ApolloProvider } from '@apollo/client';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SidebarProvider, Toaster } from '@vulh/dsys';
 
@@ -36,6 +36,9 @@ const renderPage = (fields: Record<string, unknown> = {}, handlers: Record<strin
 
 const findTitle = () => screen.findByRole('heading', { name: 'page.title.label' });
 
+/** The editor has a `status` of its own, for what it announces. */
+const getSaveStatus = () => within(screen.getByRole('banner')).getByRole('status');
+
 const typeTitle = (title: HTMLElement, text: string) => {
   title.textContent = text;
   fireEvent.input(title);
@@ -52,7 +55,7 @@ describe('PageView', () => {
 
     expect(await findTitle()).toHaveTextContent('Roadmap');
     expect(screen.getByRole('link', { name: 'Product' })).toHaveAttribute('href', '/p/p0');
-    expect(screen.getByRole('status')).toHaveTextContent('page.save.saved');
+    expect(getSaveStatus()).toHaveTextContent('page.save.saved');
     expect(screen.getByRole('button', { name: 'page.header.share' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'page.header.favorite' })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByRole('button', { name: 'page.header.menu' })).toBeInTheDocument();
@@ -77,11 +80,12 @@ describe('PageView', () => {
   it('moves focus from the title to the page body with Enter', async () => {
     renderPage();
     const title = await findTitle();
+    const body = await screen.findByRole('textbox', { name: 'Roadmap' });
 
     fireEvent.keyDown(title, { key: 'Enter', isComposing: true });
-    expect(screen.getByTestId('page-body')).not.toHaveFocus();
+    expect(body).not.toHaveFocus();
     fireEvent.keyDown(title, { key: 'Enter' });
-    expect(screen.getByTestId('page-body')).toHaveFocus();
+    await waitFor(() => expect(body).toHaveFocus());
   });
 
   it('toggles favorite', async () => {
@@ -111,7 +115,7 @@ describe('PageView', () => {
     refuse = false;
     fireEvent.click(retry);
 
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('page.save.saved'));
+    await waitFor(() => expect(getSaveStatus()).toHaveTextContent('page.save.saved'));
     expect(saved()).toEqual([{ isFavorite: true }, { isFavorite: true }]);
   });
 

@@ -5,7 +5,7 @@ import { getErrorCode } from '~/utils/graphqlError';
 
 interface UploadOptions {
   pageId: string;
-  purpose: 'COVER' | 'ICON';
+  purpose: 'BLOCK' | 'COVER' | 'ICON';
   file: File;
   /** 0–100 */
   onProgress: (percent: number) => void;
@@ -38,7 +38,7 @@ function postFile({ url, fields }: UploadTarget, file: File, onProgress: UploadO
   });
 }
 
-/** Uploads a cover or icon (docs/specs/image-upload.md §5) and returns its asset id. */
+/** Uploads a block image, cover or icon (docs/specs/image-upload.md §5) and returns its asset id. */
 export async function uploadImage({ pageId, purpose, file, onProgress }: UploadOptions): Promise<string> {
   const { createImageUpload: target } = await mutate<{ createImageUpload: UploadTarget }>(CREATE_IMAGE_UPLOAD, {
     input: { pageId, purpose, fileName: file.name, contentType: file.type, size: file.size },

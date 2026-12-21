@@ -5,6 +5,7 @@ export const GET_ASSET_URLS = gql`
     assetUrls(ids: $ids) {
       id
       url
+      expiresAt
     }
   }
 `;
