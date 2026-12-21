@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 /* @vulh/dsys: tokens, dark variant, @theme mapping and @source for its compiled components. */
 @import '../../dsys/dist/theme.css';
+/* Below Tailwind's utilities, so `size-*` sets an icon's size (see AppProviders.tsx). */
+@import '@fortawesome/fontawesome-svg-core/styles.css' layer(base);
 
 /* The dsys submodule lives inside this app; only its compiled dist/ (added by theme.css) should be scanned. */
 @source not '../../dsys/src';

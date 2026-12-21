@@ -7,3 +7,6 @@ export const mockRouter = {
   refresh: vi.fn(),
   prefetch: vi.fn(),
 };
+
+/** What `usePathname()` returns in tests. Set it before rendering; it's reset to `/` after each test. */
+export const mockLocation = { pathname: '/' };

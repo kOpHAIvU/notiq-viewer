@@ -1,0 +1,187 @@
+/*
+ * BlockNote on dsys tokens (docs/design/block-editor.md). Its own CSS isn't in a layer, so neither is this: it has to
+ * come after it, and Tailwind utilities on the same elements lose to both.
+ */
+
+.bn-root.notiq-editor {
+  --bn-text-color-primary: var(--foreground);
+  --bn-background-color-editor: var(--background);
+  --bn-text-color-menu: var(--popover-foreground);
+  --bn-background-color-menu: var(--popover);
+  --bn-text-color-hovered: var(--accent-foreground);
+  --bn-background-color-hovered: var(--accent);
+  --bn-text-color-selected: var(--accent-foreground);
+  --bn-background-color-selected: var(--accent);
+  --bn-text-color-muted: var(--muted-foreground);
+  --bn-text-color-secondary: var(--muted-foreground);
+  --bn-background-color-muted: var(--muted);
+  --bn-text-color-placeholder: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+  --bn-border-color: var(--border);
+  --bn-border-color-strong: var(--input);
+  --bn-focus-ring-color: var(--ring);
+  --bn-shadow-default: var(--overlay-shadow);
+  --bn-shadow-subtle: var(--overlay-shadow);
+  --bn-font-family-default: inherit;
+  --bn-radius-small: calc(var(--radius) - 4px);
+  --bn-radius-medium: calc(var(--radius) - 2px);
+  --bn-radius-large: var(--radius);
+  --bn-quote-color: var(--foreground);
+  --bn-quote-border-color: var(--foreground);
+  --bn-divider-border-color: var(--border);
+  --bn-toggle-button-color: var(--foreground);
+  --bn-toggle-control-hover-background: var(--accent);
+  --bn-toggle-add-button-color: var(--muted-foreground);
+}
+
+/* Colors: a handful of names, each a dsys token. The other names only come in with pasted BlockNote content. */
+.bn-root.notiq-editor,
+.notiq-swatch {
+  --bn-highlight-gray-text: var(--muted-foreground);
+  --bn-highlight-gray-background: var(--accent);
+  --bn-highlight-blue-text: var(--chart-1);
+  --bn-highlight-blue-background: color-mix(in oklab, var(--chart-1) 18%, transparent);
+  --bn-highlight-green-text: var(--chart-2);
+  --bn-highlight-green-background: color-mix(in oklab, var(--chart-2) 18%, transparent);
+  --bn-highlight-orange-text: var(--chart-3);
+  --bn-highlight-orange-background: color-mix(in oklab, var(--chart-3) 18%, transparent);
+  --bn-highlight-purple-text: var(--chart-4);
+  --bn-highlight-purple-background: color-mix(in oklab, var(--chart-4) 18%, transparent);
+  --bn-highlight-pink-text: var(--chart-5);
+  --bn-highlight-pink-background: color-mix(in oklab, var(--chart-5) 18%, transparent);
+  --bn-highlight-brown-text: var(--chart-3);
+  --bn-highlight-brown-background: color-mix(in oklab, var(--chart-3) 18%, transparent);
+  --bn-highlight-yellow-text: var(--chart-3);
+  --bn-highlight-yellow-background: color-mix(in oklab, var(--chart-3) 18%, transparent);
+  --bn-highlight-red-text: var(--chart-5);
+  --bn-highlight-red-background: color-mix(in oklab, var(--chart-5) 18%, transparent);
+}
+
+.notiq-editor .bn-editor {
+  padding: 0 0 30vh;
+  outline: none;
+}
+
+.notiq-editor .bn-block-content::after {
+  font-style: normal !important;
+}
+
+/* Blocks */
+
+.notiq-editor .bn-block-outer {
+  line-height: 1.75rem;
+}
+
+.notiq-editor .bn-block-content {
+  padding-block: 2px;
+}
+
+.notiq-editor .bn-block-content[data-content-type='heading'] {
+  --level: 1.875rem;
+  margin-top: 22px;
+  padding-top: 2px;
+}
+
+.notiq-editor .bn-block-content[data-content-type='heading'][data-level='2'] {
+  --level: 1.5rem;
+  margin-top: 18px;
+  padding-top: 2px;
+}
+
+.notiq-editor .bn-block-content[data-content-type='heading'][data-level='3'] {
+  --level: 1.25rem;
+  margin-top: 14px;
+  padding-top: 2px;
+}
+
+.notiq-editor .bn-block-content[data-content-type='heading'] .bn-inline-content {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.notiq-editor .bn-inline-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.notiq-editor .bn-inline-content code {
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--muted);
+  padding: 2px 4px;
+  font-size: 0.875em;
+}
+
+.notiq-editor [data-content-type='quote'] blockquote {
+  padding-inline-start: 1rem;
+}
+
+.notiq-editor [data-content-type='checkListItem'] > div > input {
+  width: 16px;
+  height: 16px;
+  margin-block: 6px;
+  accent-color: var(--primary);
+}
+
+.notiq-editor [data-content-type='checkListItem'] > div > input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.notiq-editor [data-content-type='checkListItem'][data-checked='true'] .bn-inline-content {
+  color: var(--muted-foreground);
+}
+
+.notiq-editor .bn-toggle-button {
+  transition: transform 100ms;
+}
+
+.notiq-editor .bn-block-content[data-content-type='codeBlock'] {
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.notiq-editor .bn-block-content[data-content-type='codeBlock'] > pre {
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.notiq-editor .bn-block-content[data-content-type='codeBlock'] > div > select {
+  inset: 6px 6px auto auto;
+  border-radius: calc(var(--radius) - 4px);
+  padding: 2px 6px;
+  color: var(--muted-foreground);
+}
+
+.notiq-editor .bn-block-content[data-content-type='codeBlock'] > div > select > option {
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+.notiq-editor .bn-block-content[data-content-type='codeBlock']:hover > div > select,
+.notiq-editor .bn-block-content[data-content-type='codeBlock'] > div > select:focus {
+  opacity: 1;
+}
+
+.notiq-editor .bn-block-content[data-content-type='codeBlock'] > div > select:focus-visible {
+  outline: 2px solid var(--ring);
+}
+
+.notiq-editor [data-content-type='table'] :is(th, td) {
+  border: 1px solid var(--border);
+}
+
+.notiq-editor [data-content-type='table'] th {
+  background: var(--muted);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notiq-editor .bn-toggle-button,
+  .notiq-editor .bn-block-outer,
+  .notiq-editor .bn-block-content {
+    transition: none;
+  }
+}
