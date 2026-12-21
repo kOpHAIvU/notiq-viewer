@@ -185,7 +185,7 @@ describe('Editor', () => {
     const { body, onChange } = renderEditor();
     const file = new File(['%PDF'], 'plan.pdf', { type: 'application/pdf' });
     fireEvent.paste(body, { clipboardData: { types: ['Files'], files: [file], items: [], getData: () => '' } });
-    expect(await screen.findByText('page.upload.typeNotAllowed')).toBeInTheDocument();
+    expect(await screen.findByText('editor.upload.errors.typeNotAllowed')).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
   });
 

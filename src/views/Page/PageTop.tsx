@@ -1,10 +1,11 @@
 import { faFaceSmile, faImage } from '@fortawesome/free-solid-svg-icons';
-import { Button, type ButtonProps, cn, FilePicker, Icon, Progress, toast, useFilePicker } from '@vulh/dsys';
+import { Button, type ButtonProps, cn, Icon, toast, useFilePicker } from '@vulh/dsys';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
+import { ImageFilePicker } from '~/components/ImageFilePicker';
 import { PageIcon } from '~/components/PageIcon';
-import { IMAGE_ACCEPT, IMAGE_MAX_BYTES } from '~/constants/upload';
+import { UploadProgress } from '~/components/UploadProgress';
 import { useTranslation } from '~/hooks/useTranslation';
 import type { Page, PageIconValue } from '~/interfaces/page.interface';
 import { setPageCover } from '~/services/graphServices';
@@ -16,9 +17,7 @@ import { IconPicker } from './IconPicker';
 const REVEAL_CLASS =
   'opacity-0 group-hover/top:opacity-100 focus-within:opacity-100 has-data-[state=open]:opacity-100 [@media(hover:none)]:opacity-100';
 
-const NO_FILES: File[] = [];
-
-/** Opens the file dialog of the surrounding FilePicker. */
+/** Opens the file dialog of the surrounding ImageFilePicker. */
 function ChooseCoverButton(props: Omit<ButtonProps, 'onClick'>) {
   const { openDialog } = useFilePicker();
   return <Button onClick={openDialog} {...props} />;
@@ -37,7 +36,7 @@ interface PageTopProps {
 /** Cover, icon and title. */
 export function PageTop({ page, readOnly, columnClass, onIconChange, children }: PageTopProps) {
   const { t } = useTranslation();
-  const { upload, start, reject } = useImageUpload(page.id, 'COVER', (assetId) => setPageCover(page.id, assetId));
+  const { upload, start } = useImageUpload(page.id, 'COVER', (assetId) => setPageCover(page.id, assetId));
   const coverUrl = upload?.previewUrl ?? page.coverUrl;
   const canAdd = !readOnly && (!page.icon || !coverUrl);
 
@@ -46,24 +45,24 @@ export function PageTop({ page, readOnly, columnClass, onIconChange, children }:
   };
 
   return (
-    <FilePicker
-      value={NO_FILES}
-      accept={IMAGE_ACCEPT}
-      maxSize={IMAGE_MAX_BYTES}
+    <ImageFilePicker
       disabled={readOnly || Boolean(upload)}
-      onValueChange={([file]) => {
+      onFile={(file) => {
         void start(file);
       }}
-      onReject={reject}
       className="group/top gap-0"
     >
       {coverUrl && (
         <div className="relative h-24 bg-muted md:h-[150px]">
           <Image src={coverUrl} alt="" fill unoptimized className={cn('object-cover', upload && 'opacity-50')} />
           {upload && (
-            <div className="absolute inset-x-0 bottom-0 bg-background/90 px-5 py-3 md:px-6">
-              <Progress value={upload.progress} aria-label={t('page.cover.uploading')} />
-            </div>
+            <UploadProgress
+              compact
+              file={upload.file}
+              progress={upload.progress}
+              onCancel={upload.cancel}
+              className="absolute inset-x-0 bottom-0 bg-background/90 px-5 py-3 max-md:pt-1 md:px-6"
+            />
           )}
           {!upload && !readOnly && (
             <div className={cn('absolute right-5 bottom-3 flex gap-1 md:right-6', REVEAL_CLASS)}>
@@ -115,6 +114,6 @@ export function PageTop({ page, readOnly, columnClass, onIconChange, children }:
         )}
         {children}
       </div>
-    </FilePicker>
+    </ImageFilePicker>
   );
 }

@@ -5,7 +5,10 @@ export type GraphqlHandler = (variables: Variables) => Record<string, unknown>;
 
 /** The backend refusing a request with an error code. */
 export class GraphqlFailure extends Error {
-  public constructor(public code: number) {
+  public constructor(
+    public code: number,
+    public extensions: Variables = {},
+  ) {
     super(`Error ${code}`);
   }
 }
@@ -48,7 +51,10 @@ export function mockGraphql(handlers: Record<string, GraphqlHandler>) {
       body = { data: handlers[name](variables) };
     } catch (error) {
       if (!(error instanceof GraphqlFailure)) return Promise.reject(error as Error);
-      body = { data: null, errors: [{ message: error.message, extensions: { code: error.code } }] };
+      body = {
+        data: null,
+        errors: [{ message: error.message, extensions: { ...error.extensions, code: error.code } }],
+      };
     }
     return Promise.resolve(new Response(JSON.stringify(body)));
   });

@@ -18,6 +18,7 @@ import { GET_CHILD_PAGES, GET_PAGE } from '~/graphql/queries/page';
 import type { Page, PageChanges, PageRow } from '~/interfaces/page.interface';
 import { cache, client } from '~/services/apollo/client';
 import { trackCreate } from '~/services/apollo/pendingCreates';
+import { clearAssetUrls } from '~/services/assetUrls';
 import { getErrorCode, isConnectionError } from '~/utils/graphqlError';
 
 import {
@@ -260,5 +261,6 @@ export async function restorePage(id: string): Promise<Page> {
 
 export async function deletePageForever(id: string) {
   await mutate(DELETE_PAGE_FOREVER, { id });
+  clearAssetUrls(); // the server deletes the page's images too
   removeFromTrash(id);
 }

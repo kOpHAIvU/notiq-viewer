@@ -1,13 +1,11 @@
 import {
   Button,
-  FilePicker,
   FilePickerDropzone,
   Icon,
   Input,
   Popover,
   PopoverContent,
   PopoverTrigger,
-  Progress,
   Tabs,
   TabsContent,
   TabsList,
@@ -16,15 +14,14 @@ import {
 } from '@vulh/dsys';
 import { type ReactNode, useState } from 'react';
 
+import { ImageFilePicker } from '~/components/ImageFilePicker';
+import { UploadProgress } from '~/components/UploadProgress';
 import { PAGE_ICONS } from '~/constants/pageIcons';
-import { IMAGE_ACCEPT, IMAGE_MAX_BYTES } from '~/constants/upload';
 import { useTranslation } from '~/hooks/useTranslation';
 import type { PageIconValue } from '~/interfaces/page.interface';
 import { normalizeText } from '~/utils/text';
 
 import { useImageUpload } from './hooks/useImageUpload';
-
-const NO_FILES: File[] = [];
 
 interface IconsTabProps {
   selected?: string;
@@ -90,7 +87,7 @@ export function IconPicker({ pageId, icon, onChange, children }: IconPickerProps
     setOpen(false);
     onChange(next);
   };
-  const { upload, start, reject } = useImageUpload(pageId, 'ICON', (value) => pick({ type: 'ASSET', value }));
+  const { upload, start } = useImageUpload(pageId, 'ICON', (value) => pick({ type: 'ASSET', value }));
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -115,19 +112,17 @@ export function IconPicker({ pageId, icon, onChange, children }: IconPickerProps
             />
           </TabsContent>
           <TabsContent value="upload">
-            <FilePicker
-              value={NO_FILES}
-              accept={IMAGE_ACCEPT}
-              maxSize={IMAGE_MAX_BYTES}
+            <ImageFilePicker
               disabled={Boolean(upload)}
-              onValueChange={([file]) => {
+              onFile={(file) => {
                 void start(file);
               }}
-              onReject={reject}
             >
               <FilePickerDropzone title={t('page.icon.dropHint')} description={t('page.icon.limits')} />
-              {upload && <Progress value={upload.progress} aria-label={t('page.icon.uploading')} />}
-            </FilePicker>
+              {upload && (
+                <UploadProgress compact file={upload.file} progress={upload.progress} onCancel={upload.cancel} />
+              )}
+            </ImageFilePicker>
           </TabsContent>
         </Tabs>
       </PopoverContent>
