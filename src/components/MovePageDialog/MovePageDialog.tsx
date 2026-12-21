@@ -1,4 +1,3 @@
-import { useQuery } from '@apollo/client';
 import { faLock } from '@fortawesome/free-solid-svg-icons';
 import {
   CommandDialog,
@@ -15,19 +14,18 @@ import { useEffect, useState } from 'react';
 
 import { PageIcon } from '~/components/PageIcon';
 import { PAGE_ERROR_CODE } from '~/constants/pageErrors';
-import { GET_RECENT_PAGES, SEARCH_PAGES } from '~/graphql/queries/page';
+import { usePageSearch } from '~/hooks/usePageSearch';
 import { useTranslation } from '~/hooks/useTranslation';
 import type { Page } from '~/interfaces/page.interface';
 import { movePage } from '~/services/graphServices';
 import { getErrorCode } from '~/utils/graphqlError';
 
-const SEARCH_DELAY = 150;
 const TOP_LEVEL = 'top-level';
 
-type Destination = Pick<Page, 'id' | 'title' | 'icon' | 'ancestors'>;
+type MovingPage = Pick<Page, 'id' | 'parentId'>;
 
 interface DestinationsProps {
-  page: Page;
+  page: MovingPage;
   onMove: (parentId: string | null) => void;
   /** Called with the option Enter should pick when the list changes. */
   onHighlight: (value: string) => void;
@@ -37,26 +35,8 @@ interface DestinationsProps {
 function Destinations({ page, onMove, onHighlight }: DestinationsProps) {
   const { t } = useTranslation();
   const [text, setText] = useState('');
-  const [query, setQuery] = useState('');
-
-  useEffect(() => {
-    const timer = setTimeout(() => setQuery(text.trim()), SEARCH_DELAY);
-    return () => clearTimeout(timer);
-  }, [text]);
-
-  const recent = useQuery<{ recentPages: Destination[] }>(GET_RECENT_PAGES, {
-    skip: Boolean(query),
-    fetchPolicy: 'cache-and-network',
-  });
-  const search = useQuery<{ searchPages: Destination[] }>(SEARCH_PAGES, {
-    variables: { query },
-    skip: !query,
-    fetchPolicy: 'cache-and-network',
-  });
-
-  const { loading, error } = query ? search : recent;
-  const found = (query ? search.data?.searchPages : recent.data?.recentPages) ?? [];
-  const destinations = found.filter(
+  const { query, hits, loading, error } = usePageSearch(text);
+  const destinations = hits.filter(
     ({ id, ancestors }) => id !== page.id && !ancestors.some((ancestor) => ancestor.id === page.id),
   );
   const showTopLevel = !query && Boolean(page.parentId);
@@ -103,7 +83,7 @@ function Destinations({ page, onMove, onHighlight }: DestinationsProps) {
 }
 
 interface MovePageDialogProps {
-  page: Page;
+  page: MovingPage;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
@@ -115,7 +95,7 @@ export function MovePageDialog({ page, open, onOpenChange }: MovePageDialogProps
   const move = async (parentId: string | null) => {
     onOpenChange(false);
     try {
-      await movePage(page.id, parentId);
+      await movePage(page, parentId);
       toast.success(t('page.move.moved'));
     } catch (error) {
       const invalid = getErrorCode(error) === PAGE_ERROR_CODE.INVALID_MOVE;

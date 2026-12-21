@@ -7,10 +7,8 @@ import { type ReactNode, useEffect, useState } from 'react';
 
 import { ROUTERS } from '~/constants/routers';
 import { setUser } from '~/features/user/userSlice';
-import { useCreatePage } from '~/hooks/useCreatePage';
 import { useGetCurrentUser } from '~/hooks/useGetCurrentUser';
 import { useMediaQuery } from '~/hooks/useMediaQuery';
-import { useShortcut } from '~/hooks/useShortcut';
 import { useTranslation } from '~/hooks/useTranslation';
 import HomeLayout from '~/layout/HomeLayout';
 import { useAppDispatch } from '~/reduxStore/hooks';
@@ -50,11 +48,6 @@ function useSidebarOpen() {
 function WorkspaceShell({ children }: WorkspaceLayoutProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useSidebarOpen();
-  const { create, creating } = useCreatePage();
-
-  useShortcut({ code: 'KeyN', alt: true }, () => {
-    void create();
-  });
 
   return (
     // dsys's default shortcut, Cmd/Ctrl+B, is Bold in the editor.
@@ -65,12 +58,7 @@ function WorkspaceShell({ children }: WorkspaceLayoutProps) {
       >
         {t('workspace.skipToContent')}
       </a>
-      <AppSidebar
-        onCreatePage={() => {
-          void create();
-        }}
-        creating={creating}
-      />
+      <AppSidebar />
       <SidebarInset id={PAGE_ELEMENT_ID} tabIndex={-1} className="min-w-0 outline-none">
         {children}
       </SidebarInset>

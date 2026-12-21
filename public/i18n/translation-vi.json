@@ -85,7 +85,48 @@
     "workspace": "Không gian của {{name}}",
     "defaultName": "Không gian của tôi",
     "newPage": "Trang mới",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "search": "Tìm kiếm",
+    "home": "Trang chủ",
+    "settings": "Cài đặt",
+    "comingSoon": "Sắp có",
+    "favorites": "Yêu thích",
+    "private": "Riêng tư",
+    "addPage": "Thêm trang",
+    "expand": "Mở rộng {{title}}",
+    "collapse": "Thu gọn {{title}}",
+    "rowMenu": "Thao tác với {{title}}",
+    "addChild": "Thêm trang con vào {{title}}",
+    "noPages": "Chưa có trang nào",
+    "noPagesInside": "Không có trang con",
+    "trash": "Thùng rác",
+    "loadError": "Không tải được các trang",
+    "moveError": "Không chuyển được {{title}}",
+    "loading": "Đang tải các trang",
+    "renameLabel": "Tiêu đề trang",
+    "reorderDone": "Xong",
+    "dragHandle": "Kéo {{title}}",
+    "menu": {
+      "favorite": "Thêm vào yêu thích",
+      "unfavorite": "Xóa khỏi yêu thích",
+      "copyLink": "Sao chép liên kết",
+      "duplicate": "Nhân bản",
+      "rename": "Đổi tên",
+      "moveTo": "Chuyển đến…",
+      "reorder": "Sắp xếp lại",
+      "trash": "Chuyển vào thùng rác",
+      "editedBy": "{{name}} chỉnh sửa · {{when}}"
+    },
+    "dnd": {
+      "instructions": "Nhấn phím cách để nhấc trang. Dùng mũi tên lên, xuống để di chuyển, phải, trái để đưa vào hoặc ra khỏi trang khác, phím cách để thả, Escape để hủy.",
+      "lifted": "Đã nhấc {{title}}.",
+      "before": "{{title}} sẽ nằm trước {{target}}.",
+      "after": "{{title}} sẽ nằm sau {{target}}.",
+      "inside": "{{title}} sẽ nằm trong {{target}}.",
+      "notAllowed": "Không thể đặt {{title}} ở đây.",
+      "dropped": "Đã thả {{title}}.",
+      "cancelled": "Đã hủy. {{title}} trở về vị trí cũ."
+    }
   },
   "page": {
     "header": {
@@ -395,12 +436,51 @@
     "deleteForever": "Xóa vĩnh viễn",
     "confirmTitle": "Xóa vĩnh viễn “{{title}}”?",
     "confirmBody": "Trang này, các trang con và ảnh trong đó sẽ bị xóa. Bạn không thể hoàn tác.",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "search": "Tìm trang trong thùng rác",
+    "where": "{{parent}} · xóa {{when}}",
+    "restore": "Khôi phục",
+    "delete": "Xóa",
+    "restoreLabel": "Khôi phục {{title}}",
+    "deleteLabel": "Xóa vĩnh viễn {{title}}",
+    "retention": "Trang trong thùng rác sẽ bị xóa vĩnh viễn sau 30 ngày.",
+    "empty": "Thùng rác trống",
+    "loading": "Đang tải thùng rác",
+    "loadError": "Không tải được thùng rác",
+    "restoredTopLevel": "Đã khôi phục trang ra cấp cao nhất vì trang chứa nó không còn"
   },
   "notFound": {
     "badge": "LỖI",
     "title": "Không tìm thấy trang",
     "message": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
     "goHome": "Về trang chủ"
+  },
+  "search": {
+    "title": "Tìm trang",
+    "description": "Tìm trang theo tiêu đề.",
+    "placeholder": "Tìm trang…",
+    "pages": "Trang",
+    "recent": "Gần đây",
+    "edited": "chỉnh sửa {{when}}",
+    "noResults": "Không có trang nào khớp với “{{query}}”",
+    "noResultsHint": "Hãy kiểm tra chính tả hoặc tìm trong thùng rác.",
+    "noRecent": "Các trang bạn mở sẽ hiện ở đây.",
+    "create": "Tạo “{{query}}”",
+    "loading": "Đang tìm",
+    "error": "Không tìm kiếm được. Hãy kiểm tra kết nối rồi thử lại.",
+    "move": "để di chuyển",
+    "open": "để mở",
+    "newTab": "để mở trong thẻ mới",
+    "close": "để đóng"
+  },
+  "errors": {
+    "page": {
+      "notFound": "Trang này không tồn tại hoặc đã bị xóa.",
+      "inTrash": "Trang này đang ở trong thùng rác.",
+      "invalidMove": "Không thể chuyển trang vào chính nó.",
+      "titleTooLong": "Tiêu đề dài tối đa 200 ký tự.",
+      "notTrashed": "Trang này không còn trong thùng rác.",
+      "invalidPosition": "Thứ tự trang đã thay đổi. Hãy tải lại rồi thử lại."
+    }
   }
 }

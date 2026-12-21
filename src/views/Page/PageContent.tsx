@@ -1,17 +1,17 @@
 import { cn } from '@vulh/dsys';
 import { useEffect, useRef, useState } from 'react';
 
+import { MovePageDialog } from '~/components/MovePageDialog';
 import { WorkspaceHeader } from '~/components/WorkspaceHeader';
+import { PAGE_SHORTCUTS } from '~/constants/pageShortcuts';
+import { usePageActions } from '~/hooks/usePageActions';
 import { useShortcut } from '~/hooks/useShortcut';
 import type { Page } from '~/interfaces/page.interface';
 import { markPageOpened } from '~/services/graphServices';
 import { setLastPageId } from '~/utils/lastPage';
 
-import { usePageActions } from './hooks/usePageActions';
 import { usePageSaver } from './hooks/usePageSaver';
-import { MovePageDialog } from './MovePageDialog';
 import { PageHeader } from './PageHeader';
-import { PAGE_SHORTCUTS } from './pageShortcuts';
 import { PageTitle } from './PageTitle';
 import { PageTop } from './PageTop';
 import { TrashBanner } from './TrashBanner';
@@ -29,7 +29,7 @@ export function PageContent({ page, onReload }: PageContentProps) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const [moveOpen, setMoveOpen] = useState(false);
   const { status, save, flush } = usePageSaver(page.id, onReload);
-  const actions = usePageActions(page, flush);
+  const actions = usePageActions(flush);
   const readOnly = Boolean(page.trashedAt);
   const columnClass = cn('mx-auto w-full px-5 md:px-6', !page.fullWidth && 'max-w-[720px]');
 
@@ -40,10 +40,10 @@ export function PageContent({ page, onReload }: PageContentProps) {
   }, [page.id, readOnly]);
 
   useShortcut(PAGE_SHORTCUTS.copyLink, () => {
-    void actions.copyLink();
+    void actions.copyLink(page.id);
   });
   useShortcut(PAGE_SHORTCUTS.duplicate, () => {
-    if (!readOnly) void actions.duplicate();
+    if (!readOnly) void actions.duplicate(page);
   });
   useShortcut(PAGE_SHORTCUTS.moveTo, () => {
     if (!readOnly) setMoveOpen(true);
@@ -58,14 +58,28 @@ export function PageContent({ page, onReload }: PageContentProps) {
           readOnly={readOnly}
           onChange={save}
           onRetrySave={flush}
-          onCopyLink={actions.copyLink}
-          onDuplicate={actions.duplicate}
+          onCopyLink={() => {
+            void actions.copyLink(page.id);
+          }}
+          onDuplicate={() => {
+            void actions.duplicate(page);
+          }}
           onMove={() => setMoveOpen(true)}
-          onTrash={actions.trash}
+          onTrash={() => {
+            void actions.trash(page);
+          }}
         />
       </WorkspaceHeader>
       {readOnly && (
-        <TrashBanner title={page.title} onRestore={actions.restore} onDeleteForever={actions.deleteForever} />
+        <TrashBanner
+          title={page.title}
+          onRestore={() => {
+            void actions.restore(page, { open: true });
+          }}
+          onDeleteForever={() => {
+            void actions.deleteForever(page.id);
+          }}
+        />
       )}
       <PageTop page={page} readOnly={readOnly} columnClass={columnClass} onIconChange={(icon) => save({ icon })}>
         <PageTitle

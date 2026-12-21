@@ -1,5 +1,6 @@
 import { ApolloError, type DocumentNode, type OperationVariables } from '@apollo/client';
 import { generateKeyBetween } from 'fractional-indexing';
+import { v7 as uuidv7 } from 'uuid';
 
 import { PAGE_ERROR_CODE } from '~/constants/pageErrors';
 import {
@@ -14,11 +15,23 @@ import {
   UPDATE_PAGE_COVER,
 } from '~/graphql/mutations/page';
 import { GET_CHILD_PAGES, GET_PAGE } from '~/graphql/queries/page';
-import type { Page, PageChanges } from '~/interfaces/page.interface';
+import type { Page, PageChanges, PageRow } from '~/interfaces/page.interface';
 import { cache, client } from '~/services/apollo/client';
-import { getErrorCode } from '~/utils/graphqlError';
+import { trackCreate } from '~/services/apollo/pendingCreates';
+import { getErrorCode, isConnectionError } from '~/utils/graphqlError';
 
-type ChildPage = Pick<Page, 'id' | 'position'>;
+import {
+  addToFavorites,
+  addToTree,
+  isInSubtree,
+  moveInTree,
+  readPageRow,
+  readPathTo,
+  removeFromTrash,
+  removeFromTree,
+  startEmptyChildList,
+  updateHasChildren,
+} from './pageCache';
 
 // The client defaults to `errorPolicy: 'all'`, which resolves with partial data. Here any error should reject.
 const ERROR_POLICY = 'none';
@@ -56,18 +69,27 @@ export async function getPage(id: string): Promise<Page | null> {
 }
 
 /** Children in order, trashed ones excluded. `null` = the root pages. */
-export async function getChildPages(parentId: string | null): Promise<ChildPage[]> {
-  const { data } = await client.query<{ pages: ChildPage[] }>({
+export async function getChildPages(
+  parentId: string | null,
+  fetchPolicy: 'network-only' | 'cache-first' = 'network-only',
+): Promise<PageRow[]> {
+  const { data } = await client.query<{ pages: PageRow[] }>({
     query: GET_CHILD_PAGES,
     variables: { parentId },
     errorPolicy: ERROR_POLICY,
-    fetchPolicy: 'network-only',
+    fetchPolicy,
   });
   return data.pages;
 }
 
+/** Children to place a page among: from the cache when they're there. A page without children isn't asked for them. */
+export async function getSiblings(parentId: string | null): Promise<PageRow[]> {
+  if (parentId && readPageRow(parentId)?.hasChildren === false) startEmptyChildList(parentId);
+  return getChildPages(parentId, 'cache-first');
+}
+
 async function getLastPosition(parentId: string | null) {
-  const siblings = await getChildPages(parentId);
+  const siblings = await getSiblings(parentId);
   return generateKeyBetween(siblings.at(-1)?.position ?? null, null);
 }
 
@@ -77,14 +99,83 @@ function cachePage(page: Page) {
   return page;
 }
 
-/** Creates an untitled page after the last root page. */
-export async function createPage(): Promise<Page> {
-  const position = await getLastPosition(null);
-  const { createPage: page } = await mutate<{ createPage: Page }>(CREATE_PAGE, { input: { parentId: null, position } });
-  return cachePage(page);
+/** Shows `apply` at once, then keeps it if `run` succeeds or takes it back if it fails. */
+async function optimistically<Result>(apply: () => void, run: () => Promise<Result>): Promise<Result> {
+  const layer = uuidv7();
+  cache.recordOptimisticTransaction(apply, layer);
+  try {
+    const result = await run();
+    cache.batch({ update: apply, removeOptimistic: layer });
+    return result;
+  } catch (error) {
+    cache.removeOptimistic(layer);
+    throw error;
+  }
 }
 
-/** Shows changes everywhere the page appears (title, breadcrumbs) before the server has them. */
+/** Loads lists that are on screen again, for changes the server made to pages we can't see from here. */
+function refetchActive(...queryNames: string[]) {
+  client.getObservableQueries().forEach((query) => {
+    if (query.queryName && queryNames.includes(query.queryName)) query.refetch().catch(() => undefined);
+  });
+}
+
+const createdIds = new Set<string>();
+
+/** Made in this tab, so the cache has all of it. Loading it again could undo a title that's still being saved. */
+export const isCreatedHere = (id: string) => createdIds.has(id);
+
+interface NewPage {
+  parentId?: string | null;
+  title?: string;
+}
+
+/**
+ * Adds a page after its last sibling. It's in the cache, ready to open, when this resolves; `saved` settles when the
+ * server has it, and takes the page back out if that fails.
+ */
+export async function createPage({ parentId = null, title = '' }: NewPage = {}) {
+  const position = await getLastPosition(parentId);
+  const id = uuidv7();
+  const page = {
+    __typename: 'Page',
+    id,
+    parentId,
+    position,
+    title,
+    icon: null,
+    coverUrl: null,
+    isFavorite: false,
+    hasChildren: false,
+    fullWidth: false,
+    trashedAt: null,
+    updatedAt: new Date().toISOString(),
+    ancestors: readPathTo(parentId).map((ancestor) => ({ __typename: 'PageRef', ...ancestor })),
+  };
+  createdIds.add(id);
+  cachePage(page);
+  addToTree(id);
+
+  const send = () => mutate(CREATE_PAGE, { input: { id, parentId, position, title } });
+  // The id is ours, so sending it twice can't make two pages.
+  const saved = send()
+    .catch((error: unknown) => {
+      if (!isConnectionError(error)) throw error;
+      return send();
+    })
+    .then(
+      () => addToTree(id), // again: the tree may have been loaded from the server in between
+      (error: unknown) => {
+        createdIds.delete(id);
+        removeFromTree(id);
+        throw error;
+      },
+    );
+  trackCreate(id, saved);
+  return { page: page as Page, saved };
+}
+
+/** Shows changes everywhere the page appears (title, breadcrumbs, sidebar) before the server has them. */
 export function applyPageChanges(id: string, changes: PageChanges) {
   const { icon, ...rest } = changes;
   const values: Record<string, unknown> = { ...rest };
@@ -98,6 +189,18 @@ export function applyPageChanges(id: string, changes: PageChanges) {
     const { title } = changes;
     cache.modify({ id: cache.identify({ __typename: 'PageRef', id }), fields: { title: () => title } });
   }
+  if (changes.isFavorite) addToFavorites(id);
+}
+
+/** Saves changes that show at once, and puts `previous` back if the server refuses them. */
+export async function changePage(id: string, changes: PageChanges, previous: PageChanges) {
+  applyPageChanges(id, changes);
+  try {
+    await updatePage(id, changes);
+  } catch (error) {
+    applyPageChanges(id, previous);
+    throw error;
+  }
 }
 
 /** `keepalive` lets a save outlive the tab it was made in. */
@@ -110,29 +213,52 @@ export async function setPageCover(id: string, coverAssetId: string | null) {
   await mutate(UPDATE_PAGE_COVER, { id, coverAssetId });
 }
 
+/** Moves a page to `position` among another page's children, or among the root pages with `null`. Shows at once. */
+export async function movePageTo(page: Pick<Page, 'id' | 'parentId'>, parentId: string | null, position: string) {
+  const { movePage: moved } = await optimistically(
+    () => moveInTree(page, parentId, position),
+    () => mutate<{ movePage: Page }>(MOVE_PAGE, { id: page.id, parentId, position }),
+  );
+  // The server spreads out positions that got too long, which changes the siblings too.
+  if (moved.position !== position) refetchActive('childPages');
+  // An open page under the moved one has a new breadcrumb.
+  client.getObservableQueries().forEach((query) => {
+    const openId = query.queryName === 'page' ? (query.variables?.id as string) : page.id;
+    if (openId !== page.id && isInSubtree(openId, page.id)) query.refetch().catch(() => undefined);
+  });
+}
+
 /** Moves a page to the end of another page's children, or of the root pages with `null`. */
-export async function movePage(id: string, parentId: string | null) {
-  const position = await getLastPosition(parentId);
-  await mutate(MOVE_PAGE, { id, parentId, position });
+export async function movePage(page: Pick<Page, 'id' | 'parentId'>, parentId: string | null) {
+  await movePageTo(page, parentId, await getLastPosition(parentId));
 }
 
 export async function duplicatePage(id: string): Promise<Page> {
   const { duplicatePage: copy } = await mutate<{ duplicatePage: Page }>(DUPLICATE_PAGE, { id });
-  return cachePage(copy);
+  cachePage(copy);
+  addToTree(copy.id);
+  return copy;
 }
 
 export async function markPageOpened(id: string) {
   await mutate(MARK_PAGE_OPENED, { id });
 }
 
-export async function trashPage(id: string) {
+export async function trashPage({ id, parentId }: Pick<Page, 'id' | 'parentId'>) {
   await mutate(TRASH_PAGE, { id });
+  updateHasChildren(parentId);
+  refetchActive('favoritePages'); // pages under it went along
 }
 
-export async function restorePage(id: string) {
-  await mutate(RESTORE_PAGE, { id });
+/** Returns the page: its `parentId` is null if the old parent is gone. */
+export async function restorePage(id: string): Promise<Page> {
+  const { restorePage: page } = await mutate<{ restorePage: Page }>(RESTORE_PAGE, { id });
+  addToTree(page.id);
+  refetchActive('favoritePages', 'childPages');
+  return page;
 }
 
 export async function deletePageForever(id: string) {
   await mutate(DELETE_PAGE_FOREVER, { id });
+  removeFromTrash(id);
 }
