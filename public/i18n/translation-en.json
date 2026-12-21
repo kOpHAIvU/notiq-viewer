@@ -163,8 +163,7 @@
     },
     "cover": {
       "change": "Change cover",
-      "remove": "Remove",
-      "uploading": "Uploading cover"
+      "remove": "Remove"
     },
     "title": {
       "label": "Page title",
@@ -179,7 +178,6 @@
       "remove": "Remove",
       "icons": "Icons",
       "upload": "Upload",
-      "uploading": "Uploading icon",
       "dropHint": "Drop an image here or click to browse",
       "limits": "PNG, JPG, GIF or WebP, up to 10 MB",
       "names": {
@@ -409,13 +407,6 @@
         "anchor": "anchor"
       }
     },
-    "upload": {
-      "tooLarge": "This image is over 10 MB. Choose a smaller one.",
-      "typeNotAllowed": "This file type isn't supported. Use a PNG, JPG, GIF or WebP image.",
-      "failed": "Upload failed. Check your connection and try again.",
-      "verify": "This file isn't a valid image. Choose another one.",
-      "rateLimited": "Too many uploads. Try again later."
-    },
     "save": {
       "saved": "Saved",
       "saving": "Saving…",
@@ -424,66 +415,42 @@
       "retry": "Retry"
     }
   },
-  "trash": {
-    "moved": "Moved to Trash",
-    "undo": "Undo",
-    "restored": "Page restored",
-    "trashError": "Couldn't move the page to Trash. Try again.",
-    "restoreError": "Couldn't restore the page. Try again.",
-    "deleteError": "Couldn't delete the page. Try again.",
-    "banner": "This page is in Trash.",
-    "restorePage": "Restore page",
-    "deleteForever": "Delete forever",
-    "confirmTitle": "Delete '{{title}}' forever?",
-    "confirmBody": "This deletes it, its sub-pages and their images. You can't undo this.",
-    "cancel": "Cancel",
-    "search": "Search pages in Trash",
-    "where": "{{parent}} · deleted {{when}}",
-    "restore": "Restore",
-    "delete": "Delete",
-    "restoreLabel": "Restore {{title}}",
-    "deleteLabel": "Delete {{title}} forever",
-    "retention": "Pages in Trash are deleted forever after 30 days.",
-    "empty": "Trash is empty",
-    "loading": "Loading Trash",
-    "loadError": "Couldn't load Trash",
-    "restoredTopLevel": "Page restored to the top level, because the page it was in is gone"
-  },
-  "notFound": {
-    "badge": "ERROR",
-    "title": "Page not found",
-    "message": "The page you are looking for does not exist or has been moved.",
-    "goHome": "Go to home"
-  },
-  "search": {
-    "title": "Search pages",
-    "description": "Find a page by its title.",
-    "placeholder": "Search pages…",
-    "pages": "Pages",
-    "recent": "Recent",
-    "edited": "edited {{when}}",
-    "noResults": "No pages match '{{query}}'",
-    "noResultsHint": "Check the spelling, or look in Trash.",
-    "noRecent": "Pages you open show up here.",
-    "create": "Create '{{query}}'",
-    "loading": "Searching",
-    "error": "Couldn't search. Check your connection and try again.",
-    "move": "to move",
-    "open": "to open",
-    "newTab": "to open in a new tab",
-    "close": "to close"
-  },
-  "errors": {
-    "page": {
-      "notFound": "This page doesn't exist or was deleted.",
-      "inTrash": "This page is in Trash.",
-      "invalidMove": "A page can't be moved inside itself.",
-      "titleTooLong": "Titles can have up to 200 characters.",
-      "notTrashed": "This page isn't in Trash anymore.",
-      "invalidPosition": "The page order changed. Reload and try again."
-    }
-  },
   "editor": {
+    "upload": {
+      "add": "Add an image",
+      "tabUpload": "Upload",
+      "tabLink": "Embed link",
+      "choose": "Upload file",
+      "dropHint": "or drop an image here · paste with",
+      "limits": "PNG, JPG, GIF or WebP · up to 10 MB",
+      "linkLabel": "Image link",
+      "linkInvalid": "Enter a link that starts with https://",
+      "embed": "Embed image",
+      "progress": "Uploading {{fileName}}",
+      "cancel": "Cancel",
+      "replace": "Replace",
+      "caption": "Caption",
+      "download": "Download",
+      "downloadError": "Couldn't download the image. Try again.",
+      "delete": "Delete",
+      "resize": "Resize image with the left and right arrow keys",
+      "captionPlaceholder": "Add a caption…",
+      "unavailable": "Image unavailable",
+      "retry": "Retry",
+      "chooseAnother": "Choose another",
+      "remove": "Remove",
+      "uploaded": "Image uploaded",
+      "errors": {
+        "tooLarge": "This image is {{size}}. The limit is {{limit}}.",
+        "typeNotAllowed": "This file type isn't supported. Use a PNG, JPG, GIF or WebP image.",
+        "heic": "HEIC isn't supported. Convert it to JPG or PNG.",
+        "network": "Upload failed. Check your connection.",
+        "verify": "This file isn't a valid image. Choose another one.",
+        "rateLimited": "Too many uploads. Try again in {{minutes}} min.",
+        "pageUnavailable": "This page was deleted or is in Trash, so images can't be added.",
+        "failed": "Upload failed. Try again."
+      }
+    },
     "placeholder": "Type '/' for commands",
     "addBlock": "Add a block",
     "dragHandle": "Block menu, drag to move",
@@ -581,6 +548,65 @@
     "image": {
       "upload": "Upload an image",
       "uploading": "Uploading…"
+    }
+  },
+  "trash": {
+    "moved": "Moved to Trash",
+    "undo": "Undo",
+    "restored": "Page restored",
+    "trashError": "Couldn't move the page to Trash. Try again.",
+    "restoreError": "Couldn't restore the page. Try again.",
+    "deleteError": "Couldn't delete the page. Try again.",
+    "banner": "This page is in Trash.",
+    "restorePage": "Restore page",
+    "deleteForever": "Delete forever",
+    "confirmTitle": "Delete '{{title}}' forever?",
+    "confirmBody": "This deletes it, its sub-pages and their images. You can't undo this.",
+    "cancel": "Cancel",
+    "search": "Search pages in Trash",
+    "where": "{{parent}} · deleted {{when}}",
+    "restore": "Restore",
+    "delete": "Delete",
+    "restoreLabel": "Restore {{title}}",
+    "deleteLabel": "Delete {{title}} forever",
+    "retention": "Pages in Trash are deleted forever after 30 days.",
+    "empty": "Trash is empty",
+    "loading": "Loading Trash",
+    "loadError": "Couldn't load Trash",
+    "restoredTopLevel": "Page restored to the top level, because the page it was in is gone"
+  },
+  "notFound": {
+    "badge": "ERROR",
+    "title": "Page not found",
+    "message": "The page you are looking for does not exist or has been moved.",
+    "goHome": "Go to home"
+  },
+  "search": {
+    "title": "Search pages",
+    "description": "Find a page by its title.",
+    "placeholder": "Search pages…",
+    "pages": "Pages",
+    "recent": "Recent",
+    "edited": "edited {{when}}",
+    "noResults": "No pages match '{{query}}'",
+    "noResultsHint": "Check the spelling, or look in Trash.",
+    "noRecent": "Pages you open show up here.",
+    "create": "Create '{{query}}'",
+    "loading": "Searching",
+    "error": "Couldn't search. Check your connection and try again.",
+    "move": "to move",
+    "open": "to open",
+    "newTab": "to open in a new tab",
+    "close": "to close"
+  },
+  "errors": {
+    "page": {
+      "notFound": "This page doesn't exist or was deleted.",
+      "inTrash": "This page is in Trash.",
+      "invalidMove": "A page can't be moved inside itself.",
+      "titleTooLong": "Titles can have up to 200 characters.",
+      "notTrashed": "This page isn't in Trash anymore.",
+      "invalidPosition": "The page order changed. Reload and try again."
     }
   }
 }

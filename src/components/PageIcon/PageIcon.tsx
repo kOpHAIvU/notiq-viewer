@@ -1,12 +1,11 @@
-import { useQuery } from '@apollo/client';
 import { faFile } from '@fortawesome/free-solid-svg-icons';
 import { cn, Icon } from '@vulh/dsys';
 import Image from 'next/image';
-import { useState } from 'react';
 
 import { PAGE_ICON_BY_NAME } from '~/constants/pageIcons';
-import { GET_ASSET_URLS } from '~/graphql/queries/asset';
+import { useImageUrl } from '~/hooks/useImageUrl';
 import type { PageIconValue } from '~/interfaces/page.interface';
+import { toAssetRef } from '~/services/assetUrls';
 
 interface PageIconProps {
   /** A page without an icon shows a plain file. */
@@ -15,25 +14,18 @@ interface PageIconProps {
 }
 
 function UploadedIcon({ assetId, className }: { assetId: string; className?: string }) {
-  // Signed URLs expire after an hour, so don't trust a cached one.
-  const { data } = useQuery<{ assetUrls: { id: string; url: string }[] }>(GET_ASSET_URLS, {
-    variables: { ids: [assetId] },
-    fetchPolicy: 'cache-and-network',
-    nextFetchPolicy: 'cache-first',
-  });
-  const [failedUrl, setFailedUrl] = useState<string>();
-  const url = data?.assetUrls[0]?.url;
+  const { src, markBroken } = useImageUrl(toAssetRef(assetId));
 
-  if (!url || url === failedUrl) return <Icon icon={faFile} className={className} />;
+  if (!src) return <Icon icon={faFile} className={className} />;
   return (
     <Image
-      src={url}
+      src={src}
       alt=""
       width={72}
       height={72}
       unoptimized
       className={cn('size-4 shrink-0 rounded-sm object-cover', className)}
-      onError={() => setFailedUrl(url)}
+      onError={markBroken}
     />
   );
 }

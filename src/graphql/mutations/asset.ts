@@ -14,6 +14,8 @@ export const COMPLETE_IMAGE_UPLOAD = gql`
   mutation completeImageUpload($uploadId: ID!) {
     completeImageUpload(uploadId: $uploadId) {
       id
+      width
+      height
     }
   }
 `;

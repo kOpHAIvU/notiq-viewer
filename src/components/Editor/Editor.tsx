@@ -22,11 +22,13 @@ import {
 import { useTranslation as useI18next } from 'react-i18next';
 
 import { DARK_MEDIA_QUERY } from '~/constants/theme';
-import { IMAGE_ACCEPT, IMAGE_MAX_BYTES } from '~/constants/upload';
+import { IMAGE_ACCEPT } from '~/constants/upload';
 import { useMediaQuery } from '~/hooks/useMediaQuery';
 import { useTranslation } from '~/hooks/useTranslation';
+import { useUploadMessage } from '~/hooks/useUploadMessage';
 import { resolveImageUrl, toAssetRef } from '~/services/assetUrls';
-import { getUploadErrorKey, uploadImage } from '~/services/uploadImage';
+import { uploadImage } from '~/services/uploadImage';
+import { getUploadFailure, validateImage } from '~/utils/uploadFailure';
 
 import { BlockMenu } from './BlockMenu';
 import type { BlockChoice } from './blocks';
@@ -70,25 +72,20 @@ const getBareFiles = ({ types, files }: DataTransfer) =>
 
 function EditorView({ pageId, title, readOnly, initialBlocks, onChange, handleRef }: EditorProps) {
   const { t } = useTranslation();
+  const getUploadMessage = useUploadMessage();
   const { language } = useI18next().i18n;
   const dark = useMediaQuery(DARK_MEDIA_QUERY);
   const small = useMediaQuery('(max-width: 767px)');
   const touch = useMediaQuery('(max-width: 767px) and (pointer: coarse)');
 
   const upload = async (file: File) => {
-    let error: string | undefined;
-    if (!isImage(file)) error = 'page.upload.typeNotAllowed';
-    else if (file.size > IMAGE_MAX_BYTES) error = 'page.upload.tooLarge';
-    if (error) {
-      toast.error(t(error));
-      throw new Error(error);
-    }
     try {
-      const assetId = await uploadImage({ pageId, purpose: 'BLOCK', file, onProgress: () => undefined });
-      return { props: { url: toAssetRef(assetId), name: file.name } };
-    } catch (failure) {
-      toast.error(t(getUploadErrorKey(failure)));
-      throw failure;
+      const { signal } = new AbortController(); // BlockNote can't cancel an upload
+      const { id } = await uploadImage({ pageId, purpose: 'BLOCK', file, signal, onProgress: () => undefined });
+      return { props: { url: toAssetRef(id), name: file.name } };
+    } catch (error) {
+      toast.error(getUploadMessage(file, getUploadFailure(error)));
+      throw error;
     }
   };
 
@@ -143,10 +140,11 @@ function EditorView({ pageId, title, readOnly, initialBlocks, onChange, handleRe
   // BlockNote would make a "file" block of these, which documents can't hold.
   const refuseOtherFiles = (event: ClipboardEvent | DragEvent) => {
     const data = 'dataTransfer' in event ? event.dataTransfer : event.clipboardData;
-    if (readOnly || getBareFiles(data).every(isImage)) return;
+    const refused = getBareFiles(data).find((file) => !isImage(file));
+    if (readOnly || !refused) return;
     event.preventDefault();
     event.stopPropagation();
-    toast.error(t('page.upload.typeNotAllowed'));
+    toast.error(getUploadMessage(refused, { reason: validateImage(refused) ?? 'typeNotAllowed' }));
   };
 
   return (

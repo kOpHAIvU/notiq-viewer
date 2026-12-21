@@ -163,8 +163,7 @@
     },
     "cover": {
       "change": "Đổi ảnh bìa",
-      "remove": "Gỡ",
-      "uploading": "Đang tải ảnh bìa lên"
+      "remove": "Gỡ"
     },
     "title": {
       "label": "Tiêu đề trang",
@@ -179,7 +178,6 @@
       "remove": "Gỡ",
       "icons": "Biểu tượng",
       "upload": "Tải lên",
-      "uploading": "Đang tải biểu tượng lên",
       "dropHint": "Thả ảnh vào đây hoặc bấm để chọn",
       "limits": "PNG, JPG, GIF hoặc WebP, tối đa 10 MB",
       "names": {
@@ -409,13 +407,6 @@
         "anchor": "mỏ neo"
       }
     },
-    "upload": {
-      "tooLarge": "Ảnh này lớn hơn 10 MB. Hãy chọn ảnh nhỏ hơn.",
-      "typeNotAllowed": "Không hỗ trợ loại tệp này. Hãy dùng ảnh PNG, JPG, GIF hoặc WebP.",
-      "failed": "Tải lên thất bại. Kiểm tra kết nối mạng rồi thử lại.",
-      "verify": "Tệp này không phải ảnh hợp lệ. Hãy chọn tệp khác.",
-      "rateLimited": "Bạn đã tải lên quá nhiều ảnh. Hãy thử lại sau."
-    },
     "save": {
       "saved": "Đã lưu",
       "saving": "Đang lưu…",
@@ -424,66 +415,42 @@
       "retry": "Thử lại"
     }
   },
-  "trash": {
-    "moved": "Đã chuyển vào thùng rác",
-    "undo": "Hoàn tác",
-    "restored": "Đã khôi phục trang",
-    "trashError": "Không chuyển được trang vào thùng rác. Vui lòng thử lại.",
-    "restoreError": "Không khôi phục được trang. Vui lòng thử lại.",
-    "deleteError": "Không xóa được trang. Vui lòng thử lại.",
-    "banner": "Trang này đang ở trong thùng rác.",
-    "restorePage": "Khôi phục trang",
-    "deleteForever": "Xóa vĩnh viễn",
-    "confirmTitle": "Xóa vĩnh viễn “{{title}}”?",
-    "confirmBody": "Trang này, các trang con và ảnh trong đó sẽ bị xóa. Bạn không thể hoàn tác.",
-    "cancel": "Hủy",
-    "search": "Tìm trang trong thùng rác",
-    "where": "{{parent}} · xóa {{when}}",
-    "restore": "Khôi phục",
-    "delete": "Xóa",
-    "restoreLabel": "Khôi phục {{title}}",
-    "deleteLabel": "Xóa vĩnh viễn {{title}}",
-    "retention": "Trang trong thùng rác sẽ bị xóa vĩnh viễn sau 30 ngày.",
-    "empty": "Thùng rác trống",
-    "loading": "Đang tải thùng rác",
-    "loadError": "Không tải được thùng rác",
-    "restoredTopLevel": "Đã khôi phục trang ra cấp cao nhất vì trang chứa nó không còn"
-  },
-  "notFound": {
-    "badge": "LỖI",
-    "title": "Không tìm thấy trang",
-    "message": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
-    "goHome": "Về trang chủ"
-  },
-  "search": {
-    "title": "Tìm trang",
-    "description": "Tìm trang theo tiêu đề.",
-    "placeholder": "Tìm trang…",
-    "pages": "Trang",
-    "recent": "Gần đây",
-    "edited": "chỉnh sửa {{when}}",
-    "noResults": "Không có trang nào khớp với “{{query}}”",
-    "noResultsHint": "Hãy kiểm tra chính tả hoặc tìm trong thùng rác.",
-    "noRecent": "Các trang bạn mở sẽ hiện ở đây.",
-    "create": "Tạo “{{query}}”",
-    "loading": "Đang tìm",
-    "error": "Không tìm kiếm được. Hãy kiểm tra kết nối rồi thử lại.",
-    "move": "để di chuyển",
-    "open": "để mở",
-    "newTab": "để mở trong thẻ mới",
-    "close": "để đóng"
-  },
-  "errors": {
-    "page": {
-      "notFound": "Trang này không tồn tại hoặc đã bị xóa.",
-      "inTrash": "Trang này đang ở trong thùng rác.",
-      "invalidMove": "Không thể chuyển trang vào chính nó.",
-      "titleTooLong": "Tiêu đề dài tối đa 200 ký tự.",
-      "notTrashed": "Trang này không còn trong thùng rác.",
-      "invalidPosition": "Thứ tự trang đã thay đổi. Hãy tải lại rồi thử lại."
-    }
-  },
   "editor": {
+    "upload": {
+      "add": "Thêm ảnh",
+      "tabUpload": "Tải lên",
+      "tabLink": "Nhúng liên kết",
+      "choose": "Chọn tệp",
+      "dropHint": "hoặc thả ảnh vào đây · dán bằng",
+      "limits": "PNG, JPG, GIF hoặc WebP · tối đa 10 MB",
+      "linkLabel": "Liên kết ảnh",
+      "linkInvalid": "Nhập liên kết bắt đầu bằng https://",
+      "embed": "Nhúng ảnh",
+      "progress": "Đang tải lên {{fileName}}",
+      "cancel": "Hủy",
+      "replace": "Thay ảnh",
+      "caption": "Chú thích",
+      "download": "Tải xuống",
+      "downloadError": "Không tải được ảnh xuống. Vui lòng thử lại.",
+      "delete": "Xóa",
+      "resize": "Đổi kích thước ảnh bằng phím mũi tên trái và phải",
+      "captionPlaceholder": "Thêm chú thích…",
+      "unavailable": "Không xem được ảnh này",
+      "retry": "Thử lại",
+      "chooseAnother": "Chọn ảnh khác",
+      "remove": "Gỡ bỏ",
+      "uploaded": "Đã tải ảnh lên",
+      "errors": {
+        "tooLarge": "Ảnh này nặng {{size}}. Giới hạn là {{limit}}.",
+        "typeNotAllowed": "Không hỗ trợ loại tệp này. Hãy dùng ảnh PNG, JPG, GIF hoặc WebP.",
+        "heic": "Không hỗ trợ ảnh HEIC. Hãy chuyển sang JPG hoặc PNG.",
+        "network": "Tải lên thất bại. Hãy kiểm tra kết nối mạng.",
+        "verify": "Tệp này không phải ảnh hợp lệ. Hãy chọn tệp khác.",
+        "rateLimited": "Bạn đã tải lên quá nhiều ảnh. Hãy thử lại sau {{minutes}} phút.",
+        "pageUnavailable": "Trang này đã bị xóa hoặc đang ở trong thùng rác nên không thể thêm ảnh.",
+        "failed": "Tải lên thất bại. Vui lòng thử lại."
+      }
+    },
     "placeholder": "Gõ '/' để chọn khối",
     "addBlock": "Thêm khối",
     "dragHandle": "Menu khối, kéo để di chuyển",
@@ -581,6 +548,65 @@
     "image": {
       "upload": "Tải ảnh lên",
       "uploading": "Đang tải lên…"
+    }
+  },
+  "trash": {
+    "moved": "Đã chuyển vào thùng rác",
+    "undo": "Hoàn tác",
+    "restored": "Đã khôi phục trang",
+    "trashError": "Không chuyển được trang vào thùng rác. Vui lòng thử lại.",
+    "restoreError": "Không khôi phục được trang. Vui lòng thử lại.",
+    "deleteError": "Không xóa được trang. Vui lòng thử lại.",
+    "banner": "Trang này đang ở trong thùng rác.",
+    "restorePage": "Khôi phục trang",
+    "deleteForever": "Xóa vĩnh viễn",
+    "confirmTitle": "Xóa vĩnh viễn “{{title}}”?",
+    "confirmBody": "Trang này, các trang con và ảnh trong đó sẽ bị xóa. Bạn không thể hoàn tác.",
+    "cancel": "Hủy",
+    "search": "Tìm trang trong thùng rác",
+    "where": "{{parent}} · xóa {{when}}",
+    "restore": "Khôi phục",
+    "delete": "Xóa",
+    "restoreLabel": "Khôi phục {{title}}",
+    "deleteLabel": "Xóa vĩnh viễn {{title}}",
+    "retention": "Trang trong thùng rác sẽ bị xóa vĩnh viễn sau 30 ngày.",
+    "empty": "Thùng rác trống",
+    "loading": "Đang tải thùng rác",
+    "loadError": "Không tải được thùng rác",
+    "restoredTopLevel": "Đã khôi phục trang ra cấp cao nhất vì trang chứa nó không còn"
+  },
+  "notFound": {
+    "badge": "LỖI",
+    "title": "Không tìm thấy trang",
+    "message": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+    "goHome": "Về trang chủ"
+  },
+  "search": {
+    "title": "Tìm trang",
+    "description": "Tìm trang theo tiêu đề.",
+    "placeholder": "Tìm trang…",
+    "pages": "Trang",
+    "recent": "Gần đây",
+    "edited": "chỉnh sửa {{when}}",
+    "noResults": "Không có trang nào khớp với “{{query}}”",
+    "noResultsHint": "Hãy kiểm tra chính tả hoặc tìm trong thùng rác.",
+    "noRecent": "Các trang bạn mở sẽ hiện ở đây.",
+    "create": "Tạo “{{query}}”",
+    "loading": "Đang tìm",
+    "error": "Không tìm kiếm được. Hãy kiểm tra kết nối rồi thử lại.",
+    "move": "để di chuyển",
+    "open": "để mở",
+    "newTab": "để mở trong thẻ mới",
+    "close": "để đóng"
+  },
+  "errors": {
+    "page": {
+      "notFound": "Trang này không tồn tại hoặc đã bị xóa.",
+      "inTrash": "Trang này đang ở trong thùng rác.",
+      "invalidMove": "Không thể chuyển trang vào chính nó.",
+      "titleTooLong": "Tiêu đề dài tối đa 200 ký tự.",
+      "notTrashed": "Trang này không còn trong thùng rác.",
+      "invalidPosition": "Thứ tự trang đã thay đổi. Hãy tải lại rồi thử lại."
     }
   }
 }

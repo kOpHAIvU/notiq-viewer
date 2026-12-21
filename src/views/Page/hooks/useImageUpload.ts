@@ -1,21 +1,30 @@
-import { type FileRejection, toast } from '@vulh/dsys';
+import { toast } from '@vulh/dsys';
 import { useEffect, useState } from 'react';
 
+import { RETRYABLE_REASONS } from '~/constants/uploadErrors';
 import { useTranslation } from '~/hooks/useTranslation';
-import { getUploadErrorKey, uploadImage } from '~/services/uploadImage';
+import { useUploadMessage } from '~/hooks/useUploadMessage';
+import { uploadImage } from '~/services/uploadImage';
+import { getUploadFailure, validateImage } from '~/utils/uploadFailure';
 
 interface Upload {
+  file: File;
   previewUrl: string;
   progress: number;
+  cancel: () => void;
 }
 
-/** Uploads one image at a time and hands its asset id to `onUploaded`. `upload` is null when nothing is running. */
+/**
+ * Uploads the page's cover or icon and hands its asset id to `onUploaded`. `upload` is null when nothing is running.
+ * Failures show as a toast. Image blocks have their own uploads (components/ImageBlock).
+ */
 export function useImageUpload(
   pageId: string,
   purpose: 'COVER' | 'ICON',
   onUploaded: (assetId: string) => void | Promise<void>,
 ) {
   const { t } = useTranslation();
+  const getMessage = useUploadMessage();
   const [upload, setUpload] = useState<Upload | null>(null);
   const previewUrl = upload?.previewUrl;
 
@@ -25,25 +34,42 @@ export function useImageUpload(
   }, [previewUrl]);
 
   const start = async (file: File) => {
-    setUpload({ previewUrl: URL.createObjectURL(file), progress: 0 });
+    const controller = new AbortController();
+    const { signal } = controller;
+    const cancel = () => {
+      controller.abort();
+      setUpload(null);
+    };
+
+    // `uploadImage` refuses an invalid file at once: nothing to show.
+    if (!validateImage(file)) setUpload({ file, previewUrl: URL.createObjectURL(file), progress: 0, cancel });
     try {
-      const assetId = await uploadImage({
+      const { id } = await uploadImage({
         pageId,
         purpose,
         file,
-        onProgress: (progress) => setUpload((current) => current && { ...current, progress }),
+        signal,
+        onProgress: (progress) => {
+          if (!signal.aborted) setUpload((current) => current && { ...current, progress });
+        },
       });
-      await onUploaded(assetId);
+      await onUploaded(id);
     } catch (error) {
-      toast.error(t(getUploadErrorKey(error)));
+      if (signal.aborted) return;
+      const failure = getUploadFailure(error);
+      const retry = {
+        label: t('editor.upload.retry'),
+        onClick: () => {
+          void start(file);
+        },
+      };
+      toast.error(getMessage(file, failure), {
+        action: RETRYABLE_REASONS.includes(failure.reason) ? retry : undefined,
+      });
     } finally {
-      setUpload(null);
+      if (!signal.aborted) setUpload(null); // cancelling already did, and another upload may have started since
     }
   };
 
-  const reject = (rejections: FileRejection[]) => {
-    toast.error(t(rejections[0].reason === 'size' ? 'page.upload.tooLarge' : 'page.upload.typeNotAllowed'));
-  };
-
-  return { upload, start, reject };
+  return { upload, start };
 }

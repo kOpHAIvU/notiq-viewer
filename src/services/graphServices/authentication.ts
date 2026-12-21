@@ -5,6 +5,7 @@ import { AUTH_TOKEN_COOKIE } from '~/constants/authConstant';
 import { GRAPHQL_API } from '~/constants/urls';
 import { LOGIN, LOGIN_WITH_GOOGLE, REGISTER } from '~/graphql/mutations/auth';
 import { client } from '~/services/apollo/client';
+import { clearAssetUrls } from '~/services/assetUrls';
 
 const TOKEN_EXPIRES_DAYS = 10;
 
@@ -110,5 +111,6 @@ export async function register(fullName: string, email: string, password: string
 
 export function clearAuth() {
   Cookies.remove(AUTH_TOKEN_COOKIE);
+  clearAssetUrls();
   client.clearStore().catch(() => undefined);
 }
