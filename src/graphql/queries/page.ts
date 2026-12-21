@@ -11,6 +11,20 @@ export const GET_PAGE = gql`
   ${PageDetail}
 `;
 
+/** The body, on its own: it can be large, and lists and the sidebar never need it. */
+export const GET_PAGE_CONTENT = gql`
+  query pageContent($id: ID!) {
+    page(id: $id) {
+      id
+      content {
+        version
+        blocks
+        updatedAt
+      }
+    }
+  }
+`;
+
 /** Children of a page in order, or the root pages with `parentId: null`. */
 export const GET_CHILD_PAGES = gql`
   query childPages($parentId: ID) {

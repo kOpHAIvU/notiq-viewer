@@ -22,6 +22,16 @@ export const UPDATE_PAGE = gql`
   }
 `;
 
+/** `blocks` is the whole document. Refused with 211 when `expectedVersion` isn't the stored version. */
+export const SAVE_PAGE_CONTENT = gql`
+  mutation savePageContent($id: ID!, $expectedVersion: Int!, $blocks: JSON!) {
+    savePageContent(id: $id, expectedVersion: $expectedVersion, blocks: $blocks) {
+      version
+      updatedAt
+    }
+  }
+`;
+
 export const UPDATE_PAGE_COVER = gql`
   mutation updatePageCover($id: ID!, $coverAssetId: ID) {
     updatePage(id: $id, input: { coverAssetId: $coverAssetId }) {

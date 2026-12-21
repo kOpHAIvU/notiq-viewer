@@ -10,12 +10,13 @@ import {
   MARK_PAGE_OPENED,
   MOVE_PAGE,
   RESTORE_PAGE,
+  SAVE_PAGE_CONTENT,
   TRASH_PAGE,
   UPDATE_PAGE,
   UPDATE_PAGE_COVER,
 } from '~/graphql/mutations/page';
-import { GET_CHILD_PAGES, GET_PAGE } from '~/graphql/queries/page';
-import type { Page, PageChanges, PageRow } from '~/interfaces/page.interface';
+import { GET_CHILD_PAGES, GET_PAGE, GET_PAGE_CONTENT } from '~/graphql/queries/page';
+import type { Page, PageBody, PageChanges, PageRow } from '~/interfaces/page.interface';
 import { cache, client } from '~/services/apollo/client';
 import { trackCreate } from '~/services/apollo/pendingCreates';
 import { clearAssetUrls } from '~/services/assetUrls';
@@ -67,6 +68,38 @@ export async function getPage(id: string): Promise<Page | null> {
     if (getErrorCode(error) === PAGE_ERROR_CODE.PAGE_NOT_FOUND) return null;
     throw error;
   }
+}
+
+/** The page's document, always from the server. Not cached: only the editor needs it, and a stale one is a conflict. */
+export async function getPageContent(id: string): Promise<PageBody> {
+  const { data } = await client.query<{ page: { content: PageBody | null } | null }>({
+    query: GET_PAGE_CONTENT,
+    variables: { id },
+    errorPolicy: ERROR_POLICY,
+    fetchPolicy: 'no-cache',
+  });
+  if (!data.page) throw new ApolloError({ errorMessage: 'No such page' });
+  return data.page.content ?? { version: 0, blocks: [] }; // nothing was typed yet
+}
+
+/** Browsers refuse larger `keepalive` requests: 64 KB for all that run at once, so this leaves room for a title. */
+const KEEPALIVE_MAX_BYTES = 50_000;
+
+/** Stores the whole document. `sanitised`: the server removed something, so what it has differs from `blocks`. */
+export async function savePageContent(
+  id: string,
+  expectedVersion: number,
+  { blocks, bytes }: { blocks: PageBody['blocks']; bytes: number },
+): Promise<{ version: number; sanitised: boolean }> {
+  const { data, extensions } = await client.mutate<{ savePageContent: { version: number } }>({
+    mutation: SAVE_PAGE_CONTENT,
+    variables: { id, expectedVersion, blocks },
+    errorPolicy: ERROR_POLICY,
+    fetchPolicy: 'no-cache',
+    context: { fetchOptions: { keepalive: bytes <= KEEPALIVE_MAX_BYTES } },
+  });
+  if (!data) throw new ApolloError({ errorMessage: 'Empty response' });
+  return { version: data.savePageContent.version, sanitised: Number(extensions?.sanitised) > 0 };
 }
 
 /** Children in order, trashed ones excluded. `null` = the root pages. */

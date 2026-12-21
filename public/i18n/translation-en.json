@@ -410,9 +410,22 @@
     "save": {
       "saved": "Saved",
       "saving": "Saving…",
-      "offline": "Offline · will save when you reconnect",
+      "offline": "Offline · changes kept on this device",
       "error": "Couldn't save",
-      "retry": "Retry"
+      "retry": "Retry",
+      "restored": "Restored unsaved changes",
+      "sanitised": "Some content isn't supported and was removed",
+      "tooLargeTitle": "This page is too large to save",
+      "tooLargeBody": "Your latest changes are only on this device. Remove some content or move it to another page, and saving continues."
+    },
+    "conflict": {
+      "title": "This page changed in another tab or device",
+      "body": "Your last edits weren't saved. Copy your text if you want to keep it, then reload to get the newest version.",
+      "copy": "Copy my text",
+      "copied": "Copied",
+      "copyError": "Couldn't copy your text",
+      "reload": "Reload page",
+      "reloadError": "Couldn't reload the page"
     }
   },
   "editor": {
@@ -606,7 +619,13 @@
       "invalidMove": "A page can't be moved inside itself.",
       "titleTooLong": "Titles can have up to 200 characters.",
       "notTrashed": "This page isn't in Trash anymore.",
-      "invalidPosition": "The page order changed. Reload and try again."
+      "invalidPosition": "The page order changed. Reload and try again.",
+      "versionConflict": "This page changed in another tab or device.",
+      "tooLarge": "This page is too large to save.",
+      "rateLimited": "Too many saves at once. Wait a moment and try again.",
+      "invalidDocument": "This page has content that can't be saved.",
+      "tooDeep": "Blocks can be nested up to 20 levels deep.",
+      "tooLong": "A page can have up to 10,000 blocks or 1 million characters."
     }
   }
 }

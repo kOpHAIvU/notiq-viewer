@@ -1,3 +1,5 @@
+import type { EditorPartialBlock } from '~/components/Editor';
+
 // Mirrors the backend's GraphQL page types (notiq-backend docs/specs/pages-api.md §6).
 export interface PageIconValue {
   /** FA: `value` is a Font Awesome icon name. ASSET: `value` is an uploaded image's asset id. */
@@ -26,6 +28,12 @@ export interface Page extends PageRef {
 
 /** The page fields saved as you go. The cover is separate: it's saved by asset id (`setPageCover`). */
 export type PageChanges = Partial<Pick<Page, 'title' | 'icon' | 'isFavorite' | 'fullWidth'>>;
+
+/** The page's document. Saving it needs the version it was based on. */
+export interface PageBody {
+  version: number;
+  blocks: EditorPartialBlock[];
+}
 
 /** A page as the sidebar's lists have it. */
 export type PageRow = Omit<Page, 'coverUrl' | 'fullWidth' | 'ancestors'>;

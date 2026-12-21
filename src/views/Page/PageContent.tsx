@@ -1,7 +1,7 @@
 import { cn } from '@vulh/dsys';
 import { useEffect, useRef, useState } from 'react';
 
-import { Editor, type EditorHandle } from '~/components/Editor';
+import type { EditorHandle } from '~/components/Editor';
 import { MovePageDialog } from '~/components/MovePageDialog';
 import { WorkspaceHeader } from '~/components/WorkspaceHeader';
 import { PAGE_SHORTCUTS } from '~/constants/pageShortcuts';
@@ -11,13 +11,19 @@ import type { Page } from '~/interfaces/page.interface';
 import { markPageOpened } from '~/services/graphServices';
 import { setLastPageId } from '~/utils/lastPage';
 
-import { usePageSaver } from './hooks/usePageSaver';
+import { usePageAutosave } from './hooks/usePageAutosave';
+import { useFlushOnLeave, usePageSaver } from './hooks/usePageSaver';
+import { PageBody } from './PageBody';
 import { PageHeader } from './PageHeader';
+import type { SaveStatus } from './pageSaver';
 import { PageTitle } from './PageTitle';
 import { PageTop } from './PageTop';
 import { TrashBanner } from './TrashBanner';
 
 const TITLE_SAVE_DELAY = 500;
+
+/** Worst first: the header shows one status for the page's fields and its body. */
+const STATUS_ORDER: SaveStatus[] = ['error', 'offline', 'saving', 'saved'];
 
 interface PageContentProps {
   page: Page;
@@ -29,9 +35,15 @@ interface PageContentProps {
 export function PageContent({ page, onReload }: PageContentProps) {
   const editorRef = useRef<EditorHandle>(null);
   const [moveOpen, setMoveOpen] = useState(false);
-  const { status, save, flush } = usePageSaver(page.id, onReload);
-  const actions = usePageActions(flush);
   const readOnly = Boolean(page.trashedAt);
+  const { save, ...fields } = usePageSaver(page.id, readOnly, onReload);
+  const autosave = usePageAutosave(page.id, readOnly, onReload);
+  useFlushOnLeave();
+  const status = STATUS_ORDER.find((value) => value === fields.status || value === autosave.status) ?? 'saved';
+  const flush = async () => {
+    await Promise.all([fields.flush(), autosave.flush()]);
+  };
+  const actions = usePageActions(flush);
   // 56 px at the sides: room for the editor's ＋ and ⠿ beside a block. The text is as wide as in the design.
   const columnClass = cn('mx-auto w-full px-5 md:px-14', !page.fullWidth && 'max-w-[720px] md:max-w-[784px]');
 
@@ -59,7 +71,9 @@ export function PageContent({ page, onReload }: PageContentProps) {
           saveStatus={status}
           readOnly={readOnly}
           onChange={save}
-          onRetrySave={flush}
+          onRetrySave={() => {
+            void flush();
+          }}
           onCopyLink={() => {
             void actions.copyLink(page.id);
           }}
@@ -88,12 +102,14 @@ export function PageContent({ page, onReload }: PageContentProps) {
           title={page.title}
           readOnly={readOnly}
           onChange={(title) => save({ title }, TITLE_SAVE_DELAY)}
-          onBlur={flush}
+          onBlur={() => {
+            void fields.flush();
+          }}
           onLeave={() => editorRef.current?.focusStart()}
         />
       </PageTop>
       <div className={cn(columnClass, 'flex-1')}>
-        <Editor handleRef={editorRef} pageId={page.id} title={page.title} readOnly={readOnly} />
+        <PageBody page={page} readOnly={readOnly} autosave={autosave} editorRef={editorRef} />
       </div>
       <MovePageDialog page={page} open={moveOpen} onOpenChange={setMoveOpen} />
     </>

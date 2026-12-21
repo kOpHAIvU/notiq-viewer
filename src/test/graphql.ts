@@ -1,6 +1,6 @@
 type Variables = Record<string, unknown>;
 
-/** Answers one operation: the `data` to return, or throw a `GraphqlFailure` / any error for a failed request. */
+/** Answers one operation: the `data` to return (with `extensions` to add some to the response), or throw a `GraphqlFailure` / any error for a failed request. */
 export type GraphqlHandler = (variables: Variables) => Record<string, unknown>;
 
 /** The backend refusing a request with an error code. */
@@ -48,7 +48,8 @@ export function mockGraphql(handlers: Record<string, GraphqlHandler>) {
     let body: unknown;
     try {
       if (!handlers[name]) throw new Error(`No handler for ${name}`);
-      body = { data: handlers[name](variables) };
+      const { extensions, ...data } = handlers[name](variables);
+      body = { data, extensions };
     } catch (error) {
       if (!(error instanceof GraphqlFailure)) return Promise.reject(error as Error);
       body = {
