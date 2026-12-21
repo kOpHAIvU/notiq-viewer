@@ -98,5 +98,6 @@ Same states, smaller: the cover shows the progress panel over the cover area; th
 
 ## 7. Copy keys
 
-`editor.upload.{add,tabUpload,tabLink,choose,dropHint,limits,linkLabel,embed,progress,cancel,replace,caption,download,delete,captionPlaceholder,unavailable,retry,chooseAnother,remove,uploaded}`,
-`editor.upload.errors.{tooLarge,typeNotAllowed,heic,network,verify,rateLimited}`.
+`editor.upload.{add,tabUpload,tabLink,choose,dropHint,limits,linkLabel,embed,progress,cancel,replace,caption,download,delete,captionPlaceholder,unavailable,retry,chooseAnother,remove,uploaded,linkInvalid,resize,downloadError}`,
+`editor.upload.errors.{tooLarge,typeNotAllowed,heic,network,verify,rateLimited,pageUnavailable,failed}`.
+`pageUnavailable`: the page was deleted or trashed (201 / 202). `failed`: any other server or S3 error, with Retry.
