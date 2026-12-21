@@ -1,4 +1,4 @@
-# Runs on every pull request and on pushes to main: lint, typecheck, unit tests and the production build.
+# Runs on every pull request and on pushes to main: critical npm audit, lint, typecheck, unit tests and the production build.
 name: CI
 
 on:
@@ -31,6 +31,13 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             dsys/package-lock.json
+
+      # Fail on any critical advisory, in the app's lockfile and in the dsys submodule's (its packages run in our
+      # install and build). Reads the lockfiles only, so it runs before installing anything.
+      - name: Audit dependencies (critical)
+        run: |
+          npm audit --audit-level=critical
+          npm audit --audit-level=critical --prefix dsys
 
       # Plain `npm ci`: no --legacy-peer-deps. If this fails, a dependency's peer range is broken; fix it, don't bypass it.
       - run: npm ci

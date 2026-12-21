@@ -3,10 +3,10 @@ import { useCallback, useState } from 'react';
 import type { AppTFunction } from 'react-i18next';
 
 import { AUTH_ERROR_CODE, AUTH_VIEW_ERROR_KEY } from '~/constants/authErrors';
-import { ROUTERS } from '~/constants/routers';
 import { useTranslation } from '~/hooks/useTranslation';
 import { login, loginWithGoogle } from '~/services/graphServices';
 import { getAlertKey } from '~/utils/alertKey';
+import { getNextPath } from '~/utils/nextPath';
 import { isValidEmail, isValidPassword } from '~/utils/validation';
 
 const DEFAULT_GOOGLE_ERROR_KEY = 'signIn.defaultError';
@@ -78,7 +78,7 @@ export function useSignIn() {
     try {
       const result = await login(emailValue, passwordValue);
       if (result.success) {
-        router.push(ROUTERS.HOME);
+        router.push(getNextPath(window.location.search));
         return;
       }
 
@@ -102,7 +102,7 @@ export function useSignIn() {
       try {
         const result = await loginWithGoogle(idToken);
         if (result.success) {
-          router.push(ROUTERS.HOME);
+          router.push(getNextPath(window.location.search));
           return;
         }
 

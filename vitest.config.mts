@@ -11,6 +11,9 @@ export default defineConfig({
     },
     // dsys/dist resolves React from dsys/node_modules otherwise, and two Reacts break hooks in component tests.
     dedupe: ['react', 'react-dom', '@fortawesome/react-fontawesome', '@fortawesome/fontawesome-svg-core'],
+    // Packages without `exports` (react-remove-scroll, used by every Radix menu) would load their CommonJS build, whose
+    // `require('react')` skips the dedupe above.
+    mainFields: ['module', 'main'],
   },
   test: {
     environment: 'jsdom',
