@@ -1,0 +1,1 @@
+export { TrashPopover } from './TrashPopover';
